@@ -180,6 +180,21 @@ button { font-family: var(--font); cursor: pointer; }
 .pillar h3 { font-size: 14px; font-weight: 700; color: var(--black); margin-bottom: 7px; }
 .pillar p  { font-size: 13px; color: var(--grey); line-height: 1.55; }
 
+
+/* Logo centre sous les piliers */
+.mission-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+}
+.mission-logo img {
+  height: 90px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
 /* ════════════════════════════════════════════════════════════════════════
    PAGE 3 — PRODUITS (icônes + panneau)
 ══════════════════════════════════════════════════════════════════════════ */
@@ -346,3 +361,4 @@ button { font-family: var(--font); cursor: pointer; }
   .pillars { grid-template-columns: 1fr; }
   .dots { display: none; }
 }
+
