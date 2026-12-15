@@ -1,7 +1,6 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    HERO — pages/hero/style.css
-   Toutes les classes sont propres à cette page.
-   Aucune classe partagée avec d'autres pages.
+   Carrousel 3D orbital autour du logo central.
    Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
@@ -20,41 +19,145 @@
 .hero-layout {
   display: flex;
   align-items: center;
-  gap: 72px;
+  gap: 60px;
   padding: 0 40px;
-  max-width: 1100px;
+  max-width: 1140px;
   width: 100%;
 }
 
-/* ── Bloc logo ────────────────────────────────────────────────────────── */
-.hero-logo-block {
-  position: relative;
-  width: 480px;
-  height: 530px;
+/* ══════════════════════════════════════════════════════════════════════════
+   SCÈNE 3D
+══════════════════════════════════════════════════════════════════════════ */
+
+/* Conteneur externe — fixe les dimensions de la zone */
+.hero-scene-wrap {
   flex-shrink: 0;
+  width: 500px;
+  height: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Conteneur de perspective 3D */
+.hero-scene {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+}
+
+/* ── Logo central ─────────────────────────────────────────────────────── */
+.hero-logo-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 320px;
+  z-index: 10;
+  pointer-events: none;
 }
 
 .hero-logo-noir {
   position: absolute;
   top: 0;
   left: 0;
-  width: 415px;
-  height: 415px;
+  width: 280px;
+  height: 280px;
   object-fit: contain;
 }
 
 .hero-logo-rouge {
   position: absolute;
-  top: 125px;
-  left: 20px;
-  width: 300px;
-  height: 300px;
+  top: 85px;
+  left: 14px;
+  width: 200px;
+  height: 200px;
   object-fit: contain;
 }
 
-/* ── Texte ────────────────────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════════════════
+   ANNEAU ORBITAL 3D
+   Les cartes sont positionnées par JS avec rotateY + translateZ
+══════════════════════════════════════════════════════════════════════════ */
+.hero-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  /* La rotation est animée par JS via style.transform */
+}
+
+/* ── Carte orbitale ───────────────────────────────────────────────────── */
+.hero-card {
+  position: absolute;
+  width: 130px;
+  /* hauteur naturelle selon contenu */
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  cursor: default;
+  /* Chaque carte dans son propre espace 3D */
+  transform-style: preserve-3d;
+  /* translateX(-50%) centre la carte sur son point d'ancrage */
+  /* rotateY et translateZ sont définis par JS */
+  backface-visibility: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  /* Ombre portée pour accentuer la profondeur */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+
+.hero-card:hover {
+  border-color: var(--black);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+}
+
+/* Icône de la carte — dans sa propre div, libre */
+.hero-card-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--black);
+  flex-shrink: 0;
+}
+
+.hero-card-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Titre de la carte */
+.hero-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.2;
+}
+
+/* Texte de la carte */
+.hero-card-text {
+  font-size: 11px;
+  color: var(--grey);
+  line-height: 1.45;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TEXTE ACCROCHE (côté droit)
+══════════════════════════════════════════════════════════════════════════ */
 .hero-text {
   flex: 1;
+  min-width: 0;
 }
 
 .hero-label {
@@ -68,7 +171,7 @@
 }
 
 .hero-title {
-  font-size: clamp(28px, 3.8vw, 52px);
+  font-size: clamp(26px, 3.2vw, 48px);
   font-weight: 800;
   letter-spacing: -2px;
   line-height: 1.08;
@@ -77,14 +180,14 @@
 }
 
 .hero-sub {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--grey);
-  max-width: 500px;
+  max-width: 460px;
   line-height: 1.7;
   margin-bottom: 32px;
 }
 
-/* ── CTA — chaque bouton dans sa propre div, libre ───────────────────── */
+/* ── CTA ──────────────────────────────────────────────────────────────── */
 .hero-cta {
   display: flex;
   gap: 10px;
@@ -92,12 +195,10 @@
   align-items: center;
 }
 
-/* Div conteneur du bouton Produits */
 .hero-cta-products {
   display: inline-flex;
 }
 
-/* Bouton Produits — dimensions naturelles selon son texte */
 .hero-btn-products {
   display: inline-flex;
   align-items: center;
@@ -118,12 +219,10 @@
   background: var(--black-soft);
 }
 
-/* Div conteneur du bouton Mission */
 .hero-cta-mission {
   display: inline-flex;
 }
 
-/* Bouton Mission — dimensions naturelles selon son texte */
 .hero-btn-mission {
   display: inline-flex;
   align-items: center;
@@ -145,38 +244,43 @@
 }
 
 /* ── Mobile ───────────────────────────────────────────────────────────── */
-@media (max-width: 700px) {
-  #hero {
-    height: auto;
-    min-height: calc(100vh - var(--nav-h));
-    padding: 40px 0;
-  }
-
+@media (max-width: 900px) {
   .hero-layout {
     flex-direction: column;
-    gap: 28px;
-    padding: 0 20px;
+    gap: 32px;
+    padding: 32px 20px;
     text-align: center;
   }
 
-  .hero-logo-block {
-    width: 280px;
-    height: 310px;
+  .hero-scene-wrap {
+    width: 320px;
+    height: 320px;
+  }
+
+  .hero-logo-center {
+    width: 200px;
+    height: 200px;
   }
 
   .hero-logo-noir {
-    width: 240px;
-    height: 240px;
+    width: 175px;
+    height: 175px;
   }
 
   .hero-logo-rouge {
-    width: 174px;
-    height: 174px;
-    top: 73px;
-    left: 12px;
+    width: 125px;
+    height: 125px;
+    top: 53px;
+    left: 9px;
   }
 
   .hero-cta {
     justify-content: center;
+  }
+
+  #hero {
+    height: auto;
+    min-height: calc(100vh - var(--nav-h));
+    overflow-y: auto;
   }
 }
