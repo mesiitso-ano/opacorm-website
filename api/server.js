@@ -26,7 +26,7 @@ var path       = require('path');
 /* ── Config ────────────────────────────────────────────────────────────── */
 var PORT           = process.env.PORT           || 3000;
 var SMTP_HOST      = process.env.SMTP_HOST      || 'smtp.gmail.com';
-var SMTP_PORT      = parseInt(process.env.SMTP_PORT || '587', 10);
+var SMTP_PORT      = parseInt(process.env.SMTP_PORT || '465', 10);
 var SMTP_USER      = process.env.SMTP_USER;
 var SMTP_PASS      = process.env.SMTP_PASS;
 var DEST_EMAIL     = process.env.DEST_EMAIL;
