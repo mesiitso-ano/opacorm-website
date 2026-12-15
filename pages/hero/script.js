@@ -1,8 +1,8 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    HERO — pages/hero/script.js
-   Carrousel vertical 3D — rotation sur l'axe X.
-   Les cartes montent et descendent en ellipse verticale.
-   Effet éclipse : z-index dynamique (carte avant = 6, arrière = 4).
+   Carrousel vertical 3D incliné 5° vers la gauche.
+   Opacité : pleine dès que la carte monte (moitié avant),
+             disparaît progressivement seulement dans la moitié arrière.
    Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
@@ -15,9 +15,10 @@
   if (!orbit || N === 0) return;
 
   /* ── Paramètres ──────────────────────────────────────────────────── */
-  var RADIUS = 130;    /* px — rayon vertical de l'orbite               */
-  var SPEED  = 0.006;  /* radians/frame — vitesse de rotation            */
-  /* Pas de TILT : rotation pure sur axe X → ellipse verticale          */
+  var RADIUS = 130;    /* px — rayon de l'orbite verticale              */
+  var SPEED  = 0.006;  /* radians/frame                                  */
+  var TILT_X = 0;      /* rotation X pure = carrousel vertical           */
+  var LEAN   = -5;     /* degrés d'inclinaison vers la gauche (axe Z)   */
 
   var angle  = 0;
   var paused = false;
@@ -27,40 +28,45 @@
   function render() {
     if (!paused) angle += SPEED;
 
-    /* Rotation de l'orbit sur l'axe X → carrousel vertical */
-    orbit.style.transform = 'rotateX(' + (angle * 180 / Math.PI) + 'deg)';
+    /* Rotation X = carrousel vertical + inclinaison Z fixe vers gauche */
+    orbit.style.transform =
+      'rotateZ(' + LEAN + 'deg) rotateX(' + (angle * 180 / Math.PI) + 'deg)';
 
     cards.forEach(function(card, i) {
-      var base  = (i / N) * 360;              /* angle de base          */
-      var theta = angle + (i / N) * Math.PI * 2; /* position actuelle  */
+      var base  = (i / N) * 360;
+      var theta = angle + (i / N) * Math.PI * 2;
 
-      /* z = sin(theta) sur l'axe X : +1 = avant, -1 = arrière
-         (rotation X → z varie comme sin) */
+      /* sin(theta) pour rotation X :
+         +1 = avant (haut du cycle) → carte visible
+         -1 = arrière (bas du cycle) → carte cachée              */
       var t = Math.sin(theta); /* -1 → +1 */
 
-      /* Opacité : arrière = 0.25, avant = 1 */
-      var opacity = 0.25 + ((t + 1) / 2) * 0.75;
+      /* Opacité :
+         - Moitié avant (t > 0) → opaque à 100%
+         - Moitié arrière (t < 0) → fondu de 1 → 0.15          */
+      var opacity;
+      if (t >= 0) {
+        opacity = 1;
+      } else {
+        /* t va de 0 à -1 → opacity va de 1 à 0.15 */
+        opacity = 1 + t * 0.85; /* 1 - |t| * 0.85 */
+      }
 
-      /* Scale : arrière = 0.65, avant = 1.1 */
-      var scale = 0.65 + ((t + 1) / 2) * 0.45;
+      /* Scale : arrière = 0.68, avant = 1.1 */
+      var scale = 0.68 + ((t + 1) / 2) * 0.42;
 
-      /* Transform :
-         1. rotateX(base) → place la carte sur le cercle vertical
-         2. translateZ(RADIUS) → rayon de l'orbite
-         3. translateX/Y(-50%) → centre la carte
-         4. contre-rotation X → texte toujours lisible
-      */
+      /* Contre-rotation X pour que le texte reste lisible
+         + annulation de l'inclinaison Z pour que la carte soit droite */
       card.style.transform =
-        'rotateX(' + base + 'deg) '                            +
-        'translateZ(' + RADIUS + 'px) '                        +
-        'translateX(-50%) translateY(-50%) '                   +
+        'rotateX(' + base + 'deg) '                             +
+        'translateZ(' + RADIUS + 'px) '                         +
+        'translateX(-50%) translateY(-50%) '                    +
+        'rotateZ(' + (-LEAN) + 'deg) '                          +
         'rotateX(' + (-angle * 180 / Math.PI - base) + 'deg) ' +
         'scale(' + scale.toFixed(3) + ')';
 
-      card.style.opacity = opacity.toFixed(3);
-
-      /* Éclipse z-index */
-      card.style.zIndex = t > 0 ? 6 : 4;
+      card.style.opacity  = opacity.toFixed(3);
+      card.style.zIndex   = t > 0 ? 6 : 4;
     });
 
     raf = requestAnimationFrame(render);
