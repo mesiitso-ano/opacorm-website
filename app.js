@@ -1,64 +1,107 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
-   app.js — Navigation globale + orb
-   Logique par page dans pages/<page>/script.js
+   app.js — Navigation SPA par fetch injection + orb
+   Chaque page est un fragment HTML dans pages/<page>/section.html
+   Le script de chaque page est chargé dynamiquement après injection.
+   Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
-var SECTIONS = ['hero', 'about', 'products', 'contact'];
-var current = 0;
-var isAnimating = false;
+var PAGES    = ['hero', 'about', 'products', 'contact'];
+var current  = 'hero';
+var busy     = false;
 
+/* ── Navigation vers une page ─────────────────────────────────────────── */
 function goTo(target) {
-  var idx = typeof target === 'number' ? target : SECTIONS.indexOf(target);
-  if (idx < 0 || idx >= SECTIONS.length || idx === current || isAnimating) return;
+  if (!target || target === current || busy) return;
+  if (PAGES.indexOf(target) === -1) return;
 
-  isAnimating = true;
-  var dir = idx > current ? 'up' : 'down';
+  busy = true;
+  var prev = current;
+  var dir  = PAGES.indexOf(target) > PAGES.indexOf(prev) ? 'up' : 'down';
 
-  var pages = document.querySelectorAll('.page');
-  var dots  = document.querySelectorAll('.dot');
-  var btns  = document.querySelectorAll('.nav-btn');
+  var slot = document.getElementById('page-slot');
+  var existing = slot.firstElementChild;
 
-  pages[current].classList.remove('active');
-  pages[current].classList.add(dir === 'up' ? 'exit-up' : 'exit-down');
+  /* Animer la sortie du contenu actuel */
+  function inject() {
+    fetch('pages/' + target + '/section.html')
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function(html) {
+        /* Remonter le slot en haut */
+        slot.scrollTop = 0;
 
-  current = idx;
-  pages[current].classList.remove('exit-up', 'exit-down');
-  pages[current].classList.add('active');
+        /* Injecter le nouveau contenu */
+        slot.innerHTML = html;
 
-  dots.forEach(function(d, i) {
-    d.classList.toggle('active', i === current);
-  });
+        /* Marquer comme fragment de page (pour l'animation CSS) */
+        var newSection = slot.firstElementChild;
+        if (newSection) {
+          newSection.classList.add('page-section');
+          /* Force reflow pour que l'animation se déclenche */
+          void newSection.offsetHeight;
+        }
 
-  btns.forEach(function(b) {
-    b.classList.toggle('active', b.dataset.goto === SECTIONS[current]);
-  });
+        /* Mettre à jour l'état courant */
+        current = target;
+        syncNav();
 
-  // Fermer les panneaux produits si on change de page
-  document.querySelectorAll('.app-panel').forEach(function(p) {
-    p.classList.remove('open');
-  });
-  document.querySelectorAll('.panel-overlay').forEach(function(o) {
-    o.classList.remove('open');
-  });
+        /* Charger le script de la page */
+        loadPageScript(target, function() {
+          busy = false;
+        });
+      })
+      .catch(function(err) {
+        console.error('[app.js] Impossible de charger', target, err);
+        busy = false;
+      });
+  }
 
-  setTimeout(function() {
-    pages.forEach(function(p, i) {
-      if (i !== current) p.classList.remove('exit-up', 'exit-down');
-    });
-    isAnimating = false;
-  }, 400);
+  if (existing) {
+    existing.classList.add(dir === 'up' ? 'exit-up' : 'exit-down');
+    /* Attendre la fin de l'animation de sortie (280ms défini dans styles.css) */
+    setTimeout(inject, 280);
+  } else {
+    inject();
+  }
 }
 
+/* ── Synchroniser nav-btn et dots avec la page courante ──────────────── */
+function syncNav() {
+  document.querySelectorAll('.nav-btn').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.goto === current);
+  });
+  document.querySelectorAll('.dot').forEach(function(d) {
+    d.classList.toggle('active', d.dataset.goto === current);
+  });
+}
+
+/* ── Charger dynamiquement le script d'une page ──────────────────────── */
+/* On supprime l'ancien tag pour forcer la ré-exécution à chaque visite   */
+function loadPageScript(page, cb) {
+  var oldTag = document.getElementById('page-script-' + page);
+  if (oldTag) oldTag.remove();
+
+  var tag = document.createElement('script');
+  tag.id  = 'page-script-' + page;
+  tag.src = 'pages/' + page + '/script.js?v=' + Date.now();
+  tag.onload  = function() { if (cb) cb(); };
+  tag.onerror = function() { if (cb) cb(); };
+  document.body.appendChild(tag);
+}
+
+/* ── Orb animé dans le nav ────────────────────────────────────────────── */
 function startOrb() {
   var canvas = document.getElementById('orbCanvas');
   if (!canvas) return;
 
-  var ctx = canvas.getContext('2d');
-  var W = canvas.width;
-  var H = canvas.height;
-  var R = 14;
-  var N = 140;
-  var angle = 0;
+  var ctx    = canvas.getContext('2d');
+  var W      = canvas.width;
+  var H      = canvas.height;
+  var R      = 14;
+  var N      = 140;
+  var angle  = 0;
   var golden = Math.PI * (3 - Math.sqrt(5));
 
   var pts = [];
@@ -86,7 +129,7 @@ function startOrb() {
     tr.forEach(function(p) {
       var sx = W / 2 + p.x * R;
       var sy = H / 2 - p.y * R;
-      var t = (p.z + 1) / 2;
+      var t  = (p.z + 1) / 2;
       ctx.beginPath();
       ctx.arc(sx, sy, 0.5 + t * 1.4, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(10,10,10,' + (0.12 + t * 0.88).toFixed(2) + ')';
@@ -100,22 +143,18 @@ function startOrb() {
   draw();
 }
 
+/* ── Init ──────────────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', function() {
-  // Init page active
-  document.querySelectorAll('.page')[0].classList.add('active');
-  document.querySelectorAll('.dot')[0].classList.add('active');
-  var firstBtn = document.querySelector('.nav-btn[data-goto=hero]');
-  if (firstBtn) firstBtn.classList.add('active');
 
-  // Boutons de navigation
-  document.querySelectorAll('[data-goto]').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      goTo(el.dataset.goto);
-    });
+  /* Brancher tous les boutons [data-goto] */
+  document.addEventListener('click', function(e) {
+    var el = e.target.closest('[data-goto]');
+    if (!el) return;
+    e.preventDefault();
+    goTo(el.dataset.goto);
   });
 
-  // Menu burger mobile
+  /* Menu burger mobile */
   var toggle = document.getElementById('navToggle');
   var links  = document.querySelector('.nav-links');
   if (toggle && links) {
@@ -129,6 +168,22 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Orb animé
+  /* Lancer l'orb */
   startOrb();
+
+  /* Charger la page Hero au démarrage */
+  var slot = document.getElementById('page-slot');
+  fetch('pages/hero/section.html')
+    .then(function(res) { return res.text(); })
+    .then(function(html) {
+      slot.innerHTML = html;
+      var sec = slot.firstElementChild;
+      if (sec) sec.classList.add('page-section');
+      current = 'hero';
+      syncNav();
+      loadPageScript('hero', null);
+    })
+    .catch(function(err) {
+      console.error('[app.js] Erreur chargement Hero', err);
+    });
 });

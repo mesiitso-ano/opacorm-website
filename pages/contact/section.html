@@ -1,82 +1,169 @@
-<!-- ═══════════════════════════════════════════════════════════════
-     PAGE 4 — CONTACT
-     Fichier : pages/contact/section.html
-     Style   : pages/contact/style.css
-     Script  : pages/contact/script.js  (accordéon + mailto)
-════════════════════════════════════════════════════════════════════ -->
-<section class="page" id="contact">
-  <div class="page-inner">
+﻿<!-- ════════════════════════════════════════════════════════════════════
+     CONTACT — pages/contact/section.html
+     Fragment injecté dans #page-slot par app.js
+     Style : pages/contact/style.css  |  Script : pages/contact/script.js
+     Envoi via backend Node.js sur Render (POST /send)
+     Mis à jour : 2025-07-14
+════════════════════════════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-container">
 
-    <!-- En-tête de page -->
-    <div class="page-heading">
-      <span class="page-label">Contact</span>
-      <h2>Travaillons ensemble</h2>
-      <p>Questions, partenariats, support — nous sommes disponibles.</p>
+    <!-- En-tête -->
+    <div class="contact-heading">
+      <div class="contact-heading-label">Contact</div>
+      <h2 class="contact-heading-title">Travaillons ensemble</h2>
+      <p class="contact-heading-sub">Questions, partenariats, support — nous sommes disponibles.</p>
     </div>
 
-    <!-- Bouton Assistance — sa propre boîte, indépendante -->
-    <div class="assistance-wrap">
+    <!-- ── Formulaire principal ────────────────────────────────────── -->
+    <div class="contact-form-wrap">
 
-      <!-- Déclencheur accordéon -->
-      <button class="assistance-btn" id="assistance-btn" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-          <line x1="12" y1="17" x2="12.01" y2="17"/>
-        </svg>
-        Assistance Opacorm
-      </button>
+      <!-- Ligne 1 : Nom + Prénom -->
+      <div class="contact-row-fields">
 
-      <!-- Formulaire accordéon — se déplie sous le bouton -->
-      <div class="assistance-form" id="assistance-form">
-        <div class="assistance-form-box">
-
-          <!-- Champ email -->
-          <div class="assistance-field">
-            <label for="assistance-email">Votre adresse email</label>
-            <input
-              type="email"
-              id="assistance-email"
-              name="email"
-              placeholder="vous@exemple.com"
-              autocomplete="email"
-            />
-          </div>
-
-          <!-- Champ message -->
-          <div class="assistance-field">
-            <label for="assistance-message">Message (optionnel)</label>
-            <textarea
-              id="assistance-message"
-              name="message"
-              placeholder="Décrivez votre problème ou question..."
-            ></textarea>
-          </div>
-
-          <!-- Actions : envoyer + annuler, chacun dans sa propre balise -->
-          <div class="assistance-actions">
-            <button class="assistance-send" id="assistance-send">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13"/>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-              </svg>
-              Envoyer
-            </button>
-            <button class="assistance-cancel" id="assistance-cancel">Annuler</button>
-          </div>
-
+        <div class="contact-field-nom">
+          <label class="contact-field-label" for="contact-nom">Nom</label>
+          <input
+            class="contact-field-input"
+            type="text"
+            id="contact-nom"
+            name="nom"
+            placeholder="Votre nom"
+            autocomplete="family-name"
+          />
         </div>
+
+        <div class="contact-field-prenom">
+          <label class="contact-field-label" for="contact-prenom">Prénom</label>
+          <input
+            class="contact-field-input"
+            type="text"
+            id="contact-prenom"
+            name="prenom"
+            placeholder="Votre prénom"
+            autocomplete="given-name"
+          />
+        </div>
+
+      </div>
+
+      <!-- Ligne 2 : Email + Téléphone -->
+      <div class="contact-row-fields">
+
+        <div class="contact-field-email">
+          <label class="contact-field-label" for="contact-email">Email</label>
+          <input
+            class="contact-field-input"
+            type="email"
+            id="contact-email"
+            name="email"
+            placeholder="vous@exemple.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="contact-field-telephone">
+          <label class="contact-field-label" for="contact-telephone">Téléphone</label>
+          <input
+            class="contact-field-input"
+            type="tel"
+            id="contact-telephone"
+            name="telephone"
+            placeholder="+243 00 000 0000"
+            autocomplete="tel"
+          />
+        </div>
+
+      </div>
+
+      <!-- Objet -->
+      <div class="contact-field-objet">
+        <label class="contact-field-label" for="contact-objet">Objet</label>
+        <input
+          class="contact-field-input"
+          type="text"
+          id="contact-objet"
+          name="objet"
+          placeholder="Sujet de votre message"
+        />
+      </div>
+
+      <!-- Message avec barre de mise en forme -->
+      <div class="contact-field-message">
+        <label class="contact-field-label">Message</label>
+
+        <!-- Barre d outils -->
+        <div class="contact-toolbar" id="contact-toolbar">
+          <button class="contact-toolbar-btn" data-cmd="bold"        title="Gras">        <b>G</b>          </button>
+          <button class="contact-toolbar-btn" data-cmd="italic"      title="Italique">    <i>I</i>           </button>
+          <button class="contact-toolbar-btn" data-cmd="underline"   title="Souligné">    <u>S</u>           </button>
+          <div class="contact-toolbar-sep"></div>
+          <button class="contact-toolbar-btn" data-cmd="insertUnorderedList" title="Liste à puces">&#8226; Liste</button>
+          <button class="contact-toolbar-btn" data-cmd="insertOrderedList"   title="Liste numérotée">1. Numéros</button>
+          <div class="contact-toolbar-sep"></div>
+          <button class="contact-toolbar-btn" data-cmd="removeFormat" title="Supprimer la mise en forme">&#10006; Effacer</button>
+        </div>
+
+        <!-- Zone de saisie riche -->
+        <div
+          class="contact-message-editor"
+          id="contact-message"
+          contenteditable="true"
+          role="textbox"
+          aria-multiline="true"
+          aria-label="Message"
+          data-placeholder="Rédigez votre message ici..."
+        ></div>
+      </div>
+
+      <!-- Pièces jointes -->
+      <div class="contact-field-files">
+        <label class="contact-field-label">Pièces jointes</label>
+
+        <div class="contact-files-drop" id="contact-files-drop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span class="contact-files-drop-text">Glissez vos fichiers ici ou</span>
+          <label class="contact-files-browse" for="contact-files-input">parcourir</label>
+          <input
+            type="file"
+            id="contact-files-input"
+            multiple
+            accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip"
+            class="contact-files-hidden"
+          />
+        </div>
+
+        <!-- Prévisualisation des fichiers sélectionnés -->
+        <div class="contact-files-preview" id="contact-files-preview"></div>
+      </div>
+
+      <!-- Statut d envoi -->
+      <div class="contact-status" id="contact-status" aria-live="polite"></div>
+
+      <!-- Bouton Envoyer -->
+      <div class="contact-submit-wrap">
+        <button class="contact-submit-btn" id="contact-submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Envoyer le message
+        </button>
       </div>
 
     </div>
 
-    <!-- Footer — sa propre boîte -->
-    <footer class="footer">
-      <span>© 2025 Opacorm. Tous droits réservés.</span>
-      <div class="footer-links">
-        <a href="#">Mentions légales</a>
-        <span>·</span>
-        <a href="#">Confidentialité</a>
+    <!-- ── Footer — scroll-triggered reveal ──────────────────────── -->
+    <footer class="contact-footer" id="contact-footer">
+      <span class="contact-footer-copy">© 2025 Opacorm. Tous droits réservés.</span>
+      <div class="contact-footer-links">
+        <a href="#" class="contact-footer-link">Mentions légales</a>
+        <span class="contact-footer-sep">·</span>
+        <a href="#" class="contact-footer-link">Confidentialité</a>
       </div>
     </footer>
 

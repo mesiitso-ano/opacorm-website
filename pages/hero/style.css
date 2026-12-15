@@ -1,7 +1,22 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    HERO — pages/hero/style.css
+   Toutes les classes sont propres à cette page.
+   Aucune classe partagée avec d'autres pages.
+   Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
+/* ── Section Hero : plein écran, pas de scroll ─────────────────────────── */
+#hero {
+  width: 100%;
+  height: calc(100vh - var(--nav-h));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+}
+
+/* ── Layout principal ─────────────────────────────────────────────────── */
 .hero-layout {
   display: flex;
   align-items: center;
@@ -11,10 +26,33 @@
   width: 100%;
 }
 
+/* ── Bloc logo ────────────────────────────────────────────────────────── */
 .hero-logo-block {
+  position: relative;
+  width: 480px;
+  height: 530px;
   flex-shrink: 0;
 }
 
+.hero-logo-noir {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 415px;
+  height: 415px;
+  object-fit: contain;
+}
+
+.hero-logo-rouge {
+  position: absolute;
+  top: 125px;
+  left: 20px;
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+}
+
+/* ── Texte ────────────────────────────────────────────────────────────── */
 .hero-text {
   flex: 1;
 }
@@ -46,19 +84,98 @@
   margin-bottom: 32px;
 }
 
+/* ── CTA — chaque bouton dans sa propre div, libre ───────────────────── */
 .hero-cta {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+  align-items: center;
 }
 
+/* Div conteneur du bouton Produits */
+.hero-cta-products {
+  display: inline-flex;
+}
+
+/* Bouton Produits — dimensions naturelles selon son texte */
+.hero-btn-products {
+  display: inline-flex;
+  align-items: center;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 11px 22px;
+  cursor: pointer;
+  transition: background 0.18s;
+  white-space: nowrap;
+}
+
+.hero-btn-products:hover {
+  background: var(--black-soft);
+}
+
+/* Div conteneur du bouton Mission */
+.hero-cta-mission {
+  display: inline-flex;
+}
+
+/* Bouton Mission — dimensions naturelles selon son texte */
+.hero-btn-mission {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: var(--black);
+  border: 1px solid var(--black);
+  border-radius: var(--r);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 11px 22px;
+  cursor: pointer;
+  transition: background 0.18s;
+  white-space: nowrap;
+}
+
+.hero-btn-mission:hover {
+  background: var(--grey-pale);
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────── */
 @media (max-width: 700px) {
+  #hero {
+    height: auto;
+    min-height: calc(100vh - var(--nav-h));
+    padding: 40px 0;
+  }
+
   .hero-layout {
     flex-direction: column;
     gap: 28px;
     padding: 0 20px;
     text-align: center;
   }
+
+  .hero-logo-block {
+    width: 280px;
+    height: 310px;
+  }
+
+  .hero-logo-noir {
+    width: 240px;
+    height: 240px;
+  }
+
+  .hero-logo-rouge {
+    width: 174px;
+    height: 174px;
+    top: 73px;
+    left: 12px;
+  }
+
   .hero-cta {
     justify-content: center;
   }

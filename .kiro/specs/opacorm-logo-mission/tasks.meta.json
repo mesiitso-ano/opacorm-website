@@ -1,0 +1,345 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Créer NOTES_LOGO_DIMENSIONS.txt avec les dimensions du bloc hero-logo-block (480x530px)": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180317646
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180354040
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180391158
+      }
+    ],
+    "1.2 Documenter image noire logo_dans_word1.png (415x415px, top:0, left:0)": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180330847
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180395564
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180409583
+      }
+    ],
+    "1.3 Documenter image rouge logo_dans_word0.png (300x300px, top:125px, left:20px)": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180334925
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180413772
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180426390
+      }
+    ],
+    "2.1 Confirmer que logo_dans_word.files/ contient bien logo_dans_word0.png et logo_dans_word1.png (ne pas les supprimer)": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180337645
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180430431
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180444634
+      }
+    ],
+    "2.2 Supprimer logo_opacorm.html": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180338554
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180448116
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180468566
+      }
+    ],
+    "2.3 Vérifier que index.html ne contient aucune référence à logo_opacorm.html": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180339089
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180472862
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180486302
+      }
+    ],
+    "3.1 Dans index.html section #about : ajouter `<div class=\"mission-logo\"><img src=\"opacorm.svg\" alt=\"Logo Opacorm\" /></div>` après `.pillars`": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180339832
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180497245
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180519236
+      }
+    ],
+    "3.2 Dans styles.css section PAGE 2 : ajouter les règles `.mission-logo` et `.mission-logo img`": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180340298
+      },
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180523427
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180690659
+      }
+    ],
+    "3.3 Vérification FORTRESS frontend : pas d'erreur HTML, pas de class orpheline, pas de débordement visible": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180340974
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180695122
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180721674
+      }
+    ],
+    "Le HTML est valide (balises fermées, attribut alt présent)": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180341521
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180725284
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180734409
+      }
+    ],
+    "Le CSS utilise uniquement des propriétés stables (flex, height, object-fit)": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180341968
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180738215
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180745626
+      }
+    ],
+    "La source SVG existe bien à la racine (`opacorm.svg` présent)": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180342386
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180749577
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180757123
+      }
+    ],
+    "Aucun élément existant n'a été modifié ou déplacé": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180342877
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180760871
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180786909
+      }
+    ],
+    "4.1 Créer CAHIER_DE_CHARGES.md à la racine avec tableau horodaté de toutes les actions": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180343334
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180793841
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180835457
+      }
+    ],
+    "4.2 `git add NOTES_LOGO_DIMENSIONS.txt CAHIER_DE_CHARGES.md index.html styles.css`": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180343749
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180839450
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180871969
+      }
+    ],
+    "4.3 `git commit -m \"feat: add opacorm.svg on mission page, remove logo_opacorm.html\"`": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180344119
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180876652
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180896634
+      }
+    ],
+    "4.4 `git push origin main`": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180345025
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180900765
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180933540
+      }
+    ],
+    "4.5 Vérifier que le push a réussi (exit code 0 ou message de confirmation)": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180345703
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180938325
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180948893
+      }
+    ],
+    "`git status` = working tree clean": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180346055
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180953228
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797181021236
+      }
+    ],
+    "Push accepté par origin sans erreur": [
+      {
+        "executionId": "a4013837-eead-4ef4-bd4e-745111c3e2a2",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797180346686
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797181026657
+      },
+      {
+        "executionId": "f740c49f-7828-47b8-ada2-286313ed03cb",
+        "chatSessionId": "sess_79527561-482b-448f-b379-532bbe46b794",
+        "timestamp": 1797181031978
+      }
+    ]
+  }
+}

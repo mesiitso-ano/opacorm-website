@@ -1,6 +1,9 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
-   styles.css — Styles globaux Opacorm
-   Chaque page a ses propres styles dans pages/<page>/style.css
+   styles.css — Styles GLOBAUX Opacorm
+   Contient uniquement : reset, variables, nav, page-slot, dots
+   Chaque page définit ses propres classes dans pages/<page>/style.css
+   Aucun .btn, .page-inner, .page-heading ni autre classe partagée ici.
+   Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Reset ─────────────────────────────────────────────────────────────── */
@@ -66,6 +69,7 @@ button {
   height: var(--nav-h);
   z-index: 200;
   background: var(--white);
+  border-bottom: 1px solid var(--border);
 }
 
 .nav-inner {
@@ -140,131 +144,52 @@ button {
   border-radius: 2px;
 }
 
-/* ── Systeme de pages ──────────────────────────────────────────────────── */
-.pages {
+/* ── Zone de pages (slot scrollable) ──────────────────────────────────── */
+/* Hero : overflow: hidden dans son propre style.css pour bloquer le scroll */
+/* Pages 2-4 : hauteur naturelle du contenu, scroll activé                 */
+#page-slot {
   position: fixed;
   top: var(--nav-h);
   left: 0;
   right: 0;
   bottom: 0;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Défilement fluide sur iOS */
+  -webkit-overflow-scrolling: touch;
 }
 
-.page {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-  background: var(--white);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(24px);
-  transition: opacity var(--transition), transform var(--transition);
+/* Animation d'entrée/sortie sur le contenu injecté */
+#page-slot > .page-section {
+  animation: slot-in 0.36s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.page.active {
-  opacity: 1;
-  pointer-events: all;
-  transform: translateY(0);
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.page.exit-up {
-  opacity: 0;
-  transform: translateY(-24px);
-  pointer-events: none;
+/* Sortie (classe ajoutée par app.js avant le swap) */
+#page-slot > .page-section.exit-up {
+  animation: slot-out-up 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.page.exit-down {
-  opacity: 0;
-  transform: translateY(24px);
-  pointer-events: none;
+#page-slot > .page-section.exit-down {
+  animation: slot-out-down 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-/* Conteneur interieur de page */
-.page-inner {
-  width: 100%;
-  max-width: 900px;
-  padding: 0 40px;
-  overflow: hidden;
-  position: relative;
+@keyframes slot-out-up {
+  to { opacity: 0; transform: translateY(-20px); }
 }
 
-/* ── Headings partagés ─────────────────────────────────────────────────── */
-.page-label {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--grey);
-  margin-bottom: 10px;
-}
-
-.page-heading {
-  margin-bottom: 40px;
-}
-
-.page-heading h2 {
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: var(--black);
-  line-height: 1.1;
-  margin-bottom: 10px;
-}
-
-.page-heading p {
-  font-size: 15px;
-  color: var(--grey);
-  line-height: 1.65;
-}
-
-/* ── Boutons partagés ──────────────────────────────────────────────────── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 11px 22px;
-  border-radius: var(--r);
-  font-size: 14px;
-  font-weight: 600;
-  font-family: var(--font);
-  cursor: pointer;
-  transition: all 0.18s;
-  border: none;
-  white-space: nowrap;
-}
-
-.btn-dark {
-  background: var(--black);
-  color: var(--white);
-}
-
-.btn-dark:hover {
-  background: var(--black-soft);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--black);
-  border: 1px solid var(--black);
-}
-
-.btn-outline:hover {
-  background: var(--grey-pale);
-}
-
-.btn-sm {
-  padding: 8px 16px;
-  font-size: 13px;
-}
-
-.btn svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
+@keyframes slot-out-down {
+  to { opacity: 0; transform: translateY(20px); }
 }
 
 /* ── Dots de navigation ────────────────────────────────────────────────── */
@@ -325,10 +250,6 @@ button {
 
   .nav-toggle {
     display: flex;
-  }
-
-  .page-inner {
-    padding: 0 20px;
   }
 
   .dots {

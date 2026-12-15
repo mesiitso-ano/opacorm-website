@@ -1,34 +1,40 @@
-<!-- ═══════════════════════════════════════════════════════════════
-     PAGE 1 — HERO
-     Fichier : pages/hero/section.html
-     Style   : pages/hero/style.css
-     Script  : pages/hero/script.js (vide — logique globale dans app.js)
-════════════════════════════════════════════════════════════════════ -->
-<section class="page active" id="hero">
+<!-- ════════════════════════════════════════════════════════════════════
+     HERO — pages/hero/section.html
+     Fragment injecté dans #page-slot par app.js
+     Style : pages/hero/style.css  |  Script : pages/hero/script.js
+     Mis à jour : 2025-07-14
+════════════════════════════════════════════════════════════════════════ -->
+<section id="hero">
   <div class="hero-layout">
 
     <!-- Bloc logo double (noir + rouge superposés) -->
-    <div class="hero-logo-block" style="position:relative;width:480px;height:530px;">
+    <div class="hero-logo-block">
       <img
         src="logo_dans_word.files/logo_dans_word1.png"
         alt="Opacorm noir"
-        style="position:absolute;top:0;left:0;width:415px;height:415px;object-fit:contain;"
+        class="hero-logo-noir"
       />
       <img
         src="logo_dans_word.files/logo_dans_word0.png"
         alt="Opacorm rouge"
-        style="position:absolute;top:125px;left:20px;width:300px;height:300px;object-fit:contain;"
+        class="hero-logo-rouge"
       />
     </div>
 
-    <!-- Texte et CTA -->
+    <!-- Texte accroche -->
     <div class="hero-text">
       <p class="hero-label">Outils digitaux pour l'Afrique</p>
       <h1 class="hero-title">Construire l'infrastructure<br/>numérique de l'Afrique.</h1>
       <p class="hero-sub">Nous concevons des plateformes adaptées aux réalités du continent — robustes, accessibles, pensées pour durer.</p>
+
+      <!-- CTA — chaque bouton a sa propre class, libre -->
       <div class="hero-cta">
-        <button class="btn btn-dark" data-goto="products">Nos produits</button>
-        <button class="btn btn-outline" data-goto="about">Notre mission</button>
+        <div class="hero-cta-products">
+          <button class="hero-btn-products" data-goto="products">Nos produits</button>
+        </div>
+        <div class="hero-cta-mission">
+          <button class="hero-btn-mission" data-goto="about">Notre mission</button>
+        </div>
       </div>
     </div>
 

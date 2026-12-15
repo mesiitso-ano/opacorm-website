@@ -1,121 +1,273 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    CONTACT — pages/contact/script.js
-   Envoi via Web3Forms (pas de backend requis)
-   Clé API : 3481c2ae-b1bf-4a73-adaf-e02da91d0d4b
+   Chargé dynamiquement par app.js après injection du fragment.
+   Envoi via backend Node.js sur Render (POST https://api-opacorm.onrender.com/send)
+   Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
-function initContact() {
-  var btn          = document.getElementById('assistance-btn');
-  var form         = document.getElementById('assistance-form');
-  var send         = document.getElementById('assistance-send');
-  var cancel       = document.getElementById('assistance-cancel');
-  var inputEmail   = document.getElementById('assistance-email');
-  var inputMessage = document.getElementById('assistance-message');
+/* URL du backend Render — à mettre à jour quand le service est créé */
+var BACKEND_URL = 'https://api-opacorm.onrender.com/send';
 
-  if (!btn || !form) return;
+(function initContact() {
 
-  /* ── Ouvrir / fermer l'accordéon ─────────────────────────────── */
-  btn.addEventListener('click', function () {
-    form.classList.contains('open') ? closeForm() : openForm();
-  });
+  /* ── Éléments ──────────────────────────────────────────────────── */
+  var fieldNom       = document.getElementById('contact-nom');
+  var fieldPrenom    = document.getElementById('contact-prenom');
+  var fieldEmail     = document.getElementById('contact-email');
+  var fieldTel       = document.getElementById('contact-telephone');
+  var fieldObjet     = document.getElementById('contact-objet');
+  var fieldMessage   = document.getElementById('contact-message');
+  var filesInput     = document.getElementById('contact-files-input');
+  var filesDrop      = document.getElementById('contact-files-drop');
+  var filesPreview   = document.getElementById('contact-files-preview');
+  var statusEl       = document.getElementById('contact-status');
+  var submitBtn      = document.getElementById('contact-submit');
+  var toolbar        = document.getElementById('contact-toolbar');
+  var footer         = document.getElementById('contact-footer');
 
-  if (cancel) {
-    cancel.addEventListener('click', closeForm);
+  if (!submitBtn) return;
+
+  /* ── Tableau des fichiers sélectionnés ─────────────────────────── */
+  var selectedFiles = [];
+
+  /* ── Barre de mise en forme (contenteditable) ──────────────────── */
+  if (toolbar && fieldMessage) {
+    toolbar.addEventListener('mousedown', function(e) {
+      var btn = e.target.closest('.contact-toolbar-btn');
+      if (!btn) return;
+      e.preventDefault(); /* conserver le focus sur l'éditeur */
+
+      var cmd = btn.dataset.cmd;
+      if (cmd) {
+        document.execCommand(cmd, false, null);
+        fieldMessage.focus();
+      }
+    });
+
+    /* Mettre à jour l'état actif des boutons selon la sélection */
+    fieldMessage.addEventListener('keyup', syncToolbar);
+    fieldMessage.addEventListener('mouseup', syncToolbar);
+    fieldMessage.addEventListener('selectionchange', syncToolbar);
   }
 
-  /* ── Envoi via Web3Forms ─────────────────────────────────────── */
-  if (send) {
-    send.addEventListener('click', function () {
-      var email   = inputEmail   ? inputEmail.value.trim()   : '';
-      var message = inputMessage ? inputMessage.value.trim() : '';
-
-      /* Validation email */
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        inputEmail.focus();
-        inputEmail.style.borderColor = '#e00';
-        return;
+  function syncToolbar() {
+    if (!toolbar) return;
+    var cmds = ['bold', 'italic', 'underline', 'insertUnorderedList', 'insertOrderedList'];
+    cmds.forEach(function(cmd) {
+      var btn = toolbar.querySelector('[data-cmd="' + cmd + '"]');
+      if (btn) {
+        btn.classList.toggle('active', document.queryCommandState(cmd));
       }
-      inputEmail.style.borderColor = '';
-
-      /* Désactiver le bouton pendant l'envoi */
-      send.disabled = true;
-      send.textContent = 'Envoi...';
-
-      /* Requête Web3Forms */
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: '3481c2ae-b1bf-4a73-adaf-e02da91d0d4b',
-          subject:    'Assistance Opacorm — ' + email,
-          from_name:  'Site Opacorm',
-          email:      email,
-          message:    message || '(aucun message)'
-        })
-      })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (data.success) {
-          /* Succès — message de confirmation */
-          showStatus('Message envoyé. Nous vous répondrons bientôt.', 'ok');
-          closeForm();
-        } else {
-          /* Erreur retournée par Web3Forms */
-          showStatus('Erreur lors de l\'envoi. Réessayez.', 'err');
-          resetSendBtn();
-        }
-      })
-      .catch(function () {
-        showStatus('Pas de connexion. Réessayez.', 'err');
-        resetSendBtn();
-      });
     });
   }
 
-  /* ── Helpers ─────────────────────────────────────────────────── */
-  function openForm() {
-    form.classList.add('open');
-    btn.setAttribute('aria-expanded', 'true');
-    if (inputEmail) setTimeout(function () { inputEmail.focus(); }, 300);
+  /* ── Gestion des fichiers ───────────────────────────────────────── */
+  if (filesInput) {
+    filesInput.addEventListener('change', function() {
+      addFiles(Array.from(filesInput.files));
+      filesInput.value = ''; /* reset pour permettre de re-sélectionner le même fichier */
+    });
   }
 
-  function closeForm() {
-    form.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-    if (inputEmail)   inputEmail.value   = '';
-    if (inputMessage) inputMessage.value = '';
-    if (inputEmail)   inputEmail.style.borderColor = '';
-    resetSendBtn();
-    removeStatus();
+  if (filesDrop) {
+    /* Clic sur la zone → ouvrir le sélecteur */
+    filesDrop.addEventListener('click', function(e) {
+      if (e.target.closest('.contact-files-browse')) return; /* le label s'en charge */
+      filesInput.click();
+    });
+
+    /* Drag & drop */
+    filesDrop.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      filesDrop.classList.add('dragover');
+    });
+
+    filesDrop.addEventListener('dragleave', function() {
+      filesDrop.classList.remove('dragover');
+    });
+
+    filesDrop.addEventListener('drop', function(e) {
+      e.preventDefault();
+      filesDrop.classList.remove('dragover');
+      addFiles(Array.from(e.dataTransfer.files));
+    });
   }
 
-  function resetSendBtn() {
-    send.disabled = false;
-    send.innerHTML =
+  function addFiles(newFiles) {
+    newFiles.forEach(function(f) {
+      /* Éviter les doublons par nom */
+      var exists = selectedFiles.some(function(sf) { return sf.name === f.name && sf.size === f.size; });
+      if (!exists) {
+        selectedFiles.push(f);
+        renderFileItem(f);
+      }
+    });
+  }
+
+  function renderFileItem(file) {
+    if (!filesPreview) return;
+
+    var item = document.createElement('div');
+    item.className = 'contact-file-item';
+    item.dataset.name = file.name;
+
+    var isImage = file.type.startsWith('image/');
+
+    if (isImage) {
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = document.createElement('img');
+        img.src = e.target.result;
+        img.className = 'contact-file-thumb';
+        img.alt = file.name;
+        item.prepend(img);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      var iconWrap = document.createElement('div');
+      iconWrap.className = 'contact-file-icon';
+      iconWrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+      item.appendChild(iconWrap);
+    }
+
+    var name = document.createElement('span');
+    name.className = 'contact-file-name';
+    name.textContent = file.name;
+    item.appendChild(name);
+
+    var removeBtn = document.createElement('button');
+    removeBtn.className = 'contact-file-remove';
+    removeBtn.innerHTML = '&#10005;';
+    removeBtn.title = 'Supprimer';
+    removeBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      selectedFiles = selectedFiles.filter(function(f) { return !(f.name === file.name && f.size === file.size); });
+      item.remove();
+    });
+    item.appendChild(removeBtn);
+
+    filesPreview.appendChild(item);
+  }
+
+  /* ── Validation ─────────────────────────────────────────────────── */
+  function validate() {
+    var ok = true;
+
+    [fieldNom, fieldPrenom, fieldEmail, fieldObjet].forEach(function(el) {
+      if (!el) return;
+      if (!el.value.trim()) {
+        el.classList.add('error');
+        ok = false;
+      } else {
+        el.classList.remove('error');
+      }
+    });
+
+    if (fieldEmail && fieldEmail.value.trim()) {
+      var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!re.test(fieldEmail.value.trim())) {
+        fieldEmail.classList.add('error');
+        ok = false;
+      }
+    }
+
+    return ok;
+  }
+
+  /* ── Envoi du formulaire ─────────────────────────────────────────── */
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      clearStatus();
+
+      if (!validate()) {
+        setStatus('Veuillez remplir tous les champs obligatoires.', 'err');
+        return;
+      }
+
+      /* Construire FormData (supporte les fichiers) */
+      var fd = new FormData();
+      fd.append('nom',       fieldNom    ? fieldNom.value.trim()    : '');
+      fd.append('prenom',    fieldPrenom ? fieldPrenom.value.trim() : '');
+      fd.append('email',     fieldEmail  ? fieldEmail.value.trim()  : '');
+      fd.append('telephone', fieldTel    ? fieldTel.value.trim()    : '');
+      fd.append('objet',     fieldObjet  ? fieldObjet.value.trim()  : '');
+      /* message HTML depuis contenteditable */
+      fd.append('message',   fieldMessage ? fieldMessage.innerHTML  : '');
+
+      selectedFiles.forEach(function(file) {
+        fd.append('files', file, file.name);
+      });
+
+      /* Désactiver le bouton pendant l'envoi */
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours...';
+
+      fetch(BACKEND_URL, { method: 'POST', body: fd })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (data.success) {
+            setStatus('Message envoyé avec succès. Nous vous répondrons bientôt !', 'ok');
+            resetForm();
+          } else {
+            setStatus('Erreur lors de l\'envoi : ' + (data.error || 'Réessayez.'), 'err');
+            resetSubmitBtn();
+          }
+        })
+        .catch(function() {
+          setStatus('Pas de connexion au serveur. Réessayez dans quelques instants.', 'err');
+          resetSubmitBtn();
+        });
+    });
+  }
+
+  /* ── Helpers ─────────────────────────────────────────────────────── */
+  function resetForm() {
+    [fieldNom, fieldPrenom, fieldEmail, fieldTel, fieldObjet].forEach(function(el) {
+      if (el) { el.value = ''; el.classList.remove('error'); }
+    });
+    if (fieldMessage) fieldMessage.innerHTML = '';
+    selectedFiles = [];
+    if (filesPreview) filesPreview.innerHTML = '';
+    resetSubmitBtn();
+  }
+
+  function resetSubmitBtn() {
+    if (!submitBtn) return;
+    submitBtn.disabled = false;
+    submitBtn.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
         '<line x1="22" y1="2" x2="11" y2="13"/>' +
         '<polygon points="22 2 15 22 11 13 2 9 22 2"/>' +
-      '</svg> Envoyer';
+      '</svg> Envoyer le message';
   }
 
-  function showStatus(text, type) {
-    removeStatus();
-    var el = document.createElement('p');
-    el.id = 'assistance-status';
-    el.textContent = text;
-    el.style.cssText =
-      'margin-top:10px;font-size:13px;font-weight:600;' +
-      (type === 'ok'
-        ? 'color:#1a7a1a;'
-        : 'color:#cc0000;');
-    var wrap = document.getElementById('assistance-form');
-    if (wrap) wrap.parentNode.insertBefore(el, wrap.nextSibling);
+  function setStatus(text, type) {
+    if (!statusEl) return;
+    statusEl.textContent = text;
+    statusEl.className = 'contact-status ' + type;
   }
 
-  function removeStatus() {
-    var el = document.getElementById('assistance-status');
-    if (el) el.remove();
+  function clearStatus() {
+    if (!statusEl) return;
+    statusEl.textContent = '';
+    statusEl.className = 'contact-status';
   }
-}
 
-document.addEventListener('DOMContentLoaded', initContact);
+  /* ── Footer scroll-triggered reveal (IntersectionObserver) ────────── */
+  if (footer) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          footer.classList.add('visible');
+          observer.disconnect(); /* déclenche une seule fois */
+        }
+      });
+    }, {
+      root:      document.getElementById('page-slot'),
+      threshold: 0.2
+    });
+
+    observer.observe(footer);
+  }
+
+})();

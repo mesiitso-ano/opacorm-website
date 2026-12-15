@@ -1,243 +1,373 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    CONTACT — pages/contact/style.css
+   Toutes les classes sont propres à cette page.
+   Page scrollable. Footer avec scroll-triggered reveal (IntersectionObserver).
+   Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
-/* Liste des lignes contact */
-.contact-list {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  overflow: hidden;
-}
-
-/* Une ligne contact */
-.contact-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--border);
-  transition: background 0.15s;
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
-}
-
-.contact-row:last-child {
-  border-bottom: none;
-}
-
-.contact-row:hover {
-  background: var(--grey-pale);
-}
-
-/* Icone ronde dans la ligne */
-.contact-icon {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--black);
-}
-
-.contact-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* Texte label + valeur */
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-}
-
-.contact-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--grey);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.contact-value {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--black);
-}
-
-/* Fleche a droite */
-.contact-arrow {
-  width: 16px;
-  height: 16px;
-  color: var(--grey-light);
-  flex-shrink: 0;
-}
-
-.contact-row:hover .contact-arrow {
-  color: var(--black);
-}
-
-/* ── Bouton Assistance ──────────────────────────────────────────── */
-.assistance-wrap {
-  margin-top: 20px;
-}
-
-.assistance-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 22px;
-  background: var(--black);
-  color: var(--white);
-  border: none;
-  border-radius: var(--r);
-  font-size: 14px;
-  font-weight: 600;
-  font-family: var(--font);
-  cursor: pointer;
-  transition: background 0.18s;
-}
-
-.assistance-btn:hover {
-  background: var(--black-soft);
-}
-
-.assistance-btn svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-
-/* ── Formulaire accordeon ───────────────────────────────────────── */
-.assistance-form {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.25s ease,
-              margin-top 0.25s ease;
-  opacity: 0;
-  margin-top: 0;
-}
-
-.assistance-form.open {
-  max-height: 320px;
-  opacity: 1;
-  margin-top: 16px;
-}
-
-/* Boite du formulaire */
-.assistance-form-box {
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  padding: 24px;
+/* ── Section — hauteur naturelle ────────────────────────────────────────── */
+#contact {
+  width: 100%;
+  min-height: calc(100vh - var(--nav-h));
   background: var(--white);
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 0 60px;
 }
 
-/* Champ email */
-.assistance-field {
+/* ── Conteneur interne ───────────────────────────────────────────────────── */
+.contact-container {
+  width: 100%;
+  max-width: 700px;
+  padding: 0 40px;
+}
+
+/* ── En-tête ─────────────────────────────────────────────────────────────── */
+.contact-heading {
+  margin-bottom: 36px;
+}
+
+.contact-heading-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 10px;
+}
+
+.contact-heading-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--black);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.contact-heading-sub {
+  font-size: 15px;
+  color: var(--grey);
+  line-height: 1.65;
+}
+
+/* ── Formulaire ──────────────────────────────────────────────────────────── */
+.contact-form-wrap {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px;
+  background: var(--white);
 }
 
-.assistance-field label {
+/* ── Ligne double champs ─────────────────────────────────────────────────── */
+.contact-row-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ── Label ───────────────────────────────────────────────────────────────── */
+.contact-field-label {
+  display: block;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--grey);
+  margin-bottom: 6px;
 }
 
-.assistance-field input,
-.assistance-field textarea {
+/* ── Input texte/email/tel ───────────────────────────────────────────────── */
+/* Chaque champ est dans sa propre div, ce style ne s applique qu aux inputs
+   qui en font partie — pas de forcage de dimension depuis le parent.         */
+.contact-field-input {
+  width: 100%;
   font-family: var(--font);
   font-size: 14px;
   color: var(--black);
   background: var(--grey-pale);
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 10px 14px;
   outline: none;
-  transition: border-color 0.15s;
-  resize: none;
+  transition: border-color 0.15s, background 0.15s;
 }
 
-.assistance-field input:focus,
-.assistance-field textarea:focus {
+.contact-field-input:focus {
   border-color: var(--black);
   background: var(--white);
 }
 
-/* Message court sous le champ */
-.assistance-field textarea {
-  height: 72px;
+.contact-field-input.error {
+  border-color: #cc0000;
 }
 
-/* Ligne boutons */
-.assistance-actions {
+/* ── Champs individuels — chacun dans sa propre div ─────────────────────── */
+.contact-field-nom,
+.contact-field-prenom,
+.contact-field-email,
+.contact-field-telephone,
+.contact-field-objet,
+.contact-field-message,
+.contact-field-files {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Barre d outils de mise en forme ────────────────────────────────────── */
+.contact-toolbar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 2px;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: 6px 8px;
+  background: var(--grey-pale);
 }
 
-/* Bouton envoyer */
-.assistance-send {
+.contact-toolbar-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 20px;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-family: var(--font);
+  color: var(--grey-dark);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  min-width: 28px;
+  height: 28px;
+  line-height: 1;
+}
+
+.contact-toolbar-btn:hover {
+  background: var(--border);
+  color: var(--black);
+}
+
+.contact-toolbar-btn.active {
+  background: var(--black);
+  color: var(--white);
+}
+
+.contact-toolbar-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* ── Zone de message riche (contenteditable) ─────────────────────────────── */
+.contact-message-editor {
+  width: 100%;
+  min-height: 140px;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--black);
+  background: var(--grey-pale);
+  border: 1px solid var(--border);
+  border-radius: 0 0 8px 8px;
+  padding: 12px 14px;
+  outline: none;
+  line-height: 1.65;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.contact-message-editor:focus {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+/* Placeholder via attribut data-placeholder */
+.contact-message-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--grey-light);
+  pointer-events: none;
+}
+
+/* ── Zone de dépôt de fichiers ───────────────────────────────────────────── */
+.contact-files-drop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  background: var(--grey-pale);
+  transition: border-color 0.15s, background 0.15s;
+  cursor: pointer;
+}
+
+.contact-files-drop.dragover {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.contact-files-drop svg {
+  width: 20px;
+  height: 20px;
+  color: var(--grey);
+  flex-shrink: 0;
+}
+
+.contact-files-drop-text {
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.contact-files-browse {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--black);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact-files-hidden {
+  display: none;
+}
+
+/* ── Prévisualisation fichiers ───────────────────────────────────────────── */
+.contact-files-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.contact-file-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.contact-file-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--grey-pale);
+  display: block;
+}
+
+.contact-file-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--grey-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-file-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--grey);
+}
+
+.contact-file-name {
+  font-size: 11px;
+  color: var(--grey);
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.contact-file-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background 0.12s;
+}
+
+.contact-file-remove:hover {
+  background: #cc0000;
+}
+
+/* ── Statut d envoi ──────────────────────────────────────────────────────── */
+.contact-status {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 20px;
+  transition: opacity 0.2s;
+}
+
+.contact-status.ok  { color: #1a7a1a; }
+.contact-status.err { color: #cc0000; }
+
+/* ── Bouton Envoyer — dimensions naturelles selon son contenu ────────────── */
+.contact-submit-wrap {
+  display: flex;
+}
+
+.contact-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: var(--black);
   color: var(--white);
   border: none;
   border-radius: var(--r);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   font-family: var(--font);
+  padding: 12px 28px;
   cursor: pointer;
-  transition: background 0.18s;
+  transition: background 0.18s, opacity 0.18s;
+  white-space: nowrap;
 }
 
-.assistance-send:hover {
+.contact-submit-btn:hover {
   background: var(--black-soft);
 }
 
-.assistance-send svg {
-  width: 13px;
-  height: 13px;
+.contact-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-/* Bouton annuler */
-.assistance-cancel {
-  background: none;
-  border: none;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--grey);
-  cursor: pointer;
-  font-family: var(--font);
-  padding: 9px 12px;
-  border-radius: var(--r);
-  transition: color 0.15s, background 0.15s;
+.contact-submit-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
-.assistance-cancel:hover {
-  color: var(--black);
-  background: var(--grey-pale);
-}
-
-/* ── Footer ─────────────────────────────────────────────────────── */
-.footer {
-  margin-top: 32px;
+/* ── Footer — scroll-triggered reveal via IntersectionObserver ───────────── */
+.contact-footer {
+  margin-top: 48px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
   display: flex;
@@ -247,14 +377,61 @@
   gap: 10px;
   font-size: 12px;
   color: var(--grey);
+
+  /* État initial — invisible, décalé vers le bas */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
-.footer-links {
+/* Classe ajoutée par IntersectionObserver quand le footer est visible */
+.contact-footer.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-footer-copy {
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.contact-footer-links {
   display: flex;
   gap: 10px;
   align-items: center;
 }
 
-.footer-links a:hover {
+.contact-footer-sep {
+  color: var(--grey-light);
+}
+
+.contact-footer-link {
+  color: var(--grey);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.contact-footer-link:hover {
   color: var(--black);
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .contact-container {
+    padding: 0 20px;
+  }
+
+  .contact-row-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-wrap {
+    padding: 20px;
+  }
+
+  .contact-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 }

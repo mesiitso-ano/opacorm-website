@@ -1,14 +1,67 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    ABOUT / MISSION — pages/about/style.css
+   Toutes les classes sont propres à cette page.
+   Page scrollable si le contenu dépasse la fenêtre.
+   Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
-.pillars {
+/* ── Section — hauteur naturelle selon contenu ──────────────────────────── */
+#about {
+  width: 100%;
+  min-height: calc(100vh - var(--nav-h));
+  background: var(--white);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 0 60px;
+}
+
+/* ── Conteneur interne ───────────────────────────────────────────────────── */
+.about-container {
+  width: 100%;
+  max-width: 900px;
+  padding: 0 40px;
+}
+
+/* ── En-tête ─────────────────────────────────────────────────────────────── */
+.about-heading {
+  margin-bottom: 40px;
+}
+
+.about-heading-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 10px;
+}
+
+.about-heading-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--black);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.about-heading-sub {
+  font-size: 15px;
+  color: var(--grey);
+  line-height: 1.65;
+}
+
+/* ── Grille 4 piliers ────────────────────────────────────────────────────── */
+.about-pillars {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
-.pillar {
+/* ── Pilier — chacun libre dans sa propre div ────────────────────────────── */
+.about-pillar {
   padding: 24px;
   border: 1px solid var(--border);
   border-radius: var(--r);
@@ -16,58 +69,63 @@
   transition: border-color 0.2s;
 }
 
-.pillar:hover {
+.about-pillar:hover {
   border-color: var(--black);
 }
 
-.pillar-icon {
+.about-pillar-icon {
   width: 32px;
   height: 32px;
   margin-bottom: 14px;
   color: var(--black);
 }
 
-.pillar-icon svg {
+.about-pillar-icon svg {
   width: 100%;
   height: 100%;
 }
 
-.pillar h3 {
+.about-pillar-title {
   font-size: 14px;
   font-weight: 700;
   color: var(--black);
   margin-bottom: 7px;
 }
 
-.pillar p {
+.about-pillar-text {
   font-size: 13px;
   color: var(--grey);
   line-height: 1.55;
 }
 
-.mission-logo {
+/* ── Logo Opacorm ─────────────────────────────────────────────────────────── */
+.about-logo-wrap {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 24px;
+  margin-top: 40px;
 }
 
-.mission-logo img {
+.about-logo {
   height: 90px;
   width: auto;
   display: block;
-  flex-shrink: 0;
   object-fit: contain;
 }
 
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .pillars {
+  .about-pillars {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 700px) {
-  .pillars {
+  .about-container {
+    padding: 0 20px;
+  }
+
+  .about-pillars {
     grid-template-columns: 1fr;
   }
 }

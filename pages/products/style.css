@@ -1,15 +1,70 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    PRODUCTS — pages/products/style.css
+   Toutes les classes sont propres à cette page.
+   Page scrollable si le contenu dépasse la fenêtre.
+   Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
-.app-grid {
+/* ── Section — hauteur naturelle ────────────────────────────────────────── */
+#products {
+  width: 100%;
+  min-height: calc(100vh - var(--nav-h));
+  background: var(--white);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+/* ── Conteneur interne ───────────────────────────────────────────────────── */
+.products-container {
+  width: 100%;
+  max-width: 900px;
+  padding: 0 40px;
+  position: relative;
+}
+
+/* ── En-tête ─────────────────────────────────────────────────────────────── */
+.products-heading {
+  margin-bottom: 40px;
+}
+
+.products-heading-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 10px;
+}
+
+.products-heading-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--black);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.products-heading-sub {
+  font-size: 15px;
+  color: var(--grey);
+  line-height: 1.65;
+}
+
+/* ── Grille icônes ───────────────────────────────────────────────────────── */
+.products-grid {
   display: flex;
   gap: 32px;
   align-items: flex-start;
   margin-bottom: 32px;
+  flex-wrap: wrap;
 }
 
-.app-icon-wrap {
+/* ── Icône d'application ─────────────────────────────────────────────────── */
+.product-icon-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -18,16 +73,16 @@
   transition: transform 0.2s;
 }
 
-.app-icon-wrap:not(.muted):hover {
+.product-icon-wrap:not(.product-icon-wrap--muted):hover {
   transform: translateY(-4px);
 }
 
-.app-icon-wrap.muted {
+.product-icon-wrap--muted {
   opacity: 0.4;
   cursor: default;
 }
 
-.app-icon {
+.product-icon {
   width: 80px;
   height: 80px;
   border-radius: 20px;
@@ -35,19 +90,27 @@
   box-shadow: 0 4px 16px rgba(0,0,0,0.12);
 }
 
-.app-icon svg {
+.product-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+.product-icon svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-.app-name {
+.product-name {
   font-size: 13px;
   font-weight: 700;
   color: var(--black);
 }
 
-.app-tag {
+.product-tag {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -56,19 +119,19 @@
   border-radius: 100px;
 }
 
-.app-tag.available {
+.product-tag--available {
   background: var(--black);
   color: var(--white);
 }
 
-.app-tag.soon {
+.product-tag--soon {
   background: var(--grey-pale);
   color: var(--grey);
   border: 1px solid var(--border);
 }
 
-/* Overlay */
-.panel-overlay {
+/* ── Overlay ─────────────────────────────────────────────────────────────── */
+.product-overlay {
   display: none;
   position: fixed;
   inset: 0;
@@ -76,12 +139,12 @@
   background: rgba(0,0,0,0.18);
 }
 
-.panel-overlay.open {
+.product-overlay.open {
   display: block;
 }
 
-/* Panneau produit */
-.app-panel {
+/* ── Panneau détail produit ──────────────────────────────────────────────── */
+.product-panel {
   display: none;
   position: fixed;
   top: 50%;
@@ -95,19 +158,20 @@
   padding: 32px;
   background: var(--white);
   box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-  animation: panel-in 0.25s ease forwards;
+  animation: product-panel-in 0.25s ease forwards;
 }
 
-.app-panel.open {
+.product-panel.open {
   display: block;
 }
 
-@keyframes panel-in {
+@keyframes product-panel-in {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.panel-close {
+/* Bouton fermeture */
+.product-panel-close {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -120,25 +184,26 @@
   transition: background 0.15s;
 }
 
-.panel-close:hover {
+.product-panel-close:hover {
   background: var(--grey-pale);
   color: var(--black);
 }
 
-.panel-close svg {
+.product-panel-close svg {
   width: 16px;
   height: 16px;
   display: block;
 }
 
-.panel-header {
+/* En-tête panneau */
+.product-panel-header {
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 14px;
 }
 
-.panel-icon {
+.product-panel-icon {
   width: 48px;
   height: 48px;
   border-radius: 12px;
@@ -146,46 +211,56 @@
   flex-shrink: 0;
 }
 
-.panel-icon svg {
+.product-panel-icon-img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
 }
 
-.panel-name {
+.product-panel-titles {
+  flex: 1;
+}
+
+.product-panel-name {
   font-size: 20px;
   font-weight: 800;
   color: var(--black);
   letter-spacing: -0.5px;
 }
 
-.panel-line {
+.product-panel-line {
   font-size: 12px;
   font-weight: 600;
   color: var(--grey);
 }
 
-.panel-desc {
+/* Description */
+.product-panel-desc {
   font-size: 13px;
   color: var(--grey-dark);
   line-height: 1.6;
   margin-bottom: 14px;
 }
 
-.panel-features {
+/* Liste fonctionnalités */
+.product-panel-features {
   display: flex;
   flex-direction: column;
   gap: 5px;
   margin-bottom: 20px;
+  list-style: none;
 }
 
-.panel-features li {
+.product-panel-features li {
   font-size: 12px;
   color: var(--grey-dark);
   padding-left: 14px;
   position: relative;
 }
 
-.panel-features li::before {
+.product-panel-features li::before {
   content: "✓";
   position: absolute;
   left: 0;
@@ -193,8 +268,84 @@
   font-size: 11px;
 }
 
-.panel-btns {
+/* ── Boutons téléchargement — chacun libre dans sa div ───────────────────── */
+.product-panel-downloads {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+/* Div conteneur Android */
+.product-dl-android-wrap {
+  display: inline-flex;
+}
+
+/* Bouton Android — dimensions naturelles */
+.product-dl-android {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background 0.18s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.product-dl-android:hover {
+  background: var(--black-soft);
+}
+
+.product-dl-android svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Div conteneur Windows */
+.product-dl-windows-wrap {
+  display: inline-flex;
+}
+
+/* Bouton Windows — dimensions naturelles */
+.product-dl-windows {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: var(--black);
+  border: 1px solid var(--black);
+  border-radius: var(--r);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background 0.18s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.product-dl-windows:hover {
+  background: var(--grey-pale);
+}
+
+.product-dl-windows svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .products-container {
+    padding: 0 20px;
+  }
 }
