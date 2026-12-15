@@ -30,7 +30,7 @@ var SMTP_PORT      = parseInt(process.env.SMTP_PORT || '587', 10);
 var SMTP_USER      = process.env.SMTP_USER;
 var SMTP_PASS      = process.env.SMTP_PASS;
 var DEST_EMAIL     = process.env.DEST_EMAIL;
-var ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://opacorm.vercel.app';
+var ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://opacorm.com';
 
 if (!SMTP_USER || !SMTP_PASS || !DEST_EMAIL) {
   console.error('[server] Variables SMTP_USER, SMTP_PASS et DEST_EMAIL requises.');
@@ -40,16 +40,17 @@ if (!SMTP_USER || !SMTP_PASS || !DEST_EMAIL) {
 /* ── Express ───────────────────────────────────────────────────────────── */
 var app = express();
 
+var ALLOWED_ORIGINS = [
+  'https://opacorm.com',
+  'https://www.opacorm.com',
+  'https://opacorm.vercel.app'
+];
+
 app.use(cors({
   origin: function(origin, cb) {
-    /* Autoriser les requêtes sans origin (Postman, tests locaux) + l'origine Vercel */
-    if (!origin || origin === ALLOWED_ORIGIN) {
-      return cb(null, true);
-    }
-    /* En développement local, autoriser localhost */
-    if (origin && origin.startsWith('http://localhost')) {
-      return cb(null, true);
-    }
+    if (!origin) return cb(null, true); /* Postman / tests locaux */
+    if (ALLOWED_ORIGINS.indexOf(origin) !== -1) return cb(null, true);
+    if (origin.startsWith('http://localhost')) return cb(null, true);
     cb(new Error('CORS refusé pour : ' + origin));
   },
   methods: ['POST', 'OPTIONS'],
