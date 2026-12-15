@@ -91,68 +91,103 @@ function loadPageScript(page, cb) {
   document.body.appendChild(tag);
 }
 
-/* ── Orb animé dans le nav ────────────────────────────────────────────── */
+/* ── Orb animé dans le nav — WebGL Three.js ──────────────────────────── */
 function startOrb() {
   var canvas = document.getElementById('orbCanvas');
-  if (!canvas) return;
+  if (!canvas || typeof THREE === 'undefined') return;
 
-  var ctx    = canvas.getContext('2d');
-  var W      = canvas.width;
-  var H      = canvas.height;
-  var R      = 14;
-  var N      = 120;
-  var angle  = 0;
+  var SIZE = 36;
+  canvas.width  = SIZE;
+  canvas.height = SIZE;
+  canvas.style.width  = SIZE + 'px';
+  canvas.style.height = SIZE + 'px';
+
+  /* ── Renderer WebGL sur le canvas existant ───────────────────────── */
+  var renderer = new THREE.WebGLRenderer({
+    canvas:    canvas,
+    antialias: true,
+    alpha:     true
+  });
+  renderer.setPixelRatio(window.devicePixelRatio || 1);
+  renderer.setSize(SIZE, SIZE);
+  renderer.setClearColor(0x000000, 0);
+
+  /* ── Scène + caméra orthographique ──────────────────────────────── */
+  var scene  = new THREE.Scene();
+  var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+  camera.position.z = 3;
+
+  /* ── Points distribués sur une sphère (Fibonacci) ───────────────── */
+  var N      = 180;
+  var R      = 0.82;
   var golden = Math.PI * (3 - Math.sqrt(5));
 
-  /* Générer les points en distribution de Fibonacci (sphère uniforme) */
-  var pts = [];
+  var positions = new Float32Array(N * 3);
+  var sizes     = new Float32Array(N);
+  var alphas    = new Float32Array(N);
+
   for (var i = 0; i < N; i++) {
     var y     = 1 - (i / (N - 1)) * 2;
-    var r     = Math.sqrt(1 - y * y);
+    var r     = Math.sqrt(Math.max(0, 1 - y * y));
     var theta = golden * i;
-    pts.push({ x: Math.cos(theta) * r, y: y, z: Math.sin(theta) * r });
+    positions[i * 3]     = Math.cos(theta) * r * R;
+    positions[i * 3 + 1] = y * R;
+    positions[i * 3 + 2] = Math.sin(theta) * r * R;
+    sizes[i]  = 1;
+    alphas[i] = 1;
   }
 
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
+  var geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('aSize',    new THREE.BufferAttribute(sizes,     1));
+  geometry.setAttribute('aAlpha',   new THREE.BufferAttribute(alphas,    1));
 
-    var cosA = Math.cos(angle);
-    var sinA = Math.sin(angle);
+  /* ── Shaders — ronds parfaits, dégradé profondeur ───────────────── */
+  var vertexShader = [
+    'attribute float aSize;',
+    'attribute float aAlpha;',
+    'varying float vDepth;',
+    'varying float vAlpha;',
+    'void main() {',
+    '  vec4 mvPos = modelViewMatrix * vec4(position, 1.0);',
+    '  vDepth = (position.z / 0.82 + 1.0) / 2.0;',   /* 0=arrière, 1=avant */
+    '  vAlpha = aAlpha;',
+    '  gl_PointSize = (1.8 + vDepth * 2.2) * ' + (window.devicePixelRatio || 1).toFixed(1) + ';',
+    '  gl_Position = projectionMatrix * mvPos;',
+    '}'
+  ].join('\n');
 
-    /* Rotation Y + tri par profondeur (peindre l'arrière en premier) */
-    var tr = pts.map(function(p) {
-      return {
-        x: p.x * cosA - p.z * sinA,
-        y: p.y,
-        z: p.x * sinA + p.z * cosA
-      };
-    }).sort(function(a, b) { return a.z - b.z; });
+  var fragmentShader = [
+    'varying float vDepth;',
+    'varying float vAlpha;',
+    'void main() {',
+    '  vec2 uv = gl_PointCoord - vec2(0.5);',
+    '  float d = dot(uv, uv);',
+    '  if (d > 0.25) discard;',              /* cercle parfait */
+    '  float edge = 1.0 - smoothstep(0.18, 0.25, d);',
+    '  float gray = 0.85 - vDepth * 0.82;',  /* blanc arrière → noir avant */
+    '  gl_FragColor = vec4(gray, gray, gray, edge * vAlpha);',
+    '}'
+  ].join('\n');
 
-    tr.forEach(function(p) {
-      var sx = W / 2 + p.x * R;
-      var sy = H / 2 - p.y * R;
+  var material = new THREE.ShaderMaterial({
+    vertexShader:   vertexShader,
+    fragmentShader: fragmentShader,
+    transparent:    true,
+    depthWrite:     false
+  });
 
-      /* t = 0 (arrière) → 1 (avant) */
-      var t = (p.z + 1) / 2;
+  var points = new THREE.Points(geometry, material);
+  scene.add(points);
 
-      /* Taille : petits ronds à l'arrière, plus gros en avant */
-      var radius = 0.9 + t * 2.0;
-
-      /* Couleur : gris pâle à l'arrière, noir dense en avant */
-      var lightness = Math.round(200 - t * 190);
-      var alpha     = 0.18 + t * 0.82;
-
-      ctx.beginPath();
-      ctx.arc(sx, sy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(' + lightness + ',' + lightness + ',' + lightness + ',' + alpha.toFixed(2) + ')';
-      ctx.fill();
-    });
-
-    angle += 0.013;
-    requestAnimationFrame(draw);
+  /* ── Boucle de rendu ─────────────────────────────────────────────── */
+  function animate() {
+    requestAnimationFrame(animate);
+    points.rotation.y += 0.012;
+    renderer.render(scene, camera);
   }
 
-  draw();
+  animate();
 }
 
 /* ── Init ──────────────────────────────────────────────────────────────── */
