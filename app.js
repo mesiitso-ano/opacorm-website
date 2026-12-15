@@ -115,7 +115,7 @@ function startOrb() {
   /* ── Scène + caméra orthographique ──────────────────────────────── */
   var scene  = new THREE.Scene();
   var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
-  camera.position.z = 3;
+  camera.position.z = 2;
 
   /* ── Points distribués sur une sphère (Fibonacci) ───────────────── */
   var N      = 180;
@@ -150,9 +150,9 @@ function startOrb() {
     'varying float vAlpha;',
     'void main() {',
     '  vec4 mvPos = modelViewMatrix * vec4(position, 1.0);',
-    '  vDepth = (position.z / 0.82 + 1.0) / 2.0;',   /* 0=arrière, 1=avant */
+    '  vDepth = (position.z / 0.82 + 1.0) / 2.0;',
     '  vAlpha = aAlpha;',
-    '  gl_PointSize = (1.8 + vDepth * 2.2) * ' + (window.devicePixelRatio || 1).toFixed(1) + ';',
+    '  gl_PointSize = 2.5 + vDepth * 3.5;',
     '  gl_Position = projectionMatrix * mvPos;',
     '}'
   ].join('\n');
@@ -215,8 +215,15 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  /* Lancer l'orb */
-  startOrb();
+  /* Lancer l'orb — attendre que Three.js soit chargé */
+  if (typeof THREE !== 'undefined') {
+    startOrb();
+  } else {
+    var threeScript = document.querySelector('script[src*="three"]');
+    if (threeScript) {
+      threeScript.addEventListener('load', startOrb);
+    }
+  }
 
   /* Charger la page Hero au démarrage */
   var slot = document.getElementById('page-slot');
