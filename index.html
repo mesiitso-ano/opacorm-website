@@ -5,16 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Opacorm — Outils digitaux pour l'Afrique</title>
   <meta name="description" content="Opacorm développe des outils digitaux pour les entreprises et créateurs africains." />
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
-  <link rel="icon" type="image/x-icon" href="CONEP logo not.ico">
-  <link rel="apple-touch-icon" href="CONEP logo not.ico">
+
+  <!-- Styles globaux -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Styles par page -->
+  <link rel="stylesheet" href="pages/hero/style.css" />
+  <link rel="stylesheet" href="pages/about/style.css" />
+  <link rel="stylesheet" href="pages/products/style.css" />
+  <link rel="stylesheet" href="pages/contact/style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="CONEP logo not.ico" />
+  <link rel="apple-touch-icon" href="CONEP logo not.ico" />
 </head>
 <body>
 
-  <!-- NAV -->
+  <!-- ═══════════════════════════════════════════════════════════════
+       NAV
+  ════════════════════════════════════════════════════════════════════ -->
   <nav class="nav">
     <div class="nav-inner">
       <button class="nav-logo" data-goto="hero">Opacorm</button>
@@ -33,16 +47,22 @@
     </div>
   </nav>
 
-  <!-- PAGES -->
+  <!-- ═══════════════════════════════════════════════════════════════
+       PAGES
+  ════════════════════════════════════════════════════════════════════ -->
   <div class="pages">
 
-    <!-- PAGE 1 : HERO -->
+    <!-- ── PAGE 1 : HERO ─────────────────────────────────────────── -->
     <section class="page active" id="hero">
       <div class="hero-layout">
+
         <div class="hero-logo-block" style="position:relative;width:480px;height:530px;">
-          <img src="logo_dans_word.files/logo_dans_word1.png" alt="Opacorm noir" style="position:absolute;top:0;left:0;width:415px;height:415px;object-fit:contain;" />
-          <img src="logo_dans_word.files/logo_dans_word0.png" alt="Opacorm rouge" style="position:absolute;top:125px;left:20px;width:300px;height:300px;object-fit:contain;" />
+          <img src="logo_dans_word.files/logo_dans_word1.png" alt="Opacorm noir"
+               style="position:absolute;top:0;left:0;width:415px;height:415px;object-fit:contain;" />
+          <img src="logo_dans_word.files/logo_dans_word0.png" alt="Opacorm rouge"
+               style="position:absolute;top:125px;left:20px;width:300px;height:300px;object-fit:contain;" />
         </div>
+
         <div class="hero-text">
           <p class="hero-label">Outils digitaux pour l'Afrique</p>
           <h1 class="hero-title">Construire l'infrastructure<br/>numérique de l'Afrique.</h1>
@@ -52,56 +72,80 @@
             <button class="btn btn-outline" data-goto="about">Notre mission</button>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- PAGE 2 : MISSION -->
+    <!-- ── PAGE 2 : MISSION ──────────────────────────────────────── -->
     <section class="page" id="about">
       <div class="page-inner">
+
         <div class="page-heading">
           <span class="page-label">Mission</span>
           <h2>Pourquoi Opacorm ?</h2>
           <p>L'Afrique mérite des outils numériques construits pour elle, pas adaptés depuis ailleurs.</p>
         </div>
+
         <div class="pillars">
+
           <div class="pillar">
             <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
             </div>
             <h3>Performance</h3>
             <p>Conçus pour les réseaux mobiles africains. Rapides même avec une connexion limitée.</p>
           </div>
+
           <div class="pillar">
             <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
             </div>
             <h3>Sécurité</h3>
             <p>Paiements sécurisés, contrats électroniques, données hébergées en conformité.</p>
           </div>
+
           <div class="pillar">
             <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
             </div>
             <h3>Multi-plateforme</h3>
             <p>Android, Windows, navigateur. Une seule expérience, tous les appareils.</p>
           </div>
+
           <div class="pillar">
             <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
             </div>
             <h3>Communauté</h3>
             <p>Construits avec les entrepreneurs, PME et créateurs du continent.</p>
           </div>
+
         </div>
+
         <div class="mission-logo">
           <img src="opacorm.svg" alt="Logo Opacorm" />
         </div>
+
       </div>
     </section>
 
-    <!-- PAGE 3 : PRODUITS — icônes cliquables -->
+    <!-- ── PAGE 3 : PRODUITS ─────────────────────────────────────── -->
     <section class="page" id="products">
       <div class="page-inner">
+
         <div class="page-heading">
           <span class="page-label">Produits</span>
           <h2>Ce que nous construisons</h2>
@@ -109,7 +153,7 @@
         </div>
 
         <div class="app-grid">
-          <!-- CONEP -->
+
           <div class="app-icon-wrap" id="conep-icon" data-app="conep">
             <div class="app-icon">
               <img src="conep-icon.png" alt="Conep" style="width:100%;height:100%;object-fit:cover;border-radius:20px;" />
@@ -117,7 +161,6 @@
             <span class="app-name">Conep</span>
           </div>
 
-          <!-- Prochain produit -->
           <div class="app-icon-wrap muted">
             <div class="app-icon">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -129,16 +172,22 @@
             <span class="app-name">Bientôt</span>
             <span class="app-tag soon">En dev</span>
           </div>
+
         </div>
 
         <div class="panel-overlay" id="overlay-conep"></div>
-        <!-- Panneau CONEP — caché par défaut, s'ouvre au clic -->
+
         <div class="app-panel" id="panel-conep">
           <button class="panel-close" data-close="conep">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
           </button>
           <div class="panel-header">
-            <div class="panel-icon"><img src="conep-icon.png" alt="Conep" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" /></div>
+            <div class="panel-icon">
+              <img src="conep-icon.png" alt="Conep" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" />
+            </div>
             <div>
               <h3 class="panel-name">Conep</h3>
               <p class="panel-line">Connexion Entreprises × Créateurs</p>
@@ -153,11 +202,19 @@
           </ul>
           <div class="panel-btns">
             <a href="https://files.opacorm.com/conep.apk" class="btn btn-dark btn-sm" download>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
               Android .apk
             </a>
             <a href="https://files.opacorm.com/conep-windows.zip" class="btn btn-outline btn-sm" download>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="3" width="8" height="8"/>
+                <rect x="13" y="3" width="8" height="8"/>
+                <rect x="3" y="13" width="8" height="8"/>
+                <rect x="13" y="13" width="8" height="8"/>
+              </svg>
               Windows .zip
             </a>
           </div>
@@ -166,46 +223,121 @@
       </div>
     </section>
 
-    <!-- PAGE 4 : CONTACT -->
+    <!-- ── PAGE 4 : CONTACT ──────────────────────────────────────── -->
     <section class="page" id="contact">
       <div class="page-inner">
+
         <div class="page-heading">
           <span class="page-label">Contact</span>
           <h2>Travaillons ensemble</h2>
           <p>Questions, partenariats, support — nous sommes disponibles.</p>
         </div>
+
         <div class="contact-list">
+
           <a href="mailto:contact@opacorm.com" class="contact-row">
             <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
             </div>
             <div class="contact-info">
               <span class="contact-label">Contact général</span>
               <span class="contact-value">contact@opacorm.com</span>
             </div>
-            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
           </a>
+
           <a href="mailto:support@opacorm.com" class="contact-row">
             <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
             </div>
             <div class="contact-info">
               <span class="contact-label">Support technique</span>
               <span class="contact-value">support@opacorm.com</span>
             </div>
-            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
           </a>
+
           <a href="mailto:business@opacorm.com" class="contact-row">
             <div class="contact-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
             </div>
             <div class="contact-info">
               <span class="contact-label">Partenariats &amp; Business</span>
               <span class="contact-value">business@opacorm.com</span>
             </div>
-            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
           </a>
+
         </div>
+
+        <!-- Bouton Assistance -->
+        <div class="assistance-wrap">
+
+          <button class="assistance-btn" id="assistance-btn" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            Assistance Opacorm
+          </button>
+
+          <!-- Formulaire accordeon -->
+          <div class="assistance-form" id="assistance-form">
+            <div class="assistance-form-box">
+
+              <div class="assistance-field">
+                <label for="assistance-email">Votre adresse email</label>
+                <input
+                  type="email"
+                  id="assistance-email"
+                  name="email"
+                  placeholder="vous@exemple.com"
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="assistance-field">
+                <label for="assistance-message">Message (optionnel)</label>
+                <textarea
+                  id="assistance-message"
+                  name="message"
+                  placeholder="Décrivez votre problème ou question..."
+                ></textarea>
+              </div>
+
+              <div class="assistance-actions">
+                <button class="assistance-send" id="assistance-send">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                  Envoyer
+                </button>
+                <button class="assistance-cancel" id="assistance-cancel">Annuler</button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
         <footer class="footer">
           <span>© 2025 Opacorm. Tous droits réservés.</span>
           <div class="footer-links">
@@ -214,12 +346,13 @@
             <a href="#">Confidentialité</a>
           </div>
         </footer>
+
       </div>
     </section>
 
   </div><!-- /pages -->
 
-  <!-- DOTS -->
+  <!-- Dots de navigation -->
   <nav class="dots" aria-label="Navigation">
     <button class="dot active" data-goto="hero"></button>
     <button class="dot" data-goto="about"></button>
@@ -227,6 +360,14 @@
     <button class="dot" data-goto="contact"></button>
   </nav>
 
-  <script src="app.js?v=4"></script>
+  <!-- Scripts globaux -->
+  <script src="app.js"></script>
+
+  <!-- Scripts par page -->
+  <script src="pages/products/script.js"></script>
+  <script src="pages/contact/script.js"></script>
+  <script src="pages/hero/script.js"></script>
+  <script src="pages/about/script.js"></script>
+
 </body>
 </html>

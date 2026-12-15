@@ -1,0 +1,260 @@
+﻿/* ════════════════════════════════════════════════════════════════════════
+   CONTACT — pages/contact/style.css
+══════════════════════════════════════════════════════════════════════════ */
+
+/* Liste des lignes contact */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+/* Une ligne contact */
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.contact-row:last-child {
+  border-bottom: none;
+}
+
+.contact-row:hover {
+  background: var(--grey-pale);
+}
+
+/* Icone ronde dans la ligne */
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--black);
+}
+
+.contact-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Texte label + valeur */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.contact-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.contact-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+/* Fleche a droite */
+.contact-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--grey-light);
+  flex-shrink: 0;
+}
+
+.contact-row:hover .contact-arrow {
+  color: var(--black);
+}
+
+/* ── Bouton Assistance ──────────────────────────────────────────── */
+.assistance-wrap {
+  margin-top: 20px;
+}
+
+.assistance-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.assistance-btn:hover {
+  background: var(--black-soft);
+}
+
+.assistance-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ── Formulaire accordeon ───────────────────────────────────────── */
+.assistance-form {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease,
+              margin-top 0.25s ease;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.assistance-form.open {
+  max-height: 320px;
+  opacity: 1;
+  margin-top: 16px;
+}
+
+/* Boite du formulaire */
+.assistance-form-box {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Champ email */
+.assistance-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.assistance-field label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.assistance-field input,
+.assistance-field textarea {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--black);
+  background: var(--grey-pale);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.15s;
+  resize: none;
+}
+
+.assistance-field input:focus,
+.assistance-field textarea:focus {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+/* Message court sous le champ */
+.assistance-field textarea {
+  height: 72px;
+}
+
+/* Ligne boutons */
+.assistance-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Bouton envoyer */
+.assistance-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: var(--r);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+.assistance-send:hover {
+  background: var(--black-soft);
+}
+
+.assistance-send svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Bouton annuler */
+.assistance-cancel {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--grey);
+  cursor: pointer;
+  font-family: var(--font);
+  padding: 9px 12px;
+  border-radius: var(--r);
+  transition: color 0.15s, background 0.15s;
+}
+
+.assistance-cancel:hover {
+  color: var(--black);
+  background: var(--grey-pale);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────── */
+.footer {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.footer-links {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.footer-links a:hover {
+  color: var(--black);
+}

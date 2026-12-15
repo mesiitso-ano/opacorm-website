@@ -1,0 +1,200 @@
+﻿/* ════════════════════════════════════════════════════════════════════════
+   PRODUCTS — pages/products/style.css
+══════════════════════════════════════════════════════════════════════════ */
+
+.app-grid {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.app-icon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.app-icon-wrap:not(.muted):hover {
+  transform: translateY(-4px);
+}
+
+.app-icon-wrap.muted {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.app-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.app-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.app-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.app-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+
+.app-tag.available {
+  background: var(--black);
+  color: var(--white);
+}
+
+.app-tag.soon {
+  background: var(--grey-pale);
+  color: var(--grey);
+  border: 1px solid var(--border);
+}
+
+/* Overlay */
+.panel-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0,0,0,0.18);
+}
+
+.panel-overlay.open {
+  display: block;
+}
+
+/* Panneau produit */
+.app-panel {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 400;
+  width: 480px;
+  max-width: calc(100vw - 48px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  background: var(--white);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  animation: panel-in 0.25s ease forwards;
+}
+
+.app-panel.open {
+  display: block;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--grey);
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.panel-close:hover {
+  background: var(--grey-pale);
+  color: var(--black);
+}
+
+.panel-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.panel-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.panel-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.panel-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--black);
+  letter-spacing: -0.5px;
+}
+
+.panel-line {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grey);
+}
+
+.panel-desc {
+  font-size: 13px;
+  color: var(--grey-dark);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.panel-features {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.panel-features li {
+  font-size: 12px;
+  color: var(--grey-dark);
+  padding-left: 14px;
+  position: relative;
+}
+
+.panel-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--black);
+  font-size: 11px;
+}
+
+.panel-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
