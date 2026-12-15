@@ -6,7 +6,7 @@
 ══════════════════════════════════════════════════════════════════════════ */
 
 /* URL du backend Render — à mettre à jour quand le service est créé */
-var BACKEND_URL = 'https://api-opacorm.onrender.com/send';
+var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
 
 (function initContact() {
 
