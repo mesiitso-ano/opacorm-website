@@ -96,47 +96,159 @@ function startOrb() {
   var canvas = document.getElementById('orbCanvas');
   if (!canvas) return;
 
-  var ctx    = canvas.getContext('2d');
-  var W      = canvas.width;
-  var H      = canvas.height;
-  var R      = 14;
-  var N      = 140;
-  var angle  = 0;
-  var golden = Math.PI * (3 - Math.sqrt(5));
+  var ctx = canvas.getContext('2d');
+  var W   = canvas.width;
+  var H   = canvas.height;
+  var CX  = W / 2;
+  var CY  = H / 2;
+  var R   = 14;      /* rayon de la sphère en px */
 
-  var pts = [];
-  for (var i = 0; i < N; i++) {
-    var y = 1 - (i / (N - 1)) * 2;
-    var r = Math.sqrt(1 - y * y);
-    var theta = golden * i;
-    pts.push({ x: Math.cos(theta) * r, y: y, z: Math.sin(theta) * r });
+  /* Source de lumière — coin haut gauche */
+  var LX = -0.6;
+  var LY = -0.7;
+  var LZ =  0.4;
+  var Llen = Math.sqrt(LX*LX + LY*LY + LZ*LZ);
+  LX /= Llen; LY /= Llen; LZ /= Llen;
+
+  var angle = 0;
+
+  /* ── Méridiens et parallèles — grille sphérique ───────────────────
+     On génère des lignes de latitude et longitude pour donner
+     l'impression d'un globe solide qui tourne.                       */
+  var MERIDIANS  = 10;   /* lignes verticales */
+  var PARALLELS  = 7;    /* lignes horizontales */
+  var PTS_LINE   = 48;   /* points par ligne */
+
+  /* Génère les points d'une ligne */
+  function meridian(m) {
+    var phi = (m / MERIDIANS) * Math.PI * 2;
+    var pts = [];
+    for (var j = 0; j <= PTS_LINE; j++) {
+      var theta = (j / PTS_LINE) * Math.PI; /* 0 → π (pôle à pôle) */
+      pts.push({
+        x: Math.sin(theta) * Math.cos(phi),
+        y: Math.cos(theta),
+        z: Math.sin(theta) * Math.sin(phi)
+      });
+    }
+    return pts;
+  }
+
+  function parallel(p) {
+    var theta = ((p + 1) / (PARALLELS + 1)) * Math.PI; /* évite les pôles */
+    var sinT  = Math.sin(theta);
+    var cosT  = Math.cos(theta);
+    var pts   = [];
+    for (var j = 0; j <= PTS_LINE; j++) {
+      var phi = (j / PTS_LINE) * Math.PI * 2;
+      pts.push({
+        x: sinT * Math.cos(phi),
+        y: cosT,
+        z: sinT * Math.sin(phi)
+      });
+    }
+    return pts;
   }
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
 
-    var cos = Math.cos(angle);
-    var sin = Math.sin(angle);
+    var cosA = Math.cos(angle);
+    var sinA = Math.sin(angle);
 
-    var tr = pts.map(function(p) {
+    /* Rotation Y sur chaque point */
+    function rot(p) {
       return {
-        x: p.x * cos - p.z * sin,
+        x: p.x * cosA - p.z * sinA,
         y: p.y,
-        z: p.x * sin + p.z * cos
+        z: p.x * sinA + p.z * cosA
       };
-    }).sort(function(a, b) { return a.z - b.z; });
+    }
 
-    tr.forEach(function(p) {
-      var sx = W / 2 + p.x * R;
-      var sy = H / 2 - p.y * R;
-      var t  = (p.z + 1) / 2;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 0.5 + t * 1.4, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(10,10,10,' + (0.12 + t * 0.88).toFixed(2) + ')';
-      ctx.fill();
-    });
+    /* ── Sphère solide — remplissage radial ──────────────────────────
+       On dessine un dégradé radial qui simule lumière + ombre         */
+    var grd = ctx.createRadialGradient(
+      CX - R * 0.35, CY - R * 0.35, R * 0.05,  /* point lumineux */
+      CX,            CY,            R            /* bord de la sphère */
+    );
+    grd.addColorStop(0,   'rgba(255,255,255,0.95)'); /* reflet blanc */
+    grd.addColorStop(0.25,'rgba(80,80,80,0.92)');    /* gris moyen   */
+    grd.addColorStop(0.65,'rgba(28,28,28,0.95)');    /* sombre       */
+    grd.addColorStop(1,   'rgba(8,8,8,0.98)');       /* bord noir    */
 
-    angle += 0.014;
+    ctx.beginPath();
+    ctx.arc(CX, CY, R, 0, Math.PI * 2);
+    ctx.fillStyle = grd;
+    ctx.fill();
+
+    /* ── Grille de méridiens et parallèles ──────────────────────────
+       Tracée par-dessus le fond pour l'effet globe qui tourne        */
+    function drawLines(lines) {
+      lines.forEach(function(line) {
+        var rots = line.map(rot);
+
+        /* Calculer la visibilité de la ligne selon le z moyen */
+        var zSum = rots.reduce(function(s, p) { return s + p.z; }, 0);
+        var zAvg = zSum / rots.length;
+
+        /* Luminosité selon la normale et la lumière */
+        var bright = Math.max(0, zAvg * 0.5 + 0.5);
+
+        /* Les lignes côté sombre sont très discrètes */
+        var alpha = 0.04 + bright * 0.22;
+
+        ctx.beginPath();
+        var started = false;
+        rots.forEach(function(p) {
+          var sx = CX + p.x * R;
+          var sy = CY - p.y * R;
+          if (!started) { ctx.moveTo(sx, sy); started = true; }
+          else ctx.lineTo(sx, sy);
+        });
+        ctx.strokeStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
+        ctx.lineWidth   = 0.6;
+        ctx.stroke();
+      });
+    }
+
+    /* Construire les lignes */
+    var mLines = [];
+    for (var m = 0; m < MERIDIANS; m++) mLines.push(meridian(m));
+
+    var pLines = [];
+    for (var p = 0; p < PARALLELS; p++) pLines.push(parallel(p));
+
+    drawLines(mLines);
+    drawLines(pLines);
+
+    /* ── Reflet spéculaire — petit point brillant ────────────────── */
+    var specGrd = ctx.createRadialGradient(
+      CX - R * 0.38, CY - R * 0.40, 0,
+      CX - R * 0.38, CY - R * 0.40, R * 0.42
+    );
+    specGrd.addColorStop(0,   'rgba(255,255,255,0.72)');
+    specGrd.addColorStop(0.5, 'rgba(255,255,255,0.18)');
+    specGrd.addColorStop(1,   'rgba(255,255,255,0)');
+
+    ctx.beginPath();
+    ctx.arc(CX, CY, R, 0, Math.PI * 2);
+    ctx.fillStyle = specGrd;
+    ctx.fill();
+
+    /* ── Halo d'ombre portée sous la sphère ─────────────────────── */
+    var shadowGrd = ctx.createRadialGradient(
+      CX + 2, CY + R + 2, 0,
+      CX + 2, CY + R + 2, R * 0.8
+    );
+    shadowGrd.addColorStop(0,   'rgba(0,0,0,0.18)');
+    shadowGrd.addColorStop(1,   'rgba(0,0,0,0)');
+
+    ctx.beginPath();
+    ctx.ellipse(CX + 2, CY + R + 1, R * 0.75, R * 0.22, 0, 0, Math.PI * 2);
+    ctx.fillStyle = shadowGrd;
+    ctx.fill();
+
+    angle += 0.012;
     requestAnimationFrame(draw);
   }
 
