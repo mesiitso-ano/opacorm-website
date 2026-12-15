@@ -11,10 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Styles globaux -->
+  <!-- Styles globaux (variables, nav, système pages, boutons, dots) -->
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- Styles par page -->
+  <!-- Styles par page — chaque page dans son dossier -->
   <link rel="stylesheet" href="pages/hero/style.css" />
   <link rel="stylesheet" href="pages/about/style.css" />
   <link rel="stylesheet" href="pages/products/style.css" />
@@ -27,11 +27,15 @@
 <body>
 
   <!-- ═══════════════════════════════════════════════════════════════
-       NAV
+       NAV — commune à toutes les pages
+       Style : styles.css  (.nav, .nav-inner, .nav-links, .nav-btn)
+       Script: app.js      (goTo, burger mobile)
   ════════════════════════════════════════════════════════════════════ -->
   <nav class="nav">
     <div class="nav-inner">
+
       <button class="nav-logo" data-goto="hero">Opacorm</button>
+
       <div class="nav-right">
         <ul class="nav-links">
           <li><button class="nav-btn" data-goto="hero">Accueil</button></li>
@@ -41,32 +45,51 @@
         </ul>
         <canvas id="orbCanvas" width="36" height="36" class="orb-canvas"></canvas>
       </div>
+
       <button class="nav-toggle" id="navToggle" aria-label="Menu">
-        <span></span><span></span><span></span>
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
+
     </div>
   </nav>
 
   <!-- ═══════════════════════════════════════════════════════════════
-       PAGES
+       CONTENEUR DES PAGES
+       Style : styles.css  (.pages, .page, .page.active, .page.exit-*)
+       Script: app.js      (goTo — animation translateY entre pages)
   ════════════════════════════════════════════════════════════════════ -->
   <div class="pages">
 
-    <!-- ── PAGE 1 : HERO ─────────────────────────────────────────── -->
+    <!-- ── PAGE 1 : HERO ──────────────────────────────────────────
+         Source HTML : pages/hero/section.html
+         Style       : pages/hero/style.css
+         Script      : pages/hero/script.js
+    ─────────────────────────────────────────────────────────────── -->
     <section class="page active" id="hero">
       <div class="hero-layout">
 
+        <!-- Bloc logo double (noir + rouge superposés, dimensions mémorisées dans NOTES_LOGO_DIMENSIONS.txt) -->
         <div class="hero-logo-block" style="position:relative;width:480px;height:530px;">
-          <img src="logo_dans_word.files/logo_dans_word1.png" alt="Opacorm noir"
-               style="position:absolute;top:0;left:0;width:415px;height:415px;object-fit:contain;" />
-          <img src="logo_dans_word.files/logo_dans_word0.png" alt="Opacorm rouge"
-               style="position:absolute;top:125px;left:20px;width:300px;height:300px;object-fit:contain;" />
+          <img
+            src="logo_dans_word.files/logo_dans_word1.png"
+            alt="Opacorm noir"
+            style="position:absolute;top:0;left:0;width:415px;height:415px;object-fit:contain;"
+          />
+          <img
+            src="logo_dans_word.files/logo_dans_word0.png"
+            alt="Opacorm rouge"
+            style="position:absolute;top:125px;left:20px;width:300px;height:300px;object-fit:contain;"
+          />
         </div>
 
+        <!-- Texte accroche -->
         <div class="hero-text">
           <p class="hero-label">Outils digitaux pour l'Afrique</p>
           <h1 class="hero-title">Construire l'infrastructure<br/>numérique de l'Afrique.</h1>
           <p class="hero-sub">Nous concevons des plateformes adaptées aux réalités du continent — robustes, accessibles, pensées pour durer.</p>
+          <!-- CTA -->
           <div class="hero-cta">
             <button class="btn btn-dark" data-goto="products">Nos produits</button>
             <button class="btn btn-outline" data-goto="about">Notre mission</button>
@@ -76,16 +99,22 @@
       </div>
     </section>
 
-    <!-- ── PAGE 2 : MISSION ──────────────────────────────────────── -->
+    <!-- ── PAGE 2 : MISSION ───────────────────────────────────────
+         Source HTML : pages/about/section.html
+         Style       : pages/about/style.css
+         Script      : pages/about/script.js
+    ─────────────────────────────────────────────────────────────── -->
     <section class="page" id="about">
       <div class="page-inner">
 
+        <!-- En-tête -->
         <div class="page-heading">
           <span class="page-label">Mission</span>
           <h2>Pourquoi Opacorm ?</h2>
           <p>L'Afrique mérite des outils numériques construits pour elle, pas adaptés depuis ailleurs.</p>
         </div>
 
+        <!-- Grille des 4 piliers -->
         <div class="pillars">
 
           <div class="pillar">
@@ -135,6 +164,7 @@
 
         </div>
 
+        <!-- Logo Opacorm SVG -->
         <div class="mission-logo">
           <img src="opacorm.svg" alt="Logo Opacorm" />
         </div>
@@ -142,18 +172,25 @@
       </div>
     </section>
 
-    <!-- ── PAGE 3 : PRODUITS ─────────────────────────────────────── -->
+    <!-- ── PAGE 3 : PRODUITS ──────────────────────────────────────
+         Source HTML : pages/products/section.html
+         Style       : pages/products/style.css
+         Script      : pages/products/script.js
+    ─────────────────────────────────────────────────────────────── -->
     <section class="page" id="products">
       <div class="page-inner">
 
+        <!-- En-tête -->
         <div class="page-heading">
           <span class="page-label">Produits</span>
           <h2>Ce que nous construisons</h2>
           <p>Cliquez sur une application pour la télécharger.</p>
         </div>
 
+        <!-- Grille des icônes d'applications -->
         <div class="app-grid">
 
+          <!-- Icône Conep -->
           <div class="app-icon-wrap" id="conep-icon" data-app="conep">
             <div class="app-icon">
               <img src="conep-icon.png" alt="Conep" style="width:100%;height:100%;object-fit:cover;border-radius:20px;" />
@@ -161,6 +198,7 @@
             <span class="app-name">Conep</span>
           </div>
 
+          <!-- Slot prochain produit -->
           <div class="app-icon-wrap muted">
             <div class="app-icon">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -175,15 +213,21 @@
 
         </div>
 
+        <!-- Overlay sombre -->
         <div class="panel-overlay" id="overlay-conep"></div>
 
+        <!-- Panneau détail Conep -->
         <div class="app-panel" id="panel-conep">
+
+          <!-- Fermeture -->
           <button class="panel-close" data-close="conep">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="18" y1="6" x2="6" y2="18"/>
               <line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
           </button>
+
+          <!-- En-tête panneau -->
           <div class="panel-header">
             <div class="panel-icon">
               <img src="conep-icon.png" alt="Conep" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" />
@@ -193,13 +237,19 @@
               <p class="panel-line">Connexion Entreprises × Créateurs</p>
             </div>
           </div>
+
+          <!-- Description -->
           <p class="panel-desc">Plateforme de mise en relation entre entreprises et créateurs — campagnes, contrats électroniques, paiement sécurisé en escrow.</p>
+
+          <!-- Fonctionnalités -->
           <ul class="panel-features">
             <li>Matching algorithmique créateurs ↔ campagnes</li>
             <li>Contrats avec double signature électronique</li>
             <li>Paiement escrow Stripe — libération sur validation</li>
             <li>Messagerie interne temps réel</li>
           </ul>
+
+          <!-- Téléchargements -->
           <div class="panel-btns">
             <a href="https://files.opacorm.com/conep.apk" class="btn btn-dark btn-sm" download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -218,15 +268,21 @@
               Windows .zip
             </a>
           </div>
+
         </div>
 
       </div>
     </section>
 
-    <!-- ── PAGE 4 : CONTACT ──────────────────────────────────────── -->
+    <!-- ── PAGE 4 : CONTACT ───────────────────────────────────────
+         Source HTML : pages/contact/section.html
+         Style       : pages/contact/style.css
+         Script      : pages/contact/script.js
+    ─────────────────────────────────────────────────────────────── -->
     <section class="page" id="contact">
       <div class="page-inner">
 
+        <!-- En-tête -->
         <div class="page-heading">
           <span class="page-label">Contact</span>
           <h2>Travaillons ensemble</h2>
@@ -236,6 +292,7 @@
         <!-- Bouton Assistance -->
         <div class="assistance-wrap">
 
+          <!-- Déclencheur accordéon -->
           <button class="assistance-btn" id="assistance-btn" aria-expanded="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/>
@@ -245,10 +302,11 @@
             Assistance Opacorm
           </button>
 
-          <!-- Formulaire accordeon -->
+          <!-- Formulaire accordéon -->
           <div class="assistance-form" id="assistance-form">
             <div class="assistance-form-box">
 
+              <!-- Champ email -->
               <div class="assistance-field">
                 <label for="assistance-email">Votre adresse email</label>
                 <input
@@ -260,6 +318,7 @@
                 />
               </div>
 
+              <!-- Champ message -->
               <div class="assistance-field">
                 <label for="assistance-message">Message (optionnel)</label>
                 <textarea
@@ -269,6 +328,7 @@
                 ></textarea>
               </div>
 
+              <!-- Actions -->
               <div class="assistance-actions">
                 <button class="assistance-send" id="assistance-send">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -285,6 +345,7 @@
 
         </div>
 
+        <!-- Footer -->
         <footer class="footer">
           <span>© 2025 Opacorm. Tous droits réservés.</span>
           <div class="footer-links">
@@ -299,7 +360,11 @@
 
   </div><!-- /pages -->
 
-  <!-- Dots de navigation -->
+  <!-- ═══════════════════════════════════════════════════════════════
+       DOTS — navigation verticale
+       Style : styles.css  (.dots, .dot, .dot.active)
+       Script: app.js      (sync avec la page active)
+  ════════════════════════════════════════════════════════════════════ -->
   <nav class="dots" aria-label="Navigation">
     <button class="dot active" data-goto="hero"></button>
     <button class="dot" data-goto="about"></button>
@@ -310,7 +375,7 @@
   <!-- Scripts globaux -->
   <script src="app.js"></script>
 
-  <!-- Scripts par page -->
+  <!-- Scripts par page — chaque page dans son dossier -->
   <script src="pages/products/script.js"></script>
   <script src="pages/contact/script.js"></script>
   <script src="pages/hero/script.js"></script>

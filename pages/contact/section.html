@@ -1,0 +1,84 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE 4 — CONTACT
+     Fichier : pages/contact/section.html
+     Style   : pages/contact/style.css
+     Script  : pages/contact/script.js  (accordéon + mailto)
+════════════════════════════════════════════════════════════════════ -->
+<section class="page" id="contact">
+  <div class="page-inner">
+
+    <!-- En-tête de page -->
+    <div class="page-heading">
+      <span class="page-label">Contact</span>
+      <h2>Travaillons ensemble</h2>
+      <p>Questions, partenariats, support — nous sommes disponibles.</p>
+    </div>
+
+    <!-- Bouton Assistance — sa propre boîte, indépendante -->
+    <div class="assistance-wrap">
+
+      <!-- Déclencheur accordéon -->
+      <button class="assistance-btn" id="assistance-btn" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Assistance Opacorm
+      </button>
+
+      <!-- Formulaire accordéon — se déplie sous le bouton -->
+      <div class="assistance-form" id="assistance-form">
+        <div class="assistance-form-box">
+
+          <!-- Champ email -->
+          <div class="assistance-field">
+            <label for="assistance-email">Votre adresse email</label>
+            <input
+              type="email"
+              id="assistance-email"
+              name="email"
+              placeholder="vous@exemple.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <!-- Champ message -->
+          <div class="assistance-field">
+            <label for="assistance-message">Message (optionnel)</label>
+            <textarea
+              id="assistance-message"
+              name="message"
+              placeholder="Décrivez votre problème ou question..."
+            ></textarea>
+          </div>
+
+          <!-- Actions : envoyer + annuler, chacun dans sa propre balise -->
+          <div class="assistance-actions">
+            <button class="assistance-send" id="assistance-send">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              Envoyer
+            </button>
+            <button class="assistance-cancel" id="assistance-cancel">Annuler</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer — sa propre boîte -->
+    <footer class="footer">
+      <span>© 2025 Opacorm. Tous droits réservés.</span>
+      <div class="footer-links">
+        <a href="#">Mentions légales</a>
+        <span>·</span>
+        <a href="#">Confidentialité</a>
+      </div>
+    </footer>
+
+  </div>
+</section>
