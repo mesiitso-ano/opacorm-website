@@ -49,16 +49,17 @@
   perspective-origin: 50% 50%;
 }
 
-/* ── Logo central ─────────────────────────────────────────────────────── */
+/* ── Logo central — dans l'orbit, translateZ(0) ──────────────────────── */
+/* Le JS le positionne via style.transform — ce CSS est l'état initial   */
 .hero-logo-center {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  top: 0;
+  left: 0;
   width: 320px;
   height: 320px;
-  z-index: 10;
+  transform: translateX(-50%) translateY(-50%) translateZ(0px);
   pointer-events: none;
+  /* Pas de z-index fixe : les cartes avec z > 0 passent devant */
 }
 
 .hero-logo-noir {

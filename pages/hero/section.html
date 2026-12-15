@@ -7,26 +7,28 @@
 <section id="hero">
   <div class="hero-layout">
 
-    <!-- ── Scène 3D : logo géant + carrousel orbital ────────────── -->
+    <!-- ── Scène 3D ────────────────────────────────────────────────── -->
     <div class="hero-scene-wrap">
       <div class="hero-scene" id="heroScene">
 
-        <!-- Logo central -->
-        <div class="hero-logo-center">
-          <img
-            src="logo_dans_word.files/logo_dans_word1.png"
-            alt="Opacorm noir"
-            class="hero-logo-noir"
-          />
-          <img
-            src="logo_dans_word.files/logo_dans_word0.png"
-            alt="Opacorm rouge"
-            class="hero-logo-rouge"
-          />
-        </div>
-
-        <!-- Anneau orbital 3D -->
+        <!-- Anneau orbital — contient le logo ET les cartes
+             pour qu'ils partagent le même espace preserve-3d.
+             Le JS positionne tout au démarrage. -->
         <div class="hero-orbit" id="heroOrbit">
+
+          <!-- Logo central — translateZ(0) = plan médian de l'orbite -->
+          <div class="hero-logo-center" id="heroLogo">
+            <img
+              src="logo_dans_word.files/logo_dans_word1.png"
+              alt="Opacorm noir"
+              class="hero-logo-noir"
+            />
+            <img
+              src="logo_dans_word.files/logo_dans_word0.png"
+              alt="Opacorm rouge"
+              class="hero-logo-rouge"
+            />
+          </div>
 
           <!-- Carte 1 — Performance -->
           <div class="hero-card" data-index="0">
