@@ -28,9 +28,11 @@
         <span class="cform-step-total" id="cformStepTotal">7</span>
       </div>
 
-      <!-- Fenêtre carousel — débordement caché -->
+      <!-- Fenêtre carousel — le clip bloque le débordement des slides
+           mais laisse le dropdown du sélecteur pays sortir -->
       <div class="cform-window">
-        <div class="cform-track" id="cformTrack">
+        <div class="cform-clip">
+          <div class="cform-track" id="cformTrack">
 
           <!-- Étape 1 — Nom -->
           <div class="cform-slide" data-step="1">
@@ -133,6 +135,7 @@
           </div>
 
         </div><!-- /cform-track -->
+        </div><!-- /cform-clip -->
       </div><!-- /cform-window -->
 
       <!-- Statut -->
