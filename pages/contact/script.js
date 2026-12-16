@@ -195,6 +195,8 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
     });
     msgEditor.addEventListener('keyup',   syncToolbar);
     msgEditor.addEventListener('mouseup', syncToolbar);
+    msgEditor.addEventListener('focus',   function() { toolbar.classList.add('focused'); });
+    msgEditor.addEventListener('blur',    function() { toolbar.classList.remove('focused'); });
   }
 
   function syncToolbar() {

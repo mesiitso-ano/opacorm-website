@@ -271,10 +271,10 @@
   align-items: center;
   gap: 2px;
   border: 1.5px solid var(--border);
-  border-bottom: none;
-  border-radius: 10px 10px 0 0;
+  border-radius: 10px;
   padding: 6px 8px;
   background: var(--grey-pale);
+  max-width: 560px;
 }
 
 .cform-toolbar-btn {
@@ -313,7 +313,7 @@
   color: var(--black);
   background: var(--grey-pale);
   border: 1.5px solid var(--border);
-  border-radius: 0 0 10px 10px;
+  border-radius: 10px;
   padding: 12px 16px;
   outline: none;
   line-height: 1.65;
@@ -321,6 +321,12 @@
 }
 
 .cform-message-editor:focus {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+/* Quand l'éditeur est actif, la toolbar prend la même bordure */
+.cform-toolbar.focused {
   border-color: var(--black);
   background: var(--white);
 }
@@ -546,10 +552,9 @@
 .cform-btn-send:hover::after { left: 160%; }
 .cform-btn-send svg { width: 14px; height: 14px; flex-shrink: 0; }
 
-/* ── Footer — hors du container, aligné au bas de la section ─────────────── */
+/* ── Footer — pleine largeur, bas de section ─────────────────────────────── */
 .contact-footer {
   width: 100%;
-  max-width: 860px;
   padding: 20px 40px;
   border-top: 1px solid var(--border);
   display: flex;
