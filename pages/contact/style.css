@@ -362,6 +362,12 @@
   height: 18px;
   flex-shrink: 0;
   color: var(--grey);
+  animation: icon-float-upload 2s ease-in-out infinite;
+}
+
+@keyframes icon-float-upload {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
 }
 
 .cform-files-browse {
@@ -481,6 +487,17 @@
 }
 
 .cform-btn-back:hover { color: var(--black); border-color: var(--black); transform: scale(1.03); }
+
+/* Flèche retour — glisse vers la gauche au hover */
+.cform-btn-back:hover svg {
+  animation: arrow-left 0.4s ease forwards;
+}
+
+@keyframes arrow-left {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
 .cform-btn-back svg   { width: 14px; height: 14px; }
 
 .cform-btn-next {
@@ -503,6 +520,17 @@
 }
 
 .cform-btn-next:hover { transform: scale(1.04); }
+
+/* Flèche suivant — glisse vers la droite au hover */
+.cform-btn-next:hover svg {
+  animation: arrow-right 0.4s ease forwards;
+}
+
+@keyframes arrow-right {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
 
 .cform-btn-next::after {
   content: '';

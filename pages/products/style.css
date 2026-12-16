@@ -77,6 +77,31 @@
   transform: translateY(-4px);
 }
 
+/* Conep — wiggle au hover */
+.product-icon-wrap:not(.product-icon-wrap--muted):hover .product-icon-img {
+  animation: icon-wiggle 0.5s ease-in-out;
+}
+
+@keyframes icon-wiggle {
+  0%   { transform: rotate(0deg) scale(1); }
+  20%  { transform: rotate(-8deg) scale(1.08); }
+  40%  { transform: rotate(8deg) scale(1.1); }
+  60%  { transform: rotate(-5deg) scale(1.06); }
+  80%  { transform: rotate(4deg) scale(1.03); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* Slot bientôt — "+" tourne doucement en permanence */
+.product-icon-wrap--muted .product-icon svg {
+  animation: icon-spin-slow 6s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes icon-spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
 .product-icon-wrap--muted {
   opacity: 0.4;
   cursor: default;

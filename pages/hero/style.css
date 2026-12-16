@@ -265,6 +265,53 @@
   height: 100%;
 }
 
+/* ── Icônes Hero animées par carte ───────────────────────────────────────── */
+
+/* Performance (index 0) — éclair pulse électrique */
+.hero-card[data-index="0"] .hero-card-icon svg {
+  animation: icon-pulse 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Sécurité (index 1) — bouclier oscillation */
+.hero-card[data-index="1"] .hero-card-icon svg {
+  animation: icon-shield 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Multi-plateforme (index 2) — écran flottement */
+.hero-card[data-index="2"] .hero-card-icon svg {
+  animation: icon-float 2.2s ease-in-out infinite;
+}
+
+/* Communauté (index 3) — battement */
+.hero-card[data-index="3"] .hero-card-icon svg {
+  animation: icon-beat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1);     filter: drop-shadow(0 0 0px rgba(10,10,10,0)); }
+  50%       { transform: scale(1.22); filter: drop-shadow(0 0 5px rgba(10,10,10,0.35)); }
+}
+
+@keyframes icon-shield {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%       { transform: rotate(-7deg) scale(1.08); }
+  75%       { transform: rotate(7deg) scale(1.08); }
+}
+
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+@keyframes icon-beat {
+  0%, 100% { transform: scale(1); }
+  30%       { transform: scale(1.18); }
+  60%       { transform: scale(0.94); }
+}
+
 .hero-card-title {
   font-size: 11px;
   font-weight: 700;
