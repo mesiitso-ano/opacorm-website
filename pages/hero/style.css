@@ -53,6 +53,17 @@
   object-fit: contain;
 }
 
+/* Bouclier invisible — empêche clic droit + sélection sur les logos */
+.hero-logo-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  cursor: default;
+  user-select: none;
+  -webkit-user-drag: none;
+  background: transparent;
+}
+
 /* ══════════════════════════════════════════════════════════════════════════
    2. TEXTE ACCROCHE — inchangé
 ══════════════════════════════════════════════════════════════════════════ */
@@ -233,8 +244,8 @@
 .hero-card {
   position: absolute;
   width: 140px;
-  background: var(--white);
-  border: 1px solid var(--border);
+  background: transparent;
+  border: none;
   border-radius: 12px;
   padding: 14px 12px;
   display: flex;
@@ -243,14 +254,14 @@
   gap: 6px;
   text-align: center;
   backface-visibility: hidden;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: none;
+  transition: none;
   cursor: default;
 }
 
 .hero-card:hover {
-  border-color: var(--black);
-  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .hero-card-icon {
@@ -290,9 +301,10 @@
   transform-origin: center;
 }
 
+/* Pas d'ombre sur les icônes animées — animation pure */
 @keyframes icon-pulse {
-  0%, 100% { transform: scale(1);     filter: drop-shadow(0 0 0px rgba(10,10,10,0)); }
-  50%       { transform: scale(1.22); filter: drop-shadow(0 0 5px rgba(10,10,10,0.35)); }
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.22); }
 }
 
 @keyframes icon-shield {

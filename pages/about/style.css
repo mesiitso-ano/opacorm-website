@@ -63,14 +63,14 @@
 /* ── Pilier — chacun libre dans sa propre div ────────────────────────────── */
 .about-pillar {
   padding: 24px;
-  border: 1px solid var(--border);
+  border: none;
   border-radius: var(--r);
   background: var(--white);
-  transition: border-color 0.2s;
+  transition: background 0.2s;
 }
 
 .about-pillar:hover {
-  border-color: var(--black);
+  background: var(--grey-pale);
 }
 
 .about-pillar-icon {
@@ -94,8 +94,8 @@
 }
 
 @keyframes icon-pulse {
-  0%, 100% { transform: scale(1);    filter: drop-shadow(0 0 0px #0a0a0a); }
-  50%       { transform: scale(1.18); filter: drop-shadow(0 0 4px rgba(10,10,10,0.4)); }
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.18); }
 }
 
 /* Sécurité — bouclier oscillation */
