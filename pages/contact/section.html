@@ -1,9 +1,12 @@
 ﻿<!-- ════════════════════════════════════════════════════════════════════
      CONTACT — pages/contact/section.html
-     Formulaire en carousel étape par étape
+     Formulaire carousel étape par étape
+     Footer hors du container principal
      Mis à jour : 2025-07-14
 ════════════════════════════════════════════════════════════════════════ -->
 <section id="contact">
+
+  <!-- ── Contenu principal ──────────────────────────────────────────── -->
   <div class="contact-container">
 
     <!-- En-tête -->
@@ -13,91 +16,72 @@
       <p class="contact-heading-sub">Questions, partenariats, support — nous sommes disponibles.</p>
     </div>
 
-    <!-- ── Carousel formulaire ────────────────────────────────────── -->
-    <div class="contact-form-wrap">
+    <!-- Barre de progression -->
+    <div class="cform-progress">
+      <div class="cform-progress-bar" id="cformProgressBar"></div>
+    </div>
 
-      <!-- Barre de progression -->
-      <div class="cform-progress">
-        <div class="cform-progress-bar" id="cformProgressBar"></div>
-      </div>
+    <!-- Indicateur étape -->
+    <div class="cform-step-info">
+      <span class="cform-step-current" id="cformStepCurrent">1</span>
+      <span class="cform-step-sep">/</span>
+      <span class="cform-step-total">7</span>
+    </div>
 
-      <!-- Indicateur étape -->
-      <div class="cform-step-info">
-        <span class="cform-step-current" id="cformStepCurrent">1</span>
-        <span class="cform-step-sep">/</span>
-        <span class="cform-step-total" id="cformStepTotal">7</span>
-      </div>
-
-      <!-- Fenêtre carousel — le clip bloque le débordement des slides
-           mais laisse le dropdown du sélecteur pays sortir -->
-      <div class="cform-window">
-        <div class="cform-clip">
-          <div class="cform-track" id="cformTrack">
+    <!-- Fenêtre carousel
+         .cform-clip  : overflow:hidden — bloque les slides qui débordent
+         .cform-window: overflow:visible — laisse le dropdown pays sortir -->
+    <div class="cform-window">
+      <div class="cform-clip">
+        <div class="cform-track" id="cformTrack">
 
           <!-- Étape 1 — Nom -->
           <div class="cform-slide" data-step="1">
-            <div class="cform-slide-icon">👤</div>
             <label class="cform-label" for="cf-nom">Quel est votre nom ?</label>
             <input class="cform-input" type="text" id="cf-nom" placeholder="Ex : Dupont" autocomplete="family-name" />
           </div>
 
           <!-- Étape 2 — Prénom -->
           <div class="cform-slide" data-step="2">
-            <div class="cform-slide-icon">✨</div>
             <label class="cform-label" for="cf-prenom">Et votre prénom ?</label>
             <input class="cform-input" type="text" id="cf-prenom" placeholder="Ex : Marie" autocomplete="given-name" />
           </div>
 
           <!-- Étape 3 — Email -->
           <div class="cform-slide" data-step="3">
-            <div class="cform-slide-icon">📧</div>
             <label class="cform-label" for="cf-email">Votre adresse email</label>
             <input class="cform-input" type="email" id="cf-email" placeholder="vous@exemple.com" autocomplete="email" />
           </div>
 
           <!-- Étape 4 — Téléphone -->
           <div class="cform-slide" data-step="4">
-            <div class="cform-slide-icon">📱</div>
             <label class="cform-label" for="cf-tel">Votre numéro de téléphone</label>
             <span class="cform-optional">Optionnel</span>
             <div class="cform-tel-wrap">
-              <!-- Sélecteur pays -->
               <div class="cform-country-select" id="cformCountrySelect">
                 <span class="cform-country-flag" id="cformFlag">🇨🇩</span>
                 <span class="cform-country-code" id="cformCode">+243</span>
                 <svg class="cform-country-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="6 9 12 15 18 9"/>
                 </svg>
-                <!-- Dropdown -->
                 <div class="cform-country-dropdown" id="cformDropdown">
                   <input class="cform-country-search" id="cformCountrySearch" placeholder="Rechercher..." autocomplete="off" />
                   <div class="cform-country-list" id="cformCountryList"></div>
                 </div>
               </div>
-              <!-- Input numéro -->
-              <input
-                class="cform-input cform-tel-input"
-                type="tel"
-                id="cf-tel"
-                placeholder="00 000 0000"
-                autocomplete="tel-national"
-                maxlength="20"
-              />
+              <input class="cform-input cform-tel-input" type="tel" id="cf-tel" placeholder="00 000 0000" autocomplete="tel-national" maxlength="20" />
             </div>
           </div>
 
           <!-- Étape 5 — Objet -->
           <div class="cform-slide" data-step="5">
-            <div class="cform-slide-icon">📝</div>
             <label class="cform-label" for="cf-objet">Quel est l'objet de votre message ?</label>
             <input class="cform-input" type="text" id="cf-objet" placeholder="Ex : Partenariat, Support..." />
           </div>
 
           <!-- Étape 6 — Message -->
           <div class="cform-slide" data-step="6">
-            <div class="cform-slide-icon">💬</div>
             <label class="cform-label">Votre message</label>
-            <!-- Barre de mise en forme -->
             <div class="cform-toolbar" id="cformToolbar">
               <button class="cform-toolbar-btn" data-cmd="bold"               title="Gras"><b>G</b></button>
               <button class="cform-toolbar-btn" data-cmd="italic"             title="Italique"><i>I</i></button>
@@ -106,19 +90,11 @@
               <button class="cform-toolbar-btn" data-cmd="insertUnorderedList" title="Liste">• Liste</button>
               <button class="cform-toolbar-btn" data-cmd="removeFormat"       title="Effacer">✕</button>
             </div>
-            <div
-              class="cform-message-editor"
-              id="cf-message"
-              contenteditable="true"
-              role="textbox"
-              aria-multiline="true"
-              data-placeholder="Décrivez votre demande..."
-            ></div>
+            <div class="cform-message-editor" id="cf-message" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Décrivez votre demande..."></div>
           </div>
 
           <!-- Étape 7 — Pièces jointes -->
           <div class="cform-slide" data-step="7">
-            <div class="cform-slide-icon">📎</div>
             <label class="cform-label">Pièces jointes</label>
             <span class="cform-optional">Optionnel</span>
             <div class="cform-files-drop" id="cformFilesDrop">
@@ -135,50 +111,45 @@
           </div>
 
         </div><!-- /cform-track -->
-        </div><!-- /cform-clip -->
-      </div><!-- /cform-window -->
+      </div><!-- /cform-clip -->
+    </div><!-- /cform-window -->
 
-      <!-- Statut -->
-      <div class="contact-status" id="contact-status" aria-live="polite"></div>
+    <!-- Statut -->
+    <div class="contact-status" id="contact-status" aria-live="polite"></div>
 
-      <!-- Navigation -->
-      <div class="cform-nav">
-        <div class="cform-nav-back-wrap">
-          <button class="cform-btn-back" id="cformBack" style="display:none">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 18 9 12 15 6"/>
-            </svg>
-            Précédent
-          </button>
-        </div>
-        <div class="cform-nav-next-wrap">
-          <button class="cform-btn-next" id="cformNext">
-            Suivant
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-          </button>
-          <button class="cform-btn-send" id="cformSend" style="display:none">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13"/>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-            </svg>
-            Envoyer
-          </button>
-        </div>
+    <!-- Navigation -->
+    <div class="cform-nav">
+      <div class="cform-nav-back-wrap">
+        <button class="cform-btn-back" id="cformBack" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Précédent
+        </button>
       </div>
-
-    </div><!-- /contact-form-wrap -->
-
-    <!-- Footer -->
-    <footer class="contact-footer" id="contact-footer">
-      <span class="contact-footer-copy">© 2025 Opacorm. Tous droits réservés.</span>
-      <div class="contact-footer-links">
-        <a href="#" class="contact-footer-link">Mentions légales</a>
-        <span class="contact-footer-sep">·</span>
-        <a href="#" class="contact-footer-link">Confidentialité</a>
+      <div class="cform-nav-next-wrap">
+        <button class="cform-btn-next" id="cformNext">
+          Suivant
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="cform-btn-send" id="cformSend" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Envoyer
+        </button>
       </div>
-    </footer>
+    </div>
 
-  </div>
+  </div><!-- /contact-container -->
+
+  <!-- ── Footer — hors du container, bas de section ─────────────────── -->
+  <footer class="contact-footer" id="contact-footer">
+    <span class="contact-footer-copy">© 2025 Opacorm. Tous droits réservés.</span>
+    <div class="contact-footer-links">
+      <a href="#" class="contact-footer-link">Mentions légales</a>
+      <span class="contact-footer-sep">·</span>
+      <a href="#" class="contact-footer-link">Confidentialité</a>
+    </div>
+  </footer>
+
 </section>

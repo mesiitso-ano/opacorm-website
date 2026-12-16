@@ -1,25 +1,31 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    CONTACT — pages/contact/style.css
-   Formulaire carousel étape par étape
+   Footer hors du container. Chaque élément dimensionné librement.
    Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
-/* ── Section ────────────────────────────────────────────────────────────── */
+/* ── Section — colonne, le footer va en bas naturellement ───────────────── */
 #contact {
   width: 100%;
   min-height: calc(100vh - var(--nav-h));
   background: var(--white);
-  padding: 60px 0;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 0 0;
 }
 
+/* ── Container principal — prend tout l'espace dispo ────────────────────── */
 .contact-container {
+  flex: 1;
   width: 100%;
-  max-width: 900px;
-  padding: 0 40px;
+  max-width: 860px;
+  padding: 0 40px 40px;
 }
 
 /* ── En-tête ─────────────────────────────────────────────────────────────── */
-.contact-heading { margin-bottom: 36px; }
+.contact-heading {
+  margin-bottom: 32px;
+}
 
 .contact-heading-label {
   display: inline-block;
@@ -46,19 +52,13 @@
   line-height: 1.65;
 }
 
-/* ── Formulaire carousel — sans box enfermante ───────────────────────────── */
-.contact-form-wrap {
-  padding: 0;
-  background: transparent;
-}
-
 /* ── Barre de progression ────────────────────────────────────────────────── */
 .cform-progress {
   height: 3px;
   background: var(--grey-pale);
   border-radius: 99px;
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .cform-progress-bar {
@@ -74,7 +74,7 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--grey);
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   display: flex;
   gap: 3px;
   align-items: center;
@@ -86,64 +86,76 @@
 }
 
 /* ── Fenêtre carousel ────────────────────────────────────────────────────── */
-/* overflow: hidden sur le clip-wrap bloque les slides qui débordent        */
-/* overflow: visible sur cform-window laisse le dropdown pays sortir        */
 .cform-window {
-  overflow: visible;
+  overflow: visible; /* laisse le dropdown pays sortir */
   position: relative;
 }
 
 .cform-clip {
-  overflow: hidden;
+  overflow: hidden;  /* bloque les slides qui débordent horizontalement */
   position: relative;
 }
 
-/* Track qui se déplace horizontalement */
+/* Track horizontal */
 .cform-track {
   display: flex;
   transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
 }
 
-/* Slide individuelle */
+/* Slide — chacune prend 100% de la largeur visible */
 .cform-slide {
   min-width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 4px 2px;
+  gap: 12px;
+  padding: 2px 0;
 }
 
-/* Icône de l'étape — masquée */
-.cform-slide-icon {
-  display: none;
-}
-}
-
-/* Label */
+/* ── Label de l'étape ────────────────────────────────────────────────────── */
 .cform-label {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--black);
   letter-spacing: -0.3px;
+  line-height: 1.2;
 }
 
-/* Mention optionnel */
+/* ── Mention optionnel ───────────────────────────────────────────────────── */
 .cform-optional {
   font-size: 11px;
   font-weight: 600;
   color: var(--grey);
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin-top: -4px;
 }
+
+/* ── Input texte/email ───────────────────────────────────────────────────── */
+.cform-input {
+  width: 100%;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--black);
+  background: var(--grey-pale);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.cform-input:focus {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.cform-input.error { border-color: #cc0000; }
 
 /* ── Sélecteur téléphone ─────────────────────────────────────────────────── */
 .cform-tel-wrap {
   display: flex;
   gap: 8px;
   align-items: stretch;
-  margin-top: 4px;
 }
 
 .cform-country-select {
@@ -189,7 +201,6 @@
   transform: rotate(180deg);
 }
 
-/* Dropdown */
 .cform-country-dropdown {
   display: none;
   position: absolute;
@@ -205,9 +216,7 @@
   animation: dropdown-in 0.18s ease forwards;
 }
 
-.cform-country-select.open .cform-country-dropdown {
-  display: block;
-}
+.cform-country-select.open .cform-country-dropdown { display: block; }
 
 @keyframes dropdown-in {
   from { opacity: 0; transform: translateY(-6px); }
@@ -243,41 +252,15 @@
 }
 
 .cform-country-item:hover,
-.cform-country-item.selected {
-  background: var(--grey-pale);
-}
+.cform-country-item.selected { background: var(--grey-pale); }
 
 .cform-country-item-flag { font-size: 16px; }
 .cform-country-item-name { flex: 1; color: var(--black); font-weight: 500; }
 .cform-country-item-code { color: var(--grey); font-size: 12px; }
 
-/* Input numéro — prend le reste de l'espace */
 .cform-tel-input {
   flex: 1;
-  margin-top: 0 !important;
   letter-spacing: 0.5px;
-}
-.cform-input {
-  width: 100%;
-  font-family: var(--font);
-  font-size: 16px;
-  color: var(--black);
-  background: var(--grey-pale);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 16px;
-  outline: none;
-  transition: border-color 0.15s, background 0.15s;
-  margin-top: 4px;
-}
-
-.cform-input:focus {
-  border-color: var(--black);
-  background: var(--white);
-}
-
-.cform-input.error {
-  border-color: #cc0000;
 }
 
 /* ── Toolbar message ─────────────────────────────────────────────────────── */
@@ -308,8 +291,8 @@
   transition: background 0.12s;
 }
 
-.cform-toolbar-btn:hover { background: var(--border); color: var(--black); }
-.cform-toolbar-btn.active { background: var(--black); color: var(--white); }
+.cform-toolbar-btn:hover  { background: var(--border); color: var(--black); }
+.cform-toolbar-btn.active { background: var(--black);  color: var(--white); }
 
 .cform-toolbar-sep {
   width: 1px;
@@ -359,13 +342,9 @@
   transition: border-color 0.15s, background 0.15s;
   font-size: 13px;
   color: var(--grey);
-  margin-top: 4px;
 }
 
-.cform-files-drop.dragover {
-  border-color: var(--black);
-  background: var(--white);
-}
+.cform-files-drop.dragover { border-color: var(--black); background: var(--white); }
 
 .cform-files-drop svg {
   width: 18px;
@@ -446,7 +425,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  line-height: 1;
 }
 
 .cform-file-remove:hover { background: #cc0000; }
@@ -455,25 +433,24 @@
 .contact-status {
   font-size: 13px;
   font-weight: 600;
-  min-height: 20px;
-  margin-top: 8px;
+  min-height: 18px;
+  margin-top: 6px;
 }
 
 .contact-status.ok  { color: #1a7a1a; }
 .contact-status.err { color: #cc0000; }
 
-/* ── Navigation Précédent / Suivant / Envoyer ────────────────────────────── */
+/* ── Navigation ──────────────────────────────────────────────────────────── */
 .cform-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
-.cform-nav-back-wrap  { display: inline-flex; }
-.cform-nav-next-wrap  { display: inline-flex; }
+.cform-nav-back-wrap { display: inline-flex; }
+.cform-nav-next-wrap { display: inline-flex; }
 
-/* Bouton Précédent */
 .cform-btn-back {
   display: inline-flex;
   align-items: center;
@@ -487,19 +464,13 @@
   color: var(--grey);
   padding: 10px 20px;
   cursor: pointer;
-  animation: cform-blob-outline 5s ease-in-out infinite;
+  animation: blob-outline 5s ease-in-out infinite;
   transition: color 0.15s, border-color 0.15s, transform 0.18s;
 }
 
-.cform-btn-back:hover {
-  color: var(--black);
-  border-color: var(--black);
-  transform: scale(1.03);
-}
+.cform-btn-back:hover { color: var(--black); border-color: var(--black); transform: scale(1.03); }
+.cform-btn-back svg   { width: 14px; height: 14px; }
 
-.cform-btn-back svg { width: 14px; height: 14px; }
-
-/* Bouton Suivant — blob noir */
 .cform-btn-next {
   display: inline-flex;
   align-items: center;
@@ -515,7 +486,7 @@
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  animation: cform-blob-dark 4s ease-in-out infinite;
+  animation: blob-dark 4s ease-in-out infinite;
   transition: transform 0.18s;
 }
 
@@ -525,18 +496,15 @@
   content: '';
   position: absolute;
   top: 0; left: -100%;
-  width: 60%;
-  height: 100%;
+  width: 60%; height: 100%;
   background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
   transform: skewX(-20deg);
   transition: left 0.5s ease;
 }
 
 .cform-btn-next:hover::after { left: 160%; }
-
 .cform-btn-next svg { width: 14px; height: 14px; }
 
-/* Bouton Envoyer — blob noir avec icône */
 .cform-btn-send {
   display: inline-flex;
   align-items: center;
@@ -552,19 +520,18 @@
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  animation: cform-blob-dark 4s ease-in-out infinite;
+  animation: blob-dark 4s ease-in-out infinite;
   transition: transform 0.18s, opacity 0.18s;
 }
 
-.cform-btn-send:hover  { transform: scale(1.04); }
+.cform-btn-send:hover    { transform: scale(1.04); }
 .cform-btn-send:disabled { opacity: 0.55; cursor: not-allowed; animation: none; }
 
 .cform-btn-send::after {
   content: '';
   position: absolute;
   top: 0; left: -100%;
-  width: 60%;
-  height: 100%;
+  width: 60%; height: 100%;
   background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
   transform: skewX(-20deg);
   transition: left 0.5s ease;
@@ -573,27 +540,11 @@
 .cform-btn-send:hover::after { left: 160%; }
 .cform-btn-send svg { width: 14px; height: 14px; flex-shrink: 0; }
 
-/* ── Keyframes blob ──────────────────────────────────────────────────────── */
-@keyframes cform-blob-dark {
-  0%   { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
-  25%  { border-radius: 20px 12px 18px 14px / 14px 20px 12px 18px; }
-  50%  { border-radius: 16px 24px 12px 20px / 20px 12px 24px 16px; }
-  75%  { border-radius: 24px 14px 20px 12px / 12px 24px 14px 20px; }
-  100% { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
-}
-
-@keyframes cform-blob-outline {
-  0%   { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
-  25%  { border-radius: 14px 20px 12px 18px / 20px 12px 18px 14px; }
-  50%  { border-radius: 18px 14px 20px 12px / 12px 20px 14px 18px; }
-  75%  { border-radius: 12px 18px 14px 20px / 18px 14px 20px 12px; }
-  100% { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
-}
-
-/* ── Footer scroll-triggered reveal ─────────────────────────────────────── */
+/* ── Footer — hors du container, aligné au bas de la section ─────────────── */
 .contact-footer {
-  margin-top: 48px;
-  padding-top: 20px;
+  width: 100%;
+  max-width: 860px;
+  padding: 20px 40px;
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
@@ -609,15 +560,14 @@
 
 .contact-footer.visible { opacity: 1; transform: translateY(0); }
 
-.contact-footer-copy   { font-size: 12px; color: var(--grey); }
-.contact-footer-links  { display: flex; gap: 10px; align-items: center; }
-.contact-footer-sep    { color: var(--grey-light); }
-.contact-footer-link   { color: var(--grey); text-decoration: none; transition: color 0.15s; }
+.contact-footer-copy  { font-size: 12px; color: var(--grey); }
+.contact-footer-links { display: flex; gap: 10px; align-items: center; }
+.contact-footer-sep   { color: var(--grey-light); }
+.contact-footer-link  { color: var(--grey); text-decoration: none; transition: color 0.15s; }
 .contact-footer-link:hover { color: var(--black); }
 
 /* ── Mobile ───────────────────────────────────────────────────────────────── */
 @media (max-width: 700px) {
-  .contact-container { padding: 0 20px; }
-  .contact-form-wrap { padding: 20px; }
-  .contact-footer    { flex-direction: column; align-items: flex-start; }
+  .contact-container { padding: 0 20px 32px; }
+  .contact-footer    { padding: 20px; flex-direction: column; align-items: flex-start; }
 }
