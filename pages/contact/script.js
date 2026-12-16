@@ -1,91 +1,74 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    CONTACT — pages/contact/script.js
-   Chargé dynamiquement par app.js après injection du fragment.
-   Envoi via backend Node.js sur Render (POST https://api-opacorm.onrender.com/send)
+   Formulaire carousel étape par étape + confettis au succès
    Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
-/* URL du backend Render — à mettre à jour quand le service est créé */
 var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
 
 (function initContact() {
 
-  /* ── Éléments ──────────────────────────────────────────────────── */
-  var fieldNom       = document.getElementById('contact-nom');
-  var fieldPrenom    = document.getElementById('contact-prenom');
-  var fieldEmail     = document.getElementById('contact-email');
-  var fieldTel       = document.getElementById('contact-telephone');
-  var fieldObjet     = document.getElementById('contact-objet');
-  var fieldMessage   = document.getElementById('contact-message');
-  var filesInput     = document.getElementById('contact-files-input');
-  var filesDrop      = document.getElementById('contact-files-drop');
-  var filesPreview   = document.getElementById('contact-files-preview');
-  var statusEl       = document.getElementById('contact-status');
-  var submitBtn      = document.getElementById('contact-submit');
-  var toolbar        = document.getElementById('contact-toolbar');
-  var footer         = document.getElementById('contact-footer');
+  var track       = document.getElementById('cformTrack');
+  var progressBar = document.getElementById('cformProgressBar');
+  var stepCurrent = document.getElementById('cformStepCurrent');
+  var btnBack     = document.getElementById('cformBack');
+  var btnNext     = document.getElementById('cformNext');
+  var btnSend     = document.getElementById('cformSend');
+  var statusEl    = document.getElementById('contact-status');
+  var toolbar     = document.getElementById('cformToolbar');
+  var msgEditor   = document.getElementById('cf-message');
+  var filesInput  = document.getElementById('cform-files-input');
+  var filesDrop   = document.getElementById('cformFilesDrop');
+  var filesPreview= document.getElementById('cformFilesPreview');
+  var footer      = document.getElementById('contact-footer');
 
-  if (!submitBtn) return;
+  if (!track || !btnNext) return;
 
-  /* ── Tableau des fichiers sélectionnés ─────────────────────────── */
+  var TOTAL_STEPS  = 7;
+  var currentStep  = 1;
   var selectedFiles = [];
 
-  /* ── Barre de mise en forme (contenteditable) ──────────────────── */
-  if (toolbar && fieldMessage) {
+  /* ── Toolbar message riche ───────────────────────────────────────── */
+  if (toolbar && msgEditor) {
     toolbar.addEventListener('mousedown', function(e) {
-      var btn = e.target.closest('.contact-toolbar-btn');
+      var btn = e.target.closest('.cform-toolbar-btn');
       if (!btn) return;
-      e.preventDefault(); /* conserver le focus sur l'éditeur */
-
+      e.preventDefault();
       var cmd = btn.dataset.cmd;
-      if (cmd) {
-        document.execCommand(cmd, false, null);
-        fieldMessage.focus();
-      }
+      if (cmd) { document.execCommand(cmd, false, null); msgEditor.focus(); }
     });
-
-    /* Mettre à jour l'état actif des boutons selon la sélection */
-    fieldMessage.addEventListener('keyup', syncToolbar);
-    fieldMessage.addEventListener('mouseup', syncToolbar);
-    fieldMessage.addEventListener('selectionchange', syncToolbar);
+    msgEditor.addEventListener('keyup',   syncToolbar);
+    msgEditor.addEventListener('mouseup', syncToolbar);
   }
 
   function syncToolbar() {
     if (!toolbar) return;
-    var cmds = ['bold', 'italic', 'underline', 'insertUnorderedList', 'insertOrderedList'];
-    cmds.forEach(function(cmd) {
-      var btn = toolbar.querySelector('[data-cmd="' + cmd + '"]');
-      if (btn) {
-        btn.classList.toggle('active', document.queryCommandState(cmd));
-      }
+    ['bold','italic','underline','insertUnorderedList'].forEach(function(cmd) {
+      var b = toolbar.querySelector('[data-cmd="' + cmd + '"]');
+      if (b) b.classList.toggle('active', document.queryCommandState(cmd));
     });
   }
 
-  /* ── Gestion des fichiers ───────────────────────────────────────── */
+  /* ── Fichiers ────────────────────────────────────────────────────── */
   if (filesInput) {
     filesInput.addEventListener('change', function() {
       addFiles(Array.from(filesInput.files));
-      filesInput.value = ''; /* reset pour permettre de re-sélectionner le même fichier */
+      filesInput.value = '';
     });
   }
 
   if (filesDrop) {
-    /* Clic sur la zone → ouvrir le sélecteur */
     filesDrop.addEventListener('click', function(e) {
-      if (e.target.closest('.contact-files-browse')) return; /* le label s'en charge */
+      if (e.target.closest('.cform-files-browse')) return;
       filesInput.click();
     });
-
-    /* Drag & drop */
     filesDrop.addEventListener('dragover', function(e) {
       e.preventDefault();
       filesDrop.classList.add('dragover');
     });
-
     filesDrop.addEventListener('dragleave', function() {
       filesDrop.classList.remove('dragover');
     });
-
     filesDrop.addEventListener('drop', function(e) {
       e.preventDefault();
       filesDrop.classList.remove('dragover');
@@ -95,7 +78,6 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
 
   function addFiles(newFiles) {
     newFiles.forEach(function(f) {
-      /* Éviter les doublons par nom */
       var exists = selectedFiles.some(function(sf) { return sf.name === f.name && sf.size === f.size; });
       if (!exists) {
         selectedFiles.push(f);
@@ -106,168 +88,258 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
 
   function renderFileItem(file) {
     if (!filesPreview) return;
-
     var item = document.createElement('div');
-    item.className = 'contact-file-item';
+    item.className  = 'cform-file-item';
     item.dataset.name = file.name;
 
-    var isImage = file.type.startsWith('image/');
-
-    if (isImage) {
+    if (file.type.startsWith('image/')) {
       var reader = new FileReader();
       reader.onload = function(e) {
         var img = document.createElement('img');
         img.src = e.target.result;
-        img.className = 'contact-file-thumb';
+        img.className = 'cform-file-thumb';
         img.alt = file.name;
         item.prepend(img);
       };
       reader.readAsDataURL(file);
     } else {
       var iconWrap = document.createElement('div');
-      iconWrap.className = 'contact-file-icon';
-      iconWrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+      iconWrap.className = 'cform-file-icon';
+      iconWrap.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
       item.appendChild(iconWrap);
     }
 
     var name = document.createElement('span');
-    name.className = 'contact-file-name';
+    name.className   = 'cform-file-name';
     name.textContent = file.name;
     item.appendChild(name);
 
-    var removeBtn = document.createElement('button');
-    removeBtn.className = 'contact-file-remove';
-    removeBtn.innerHTML = '&#10005;';
-    removeBtn.title = 'Supprimer';
-    removeBtn.addEventListener('click', function(e) {
+    var rmBtn = document.createElement('button');
+    rmBtn.className   = 'cform-file-remove';
+    rmBtn.innerHTML   = '✕';
+    rmBtn.title       = 'Supprimer';
+    rmBtn.addEventListener('click', function(e) {
       e.stopPropagation();
-      selectedFiles = selectedFiles.filter(function(f) { return !(f.name === file.name && f.size === file.size); });
+      selectedFiles = selectedFiles.filter(function(f2) { return !(f2.name === file.name && f2.size === file.size); });
       item.remove();
     });
-    item.appendChild(removeBtn);
-
+    item.appendChild(rmBtn);
     filesPreview.appendChild(item);
   }
 
-  /* ── Validation ─────────────────────────────────────────────────── */
-  function validate() {
-    var ok = true;
+  /* ── Navigation carousel ─────────────────────────────────────────── */
+  function goToStep(step) {
+    if (step < 1 || step > TOTAL_STEPS) return;
+    currentStep = step;
 
-    [fieldNom, fieldPrenom, fieldEmail, fieldObjet].forEach(function(el) {
-      if (!el) return;
-      if (!el.value.trim()) {
-        el.classList.add('error');
-        ok = false;
-      } else {
-        el.classList.remove('error');
-      }
-    });
+    /* Déplacer le track */
+    track.style.transform = 'translateX(' + (-(step - 1) * 100) + '%)';
 
-    if (fieldEmail && fieldEmail.value.trim()) {
-      var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!re.test(fieldEmail.value.trim())) {
-        fieldEmail.classList.add('error');
-        ok = false;
+    /* Barre de progression */
+    var pct = (step / TOTAL_STEPS) * 100;
+    progressBar.style.width = pct + '%';
+
+    /* Indicateur */
+    stepCurrent.textContent = step;
+
+    /* Boutons */
+    btnBack.style.display = step > 1 ? 'inline-flex' : 'none';
+    btnNext.style.display = step < TOTAL_STEPS ? 'inline-flex' : 'none';
+    btnSend.style.display = step === TOTAL_STEPS ? 'inline-flex' : 'none';
+
+    /* Focus auto sur l'input de l'étape */
+    setTimeout(function() {
+      var slide = track.querySelector('.cform-slide[data-step="' + step + '"]');
+      if (!slide) return;
+      var input = slide.querySelector('.cform-input, .cform-message-editor');
+      if (input) input.focus();
+    }, 420);
+  }
+
+  function validateCurrentStep() {
+    clearStatus();
+    var slide = track.querySelector('.cform-slide[data-step="' + currentStep + '"]');
+    if (!slide) return true;
+
+    var input = slide.querySelector('.cform-input');
+    if (!input) return true; /* étapes sans input obligatoire */
+
+    /* Étapes optionnelles */
+    if (currentStep === 4 || currentStep === 7) return true;
+
+    var val = input.value.trim();
+    if (!val) {
+      input.classList.add('error');
+      input.focus();
+      setStatus('Ce champ est obligatoire.', 'err');
+      return false;
+    }
+
+    input.classList.remove('error');
+
+    /* Validation email */
+    if (currentStep === 3 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      input.classList.add('error');
+      setStatus('Adresse email invalide.', 'err');
+      return false;
+    }
+
+    /* Message non vide */
+    if (currentStep === 6) {
+      var msg = msgEditor ? msgEditor.innerText.trim() : '';
+      if (!msg) {
+        setStatus('Veuillez écrire un message.', 'err');
+        return false;
       }
     }
 
-    return ok;
+    return true;
   }
 
-  /* ── Envoi du formulaire ─────────────────────────────────────────── */
-  if (submitBtn) {
-    submitBtn.addEventListener('click', function() {
+  btnNext.addEventListener('click', function() {
+    if (!validateCurrentStep()) return;
+    goToStep(currentStep + 1);
+  });
+
+  btnBack.addEventListener('click', function() {
+    goToStep(currentStep - 1);
+  });
+
+  /* Avancer avec Entrée */
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter') return;
+    if (currentStep === 6) return; /* message : Enter = saut de ligne */
+    if (currentStep < TOTAL_STEPS) {
+      if (!validateCurrentStep()) return;
+      goToStep(currentStep + 1);
+    }
+  });
+
+  /* ── Envoi ───────────────────────────────────────────────────────── */
+  if (btnSend) {
+    btnSend.addEventListener('click', function() {
       clearStatus();
 
-      if (!validate()) {
-        setStatus('Veuillez remplir tous les champs obligatoires.', 'err');
+      var nom    = val('cf-nom');
+      var prenom = val('cf-prenom');
+      var email  = val('cf-email');
+      var tel    = val('cf-tel');
+      var objet  = val('cf-objet');
+      var msg    = msgEditor ? msgEditor.innerHTML : '';
+
+      if (!nom || !prenom || !email || !objet) {
+        setStatus('Certains champs obligatoires sont vides. Revenez en arrière pour les remplir.', 'err');
         return;
       }
 
-      /* Construire FormData (supporte les fichiers) */
+      btnSend.disabled    = true;
+      btnSend.textContent = 'Envoi...';
+
       var fd = new FormData();
-      fd.append('nom',       fieldNom    ? fieldNom.value.trim()    : '');
-      fd.append('prenom',    fieldPrenom ? fieldPrenom.value.trim() : '');
-      fd.append('email',     fieldEmail  ? fieldEmail.value.trim()  : '');
-      fd.append('telephone', fieldTel    ? fieldTel.value.trim()    : '');
-      fd.append('objet',     fieldObjet  ? fieldObjet.value.trim()  : '');
-      /* message HTML depuis contenteditable */
-      fd.append('message',   fieldMessage ? fieldMessage.innerHTML  : '');
-
-      selectedFiles.forEach(function(file) {
-        fd.append('files', file, file.name);
-      });
-
-      /* Désactiver le bouton pendant l'envoi */
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Envoi en cours...';
+      fd.append('nom',       nom);
+      fd.append('prenom',    prenom);
+      fd.append('email',     email);
+      fd.append('telephone', tel);
+      fd.append('objet',     objet);
+      fd.append('message',   msg);
+      selectedFiles.forEach(function(f) { fd.append('files', f, f.name); });
 
       fetch(BACKEND_URL, { method: 'POST', body: fd })
-        .then(function(res) { return res.json(); })
+        .then(function(r) { return r.json(); })
         .then(function(data) {
           if (data.success) {
-            setStatus('Message envoyé avec succès. Nous vous répondrons bientôt !', 'ok');
+            setStatus('Message envoyé ! Nous vous répondrons bientôt. 🎉', 'ok');
+            launchConfetti();
             resetForm();
           } else {
-            setStatus('Erreur lors de l\'envoi : ' + (data.error || 'Réessayez.'), 'err');
-            resetSubmitBtn();
+            setStatus('Erreur : ' + (data.error || 'Réessayez.'), 'err');
+            resetSendBtn();
           }
         })
         .catch(function() {
-          setStatus('Pas de connexion au serveur. Réessayez dans quelques instants.', 'err');
-          resetSubmitBtn();
+          setStatus('Pas de connexion. Réessayez dans quelques instants.', 'err');
+          resetSendBtn();
         });
     });
   }
 
   /* ── Helpers ─────────────────────────────────────────────────────── */
-  function resetForm() {
-    [fieldNom, fieldPrenom, fieldEmail, fieldTel, fieldObjet].forEach(function(el) {
-      if (el) { el.value = ''; el.classList.remove('error'); }
-    });
-    if (fieldMessage) fieldMessage.innerHTML = '';
-    selectedFiles = [];
-    if (filesPreview) filesPreview.innerHTML = '';
-    resetSubmitBtn();
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : '';
   }
 
-  function resetSubmitBtn() {
-    if (!submitBtn) return;
-    submitBtn.disabled = false;
-    submitBtn.innerHTML =
+  function resetForm() {
+    ['cf-nom','cf-prenom','cf-email','cf-tel','cf-objet'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.value = ''; el.classList.remove('error'); }
+    });
+    if (msgEditor) msgEditor.innerHTML = '';
+    selectedFiles = [];
+    if (filesPreview) filesPreview.innerHTML = '';
+    goToStep(1);
+    resetSendBtn();
+  }
+
+  function resetSendBtn() {
+    if (!btnSend) return;
+    btnSend.disabled = false;
+    btnSend.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
         '<line x1="22" y1="2" x2="11" y2="13"/>' +
         '<polygon points="22 2 15 22 11 13 2 9 22 2"/>' +
-      '</svg> Envoyer le message';
+      '</svg> Envoyer';
   }
 
   function setStatus(text, type) {
     if (!statusEl) return;
     statusEl.textContent = text;
-    statusEl.className = 'contact-status ' + type;
+    statusEl.className   = 'contact-status ' + type;
   }
 
   function clearStatus() {
     if (!statusEl) return;
     statusEl.textContent = '';
-    statusEl.className = 'contact-status';
+    statusEl.className   = 'contact-status';
   }
 
-  /* ── Footer scroll-triggered reveal (IntersectionObserver) ────────── */
+  /* ── Confettis ───────────────────────────────────────────────────── */
+  function launchConfetti() {
+    if (typeof confetti === 'undefined') {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js';
+      s.onload = fireConfetti;
+      document.head.appendChild(s);
+    } else {
+      fireConfetti();
+    }
+  }
+
+  function fireConfetti() {
+    var origin = { x: 0.5, y: 0.65 };
+
+    confetti({ particleCount: 80, spread: 70, origin: origin, colors: ['#0a0a0a','#3a3a3a','#c4c4c4','#ffffff'], startVelocity: 35, gravity: 0.9 });
+
+    setTimeout(function() {
+      confetti({ particleCount: 40, angle: 60,  spread: 55, origin: { x: 0, y: 0.6 }, colors: ['#0a0a0a','#ffffff','#6b6b6b'] });
+    }, 180);
+
+    setTimeout(function() {
+      confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 1, y: 0.6 }, colors: ['#0a0a0a','#ffffff','#6b6b6b'] });
+    }, 320);
+  }
+
+  /* ── Footer scroll-triggered ─────────────────────────────────────── */
   if (footer) {
-    var observer = new IntersectionObserver(function(entries) {
+    var obs = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          footer.classList.add('visible');
-          observer.disconnect(); /* déclenche une seule fois */
-        }
+        if (entry.isIntersecting) { footer.classList.add('visible'); obs.disconnect(); }
       });
-    }, {
-      root:      document.getElementById('page-slot'),
-      threshold: 0.2
-    });
-
-    observer.observe(footer);
+    }, { root: document.getElementById('page-slot'), threshold: 0.2 });
+    obs.observe(footer);
   }
+
+  /* ── Init ────────────────────────────────────────────────────────── */
+  goToStep(1);
 
 })();

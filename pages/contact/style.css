@@ -1,11 +1,10 @@
 ﻿/* ════════════════════════════════════════════════════════════════════════
    CONTACT — pages/contact/style.css
-   Toutes les classes sont propres à cette page.
-   Page scrollable. Footer avec scroll-triggered reveal (IntersectionObserver).
+   Formulaire carousel étape par étape
    Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
-/* ── Section — hauteur naturelle ────────────────────────────────────────── */
+/* ── Section ────────────────────────────────────────────────────────────── */
 #contact {
   width: 100%;
   min-height: calc(100vh - var(--nav-h));
@@ -13,20 +12,17 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 60px 0 60px;
+  padding: 60px 0;
 }
 
-/* ── Conteneur interne ───────────────────────────────────────────────────── */
 .contact-container {
   width: 100%;
-  max-width: 700px;
+  max-width: 600px;
   padding: 0 40px;
 }
 
 /* ── En-tête ─────────────────────────────────────────────────────────────── */
-.contact-heading {
-  margin-bottom: 36px;
-}
+.contact-heading { margin-bottom: 36px; }
 
 .contact-heading-label {
   display: inline-block;
@@ -53,86 +49,132 @@
   line-height: 1.65;
 }
 
-/* ── Formulaire ──────────────────────────────────────────────────────────── */
+/* ── Formulaire carousel ─────────────────────────────────────────────────── */
 .contact-form-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 32px;
   background: var(--white);
 }
 
-/* ── Ligne double champs ─────────────────────────────────────────────────── */
-.contact-row-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+/* ── Barre de progression ────────────────────────────────────────────────── */
+.cform-progress {
+  height: 3px;
+  background: var(--grey-pale);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 16px;
 }
 
-/* ── Label ───────────────────────────────────────────────────────────────── */
-.contact-field-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+.cform-progress-bar {
+  height: 100%;
+  background: var(--black);
+  border-radius: 99px;
+  width: 14%;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Indicateur étape ────────────────────────────────────────────────────── */
+.cform-step-info {
+  font-size: 12px;
+  font-weight: 600;
   color: var(--grey);
-  margin-bottom: 6px;
+  margin-bottom: 28px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
 }
 
-/* ── Input texte/email/tel ───────────────────────────────────────────────── */
-/* Chaque champ est dans sa propre div, ce style ne s applique qu aux inputs
-   qui en font partie — pas de forcage de dimension depuis le parent.         */
-.contact-field-input {
+.cform-step-current {
+  color: var(--black);
+  font-size: 14px;
+}
+
+/* ── Fenêtre carousel ────────────────────────────────────────────────────── */
+.cform-window {
+  overflow: hidden;
+  position: relative;
+  min-height: 220px;
+}
+
+/* Track qui se déplace horizontalement */
+.cform-track {
+  display: flex;
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* Slide individuelle */
+.cform-slide {
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px;
+}
+
+/* Icône de l'étape */
+.cform-slide-icon {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+/* Label */
+.cform-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: -0.3px;
+}
+
+/* Mention optionnel */
+.cform-optional {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: -4px;
+}
+
+/* ── Input ───────────────────────────────────────────────────────────────── */
+.cform-input {
   width: 100%;
   font-family: var(--font);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--black);
   background: var(--grey-pale);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
   outline: none;
   transition: border-color 0.15s, background 0.15s;
+  margin-top: 4px;
 }
 
-.contact-field-input:focus {
+.cform-input:focus {
   border-color: var(--black);
   background: var(--white);
 }
 
-.contact-field-input.error {
+.cform-input.error {
   border-color: #cc0000;
 }
 
-/* ── Champs individuels — chacun dans sa propre div ─────────────────────── */
-.contact-field-nom,
-.contact-field-prenom,
-.contact-field-email,
-.contact-field-telephone,
-.contact-field-objet,
-.contact-field-message,
-.contact-field-files {
-  display: flex;
-  flex-direction: column;
-}
-
-/* ── Barre d outils de mise en forme ────────────────────────────────────── */
-.contact-toolbar {
+/* ── Toolbar message ─────────────────────────────────────────────────────── */
+.cform-toolbar {
   display: flex;
   align-items: center;
   gap: 2px;
-  flex-wrap: wrap;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-bottom: none;
-  border-radius: 8px 8px 0 0;
+  border-radius: 10px 10px 0 0;
   padding: 6px 8px;
   background: var(--grey-pale);
 }
 
-.contact-toolbar-btn {
+.cform-toolbar-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -144,91 +186,77 @@
   font-family: var(--font);
   color: var(--grey-dark);
   cursor: pointer;
-  transition: background 0.12s, color 0.12s;
-  min-width: 28px;
   height: 28px;
-  line-height: 1;
+  transition: background 0.12s;
 }
 
-.contact-toolbar-btn:hover {
-  background: var(--border);
-  color: var(--black);
-}
+.cform-toolbar-btn:hover { background: var(--border); color: var(--black); }
+.cform-toolbar-btn.active { background: var(--black); color: var(--white); }
 
-.contact-toolbar-btn.active {
-  background: var(--black);
-  color: var(--white);
-}
-
-.contact-toolbar-sep {
+.cform-toolbar-sep {
   width: 1px;
   height: 18px;
   background: var(--border);
   margin: 0 4px;
-  flex-shrink: 0;
 }
 
-/* ── Zone de message riche (contenteditable) ─────────────────────────────── */
-.contact-message-editor {
+/* ── Zone message riche ──────────────────────────────────────────────────── */
+.cform-message-editor {
   width: 100%;
-  min-height: 140px;
+  min-height: 120px;
   font-family: var(--font);
-  font-size: 14px;
+  font-size: 15px;
   color: var(--black);
   background: var(--grey-pale);
-  border: 1px solid var(--border);
-  border-radius: 0 0 8px 8px;
-  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 0 0 10px 10px;
+  padding: 12px 16px;
   outline: none;
   line-height: 1.65;
   transition: border-color 0.15s, background 0.15s;
 }
 
-.contact-message-editor:focus {
+.cform-message-editor:focus {
   border-color: var(--black);
   background: var(--white);
 }
 
-/* Placeholder via attribut data-placeholder */
-.contact-message-editor:empty::before {
+.cform-message-editor:empty::before {
   content: attr(data-placeholder);
   color: var(--grey-light);
   pointer-events: none;
 }
 
-/* ── Zone de dépôt de fichiers ───────────────────────────────────────────── */
-.contact-files-drop {
+/* ── Zone fichiers ───────────────────────────────────────────────────────── */
+.cform-files-drop {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
   border: 1.5px dashed var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 16px 20px;
   background: var(--grey-pale);
-  transition: border-color 0.15s, background 0.15s;
   cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  font-size: 13px;
+  color: var(--grey);
+  margin-top: 4px;
 }
 
-.contact-files-drop.dragover {
+.cform-files-drop.dragover {
   border-color: var(--black);
   background: var(--white);
 }
 
-.contact-files-drop svg {
-  width: 20px;
-  height: 20px;
-  color: var(--grey);
+.cform-files-drop svg {
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
-}
-
-.contact-files-drop-text {
-  font-size: 13px;
   color: var(--grey);
 }
 
-.contact-files-browse {
-  font-size: 13px;
+.cform-files-browse {
   font-weight: 600;
   color: var(--black);
   cursor: pointer;
@@ -236,19 +264,16 @@
   text-underline-offset: 2px;
 }
 
-.contact-files-hidden {
-  display: none;
-}
+.cform-files-hidden { display: none; }
 
-/* ── Prévisualisation fichiers ───────────────────────────────────────────── */
-.contact-files-preview {
+.cform-files-preview {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 10px;
 }
 
-.contact-file-item {
+.cform-file-item {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -256,19 +281,18 @@
   gap: 4px;
 }
 
-.contact-file-thumb {
-  width: 72px;
-  height: 72px;
+.cform-file-thumb {
+  width: 64px;
+  height: 64px;
   border-radius: 8px;
   object-fit: cover;
   border: 1px solid var(--border);
-  background: var(--grey-pale);
   display: block;
 }
 
-.contact-file-icon {
-  width: 72px;
-  height: 72px;
+.cform-file-icon {
+  width: 64px;
+  height: 64px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--grey-pale);
@@ -277,95 +301,178 @@
   justify-content: center;
 }
 
-.contact-file-icon svg {
-  width: 28px;
-  height: 28px;
-  color: var(--grey);
-}
+.cform-file-icon svg { width: 24px; height: 24px; color: var(--grey); }
 
-.contact-file-name {
-  font-size: 11px;
+.cform-file-name {
+  font-size: 10px;
   color: var(--grey);
-  max-width: 72px;
+  max-width: 64px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  text-align: center;
 }
 
-.contact-file-remove {
+.cform-file-remove {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 18px;
-  height: 18px;
+  top: -5px;
+  right: -5px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--black);
   color: var(--white);
   border: none;
   cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
   line-height: 1;
-  transition: background 0.12s;
 }
 
-.contact-file-remove:hover {
-  background: #cc0000;
-}
+.cform-file-remove:hover { background: #cc0000; }
 
-/* ── Statut d envoi ──────────────────────────────────────────────────────── */
+/* ── Statut ──────────────────────────────────────────────────────────────── */
 .contact-status {
   font-size: 13px;
   font-weight: 600;
   min-height: 20px;
-  transition: opacity 0.2s;
+  margin-top: 8px;
 }
 
 .contact-status.ok  { color: #1a7a1a; }
 .contact-status.err { color: #cc0000; }
 
-/* ── Bouton Envoyer — dimensions naturelles selon son contenu ────────────── */
-.contact-submit-wrap {
+/* ── Navigation Précédent / Suivant / Envoyer ────────────────────────────── */
+.cform-nav {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
 }
 
-.contact-submit-btn {
+.cform-nav-back-wrap  { display: inline-flex; }
+.cform-nav-next-wrap  { display: inline-flex; }
+
+/* Bouton Précédent */
+.cform-btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  color: var(--grey);
+  padding: 10px 20px;
+  cursor: pointer;
+  animation: cform-blob-outline 5s ease-in-out infinite;
+  transition: color 0.15s, border-color 0.15s, transform 0.18s;
+}
+
+.cform-btn-back:hover {
+  color: var(--black);
+  border-color: var(--black);
+  transform: scale(1.03);
+}
+
+.cform-btn-back svg { width: 14px; height: 14px; }
+
+/* Bouton Suivant — blob noir */
+.cform-btn-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 10px 24px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: cform-blob-dark 4s ease-in-out infinite;
+  transition: transform 0.18s;
+}
+
+.cform-btn-next:hover { transform: scale(1.04); }
+
+.cform-btn-next::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.cform-btn-next:hover::after { left: 160%; }
+
+.cform-btn-next svg { width: 14px; height: 14px; }
+
+/* Bouton Envoyer — blob noir avec icône */
+.cform-btn-send {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   background: var(--black);
   color: var(--white);
   border: none;
-  border-radius: var(--r);
+  border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px;
   font-size: 14px;
   font-weight: 600;
   font-family: var(--font);
-  padding: 12px 28px;
+  padding: 10px 24px;
   cursor: pointer;
-  transition: background 0.18s, opacity 0.18s;
-  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  animation: cform-blob-dark 4s ease-in-out infinite;
+  transition: transform 0.18s, opacity 0.18s;
 }
 
-.contact-submit-btn:hover {
-  background: var(--black-soft);
+.cform-btn-send:hover  { transform: scale(1.04); }
+.cform-btn-send:disabled { opacity: 0.55; cursor: not-allowed; animation: none; }
+
+.cform-btn-send::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
 }
 
-.contact-submit-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+.cform-btn-send:hover::after { left: 160%; }
+.cform-btn-send svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ── Keyframes blob ──────────────────────────────────────────────────────── */
+@keyframes cform-blob-dark {
+  0%   { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+  25%  { border-radius: 20px 12px 18px 14px / 14px 20px 12px 18px; }
+  50%  { border-radius: 16px 24px 12px 20px / 20px 12px 24px 16px; }
+  75%  { border-radius: 24px 14px 20px 12px / 12px 24px 14px 20px; }
+  100% { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
 }
 
-.contact-submit-btn svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
+@keyframes cform-blob-outline {
+  0%   { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+  25%  { border-radius: 14px 20px 12px 18px / 20px 12px 18px 14px; }
+  50%  { border-radius: 18px 14px 20px 12px / 12px 20px 14px 18px; }
+  75%  { border-radius: 12px 18px 14px 20px / 18px 14px 20px 12px; }
+  100% { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
 }
 
-/* ── Footer — scroll-triggered reveal via IntersectionObserver ───────────── */
+/* ── Footer scroll-triggered reveal ─────────────────────────────────────── */
 .contact-footer {
   margin-top: 48px;
   padding-top: 20px;
@@ -377,61 +484,22 @@
   gap: 10px;
   font-size: 12px;
   color: var(--grey);
-
-  /* État initial — invisible, décalé vers le bas */
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
-/* Classe ajoutée par IntersectionObserver quand le footer est visible */
-.contact-footer.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.contact-footer.visible { opacity: 1; transform: translateY(0); }
 
-.contact-footer-copy {
-  font-size: 12px;
-  color: var(--grey);
-}
-
-.contact-footer-links {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.contact-footer-sep {
-  color: var(--grey-light);
-}
-
-.contact-footer-link {
-  color: var(--grey);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.contact-footer-link:hover {
-  color: var(--black);
-}
+.contact-footer-copy   { font-size: 12px; color: var(--grey); }
+.contact-footer-links  { display: flex; gap: 10px; align-items: center; }
+.contact-footer-sep    { color: var(--grey-light); }
+.contact-footer-link   { color: var(--grey); text-decoration: none; transition: color 0.15s; }
+.contact-footer-link:hover { color: var(--black); }
 
 /* ── Mobile ───────────────────────────────────────────────────────────────── */
 @media (max-width: 700px) {
-  .contact-container {
-    padding: 0 20px;
-  }
-
-  .contact-row-fields {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-form-wrap {
-    padding: 20px;
-  }
-
-  .contact-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
+  .contact-container { padding: 0 20px; }
+  .contact-form-wrap { padding: 20px; }
+  .contact-footer    { flex-direction: column; align-items: flex-start; }
 }

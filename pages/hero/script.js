@@ -41,22 +41,13 @@
          -1 = arrière (bas du cycle) → carte cachée              */
       var t = Math.sin(theta); /* -1 → +1 */
 
-      /* Opacité :
-         - Moitié avant (t > 0) → opaque à 100%
-         - Moitié arrière (t < 0) → fondu de 1 → 0.15          */
-      var opacity;
-      if (t >= 0) {
-        opacity = 1;
-      } else {
-        /* t va de 0 à -1 → opacity va de 1 à 0.15 */
-        opacity = 1 + t * 0.85; /* 1 - |t| * 0.85 */
-      }
+      /* Opacité : toujours 1
+         Flou : apparaît en descendant (t < 0), disparaît en remontant (t > 0) */
+      var blur = t < 0 ? (-t) * 4 : 0;
 
       /* Scale : arrière = 0.68, avant = 1.1 */
       var scale = 0.68 + ((t + 1) / 2) * 0.42;
 
-      /* Contre-rotation X pour que le texte reste lisible
-         + annulation de l'inclinaison Z pour que la carte soit droite */
       card.style.transform =
         'rotateX(' + base + 'deg) '                             +
         'translateZ(' + RADIUS + 'px) '                         +
@@ -65,8 +56,9 @@
         'rotateX(' + (-angle * 180 / Math.PI - base) + 'deg) ' +
         'scale(' + scale.toFixed(3) + ')';
 
-      card.style.opacity  = opacity.toFixed(3);
-      card.style.zIndex   = t > 0 ? 6 : 4;
+      card.style.opacity = '1';
+      card.style.filter  = blur > 0.05 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+      card.style.zIndex  = t > 0 ? 6 : 4;
     });
 
     raf = requestAnimationFrame(render);

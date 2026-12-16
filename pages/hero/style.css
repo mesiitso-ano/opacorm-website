@@ -97,41 +97,103 @@
 
 .hero-cta-products { display: inline-flex; }
 
+/* Bouton Produits — blob animé */
 .hero-btn-products {
   display: inline-flex;
   align-items: center;
   background: var(--black);
   color: var(--white);
   border: none;
-  border-radius: var(--r);
+  border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px;
   font-size: 14px;
   font-weight: 600;
   font-family: var(--font);
   padding: 11px 22px;
   cursor: pointer;
-  transition: background 0.18s;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  animation: hero-blob-dark 4s ease-in-out infinite;
+  transition: transform 0.18s;
 }
-.hero-btn-products:hover { background: var(--black-soft); }
+
+.hero-btn-products:hover {
+  transform: scale(1.04);
+}
+
+/* Shimmer au hover */
+.hero-btn-products::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.hero-btn-products:hover::after {
+  left: 160%;
+}
+
+@keyframes hero-blob-dark {
+  0%   { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+  25%  { border-radius: 20px 12px 18px 14px / 14px 20px 12px 18px; }
+  50%  { border-radius: 16px 24px 12px 20px / 20px 12px 24px 16px; }
+  75%  { border-radius: 24px 14px 20px 12px / 12px 24px 14px 20px; }
+  100% { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+}
 
 .hero-cta-mission { display: inline-flex; }
 
+/* Bouton Mission — blob animé outline */
 .hero-btn-mission {
   display: inline-flex;
   align-items: center;
   background: transparent;
   color: var(--black);
-  border: 1px solid var(--black);
-  border-radius: var(--r);
+  border: 1.5px solid var(--black);
+  border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px;
   font-size: 14px;
   font-weight: 600;
   font-family: var(--font);
   padding: 11px 22px;
   cursor: pointer;
-  transition: background 0.18s;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  animation: hero-blob-outline 4.5s ease-in-out infinite;
+  transition: transform 0.18s, background 0.18s;
 }
-.hero-btn-mission:hover { background: var(--grey-pale); }
+
+.hero-btn-mission:hover {
+  background: var(--grey-pale);
+  transform: scale(1.04);
+}
+
+.hero-btn-mission::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(0,0,0,0.06) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.hero-btn-mission:hover::after {
+  left: 160%;
+}
+
+@keyframes hero-blob-outline {
+  0%   { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+  25%  { border-radius: 14px 20px 12px 18px / 20px 12px 18px 14px; }
+  50%  { border-radius: 18px 14px 20px 12px / 12px 20px 14px 18px; }
+  75%  { border-radius: 12px 18px 14px 20px / 18px 14px 20px 12px; }
+  100% { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+}
 
 /* ══════════════════════════════════════════════════════════════════════════
    3. CARROUSEL VERTICAL 3D — colonne de droite, petit

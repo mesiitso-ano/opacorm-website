@@ -1,8 +1,6 @@
 ﻿<!-- ════════════════════════════════════════════════════════════════════
      CONTACT — pages/contact/section.html
-     Fragment injecté dans #page-slot par app.js
-     Style : pages/contact/style.css  |  Script : pages/contact/script.js
-     Envoi via backend Node.js sur Render (POST /send)
+     Formulaire en carousel étape par étape
      Mis à jour : 2025-07-14
 ════════════════════════════════════════════════════════════════════════ -->
 <section id="contact">
@@ -15,149 +13,138 @@
       <p class="contact-heading-sub">Questions, partenariats, support — nous sommes disponibles.</p>
     </div>
 
-    <!-- ── Formulaire principal ────────────────────────────────────── -->
+    <!-- ── Carousel formulaire ────────────────────────────────────── -->
     <div class="contact-form-wrap">
 
-      <!-- Ligne 1 : Nom + Prénom -->
-      <div class="contact-row-fields">
-
-        <div class="contact-field-nom">
-          <label class="contact-field-label" for="contact-nom">Nom</label>
-          <input
-            class="contact-field-input"
-            type="text"
-            id="contact-nom"
-            name="nom"
-            placeholder="Votre nom"
-            autocomplete="family-name"
-          />
-        </div>
-
-        <div class="contact-field-prenom">
-          <label class="contact-field-label" for="contact-prenom">Prénom</label>
-          <input
-            class="contact-field-input"
-            type="text"
-            id="contact-prenom"
-            name="prenom"
-            placeholder="Votre prénom"
-            autocomplete="given-name"
-          />
-        </div>
-
+      <!-- Barre de progression -->
+      <div class="cform-progress">
+        <div class="cform-progress-bar" id="cformProgressBar"></div>
       </div>
 
-      <!-- Ligne 2 : Email + Téléphone -->
-      <div class="contact-row-fields">
-
-        <div class="contact-field-email">
-          <label class="contact-field-label" for="contact-email">Email</label>
-          <input
-            class="contact-field-input"
-            type="email"
-            id="contact-email"
-            name="email"
-            placeholder="vous@exemple.com"
-            autocomplete="email"
-          />
-        </div>
-
-        <div class="contact-field-telephone">
-          <label class="contact-field-label" for="contact-telephone">Téléphone</label>
-          <input
-            class="contact-field-input"
-            type="tel"
-            id="contact-telephone"
-            name="telephone"
-            placeholder="+243 00 000 0000"
-            autocomplete="tel"
-          />
-        </div>
-
+      <!-- Indicateur étape -->
+      <div class="cform-step-info">
+        <span class="cform-step-current" id="cformStepCurrent">1</span>
+        <span class="cform-step-sep">/</span>
+        <span class="cform-step-total" id="cformStepTotal">7</span>
       </div>
 
-      <!-- Objet -->
-      <div class="contact-field-objet">
-        <label class="contact-field-label" for="contact-objet">Objet</label>
-        <input
-          class="contact-field-input"
-          type="text"
-          id="contact-objet"
-          name="objet"
-          placeholder="Sujet de votre message"
-        />
-      </div>
+      <!-- Fenêtre carousel — débordement caché -->
+      <div class="cform-window">
+        <div class="cform-track" id="cformTrack">
 
-      <!-- Message avec barre de mise en forme -->
-      <div class="contact-field-message">
-        <label class="contact-field-label">Message</label>
+          <!-- Étape 1 — Nom -->
+          <div class="cform-slide" data-step="1">
+            <div class="cform-slide-icon">👤</div>
+            <label class="cform-label" for="cf-nom">Quel est votre nom ?</label>
+            <input class="cform-input" type="text" id="cf-nom" placeholder="Ex : Dupont" autocomplete="family-name" />
+          </div>
 
-        <!-- Barre d outils -->
-        <div class="contact-toolbar" id="contact-toolbar">
-          <button class="contact-toolbar-btn" data-cmd="bold"        title="Gras">        <b>G</b>          </button>
-          <button class="contact-toolbar-btn" data-cmd="italic"      title="Italique">    <i>I</i>           </button>
-          <button class="contact-toolbar-btn" data-cmd="underline"   title="Souligné">    <u>S</u>           </button>
-          <div class="contact-toolbar-sep"></div>
-          <button class="contact-toolbar-btn" data-cmd="insertUnorderedList" title="Liste à puces">&#8226; Liste</button>
-          <button class="contact-toolbar-btn" data-cmd="insertOrderedList"   title="Liste numérotée">1. Numéros</button>
-          <div class="contact-toolbar-sep"></div>
-          <button class="contact-toolbar-btn" data-cmd="removeFormat" title="Supprimer la mise en forme">&#10006; Effacer</button>
-        </div>
+          <!-- Étape 2 — Prénom -->
+          <div class="cform-slide" data-step="2">
+            <div class="cform-slide-icon">✨</div>
+            <label class="cform-label" for="cf-prenom">Et votre prénom ?</label>
+            <input class="cform-input" type="text" id="cf-prenom" placeholder="Ex : Marie" autocomplete="given-name" />
+          </div>
 
-        <!-- Zone de saisie riche -->
-        <div
-          class="contact-message-editor"
-          id="contact-message"
-          contenteditable="true"
-          role="textbox"
-          aria-multiline="true"
-          aria-label="Message"
-          data-placeholder="Rédigez votre message ici..."
-        ></div>
-      </div>
+          <!-- Étape 3 — Email -->
+          <div class="cform-slide" data-step="3">
+            <div class="cform-slide-icon">📧</div>
+            <label class="cform-label" for="cf-email">Votre adresse email</label>
+            <input class="cform-input" type="email" id="cf-email" placeholder="vous@exemple.com" autocomplete="email" />
+          </div>
 
-      <!-- Pièces jointes -->
-      <div class="contact-field-files">
-        <label class="contact-field-label">Pièces jointes</label>
+          <!-- Étape 4 — Téléphone -->
+          <div class="cform-slide" data-step="4">
+            <div class="cform-slide-icon">📱</div>
+            <label class="cform-label" for="cf-tel">Votre numéro de téléphone</label>
+            <input class="cform-input" type="tel" id="cf-tel" placeholder="+243 00 000 0000" autocomplete="tel" />
+            <span class="cform-optional">Optionnel</span>
+          </div>
 
-        <div class="contact-files-drop" id="contact-files-drop">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="17 8 12 3 7 8"/>
-            <line x1="12" y1="3" x2="12" y2="15"/>
-          </svg>
-          <span class="contact-files-drop-text">Glissez vos fichiers ici ou</span>
-          <label class="contact-files-browse" for="contact-files-input">parcourir</label>
-          <input
-            type="file"
-            id="contact-files-input"
-            multiple
-            accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip"
-            class="contact-files-hidden"
-          />
-        </div>
+          <!-- Étape 5 — Objet -->
+          <div class="cform-slide" data-step="5">
+            <div class="cform-slide-icon">📝</div>
+            <label class="cform-label" for="cf-objet">Quel est l'objet de votre message ?</label>
+            <input class="cform-input" type="text" id="cf-objet" placeholder="Ex : Partenariat, Support..." />
+          </div>
 
-        <!-- Prévisualisation des fichiers sélectionnés -->
-        <div class="contact-files-preview" id="contact-files-preview"></div>
-      </div>
+          <!-- Étape 6 — Message -->
+          <div class="cform-slide" data-step="6">
+            <div class="cform-slide-icon">💬</div>
+            <label class="cform-label">Votre message</label>
+            <!-- Barre de mise en forme -->
+            <div class="cform-toolbar" id="cformToolbar">
+              <button class="cform-toolbar-btn" data-cmd="bold"               title="Gras"><b>G</b></button>
+              <button class="cform-toolbar-btn" data-cmd="italic"             title="Italique"><i>I</i></button>
+              <button class="cform-toolbar-btn" data-cmd="underline"          title="Souligné"><u>S</u></button>
+              <div class="cform-toolbar-sep"></div>
+              <button class="cform-toolbar-btn" data-cmd="insertUnorderedList" title="Liste">• Liste</button>
+              <button class="cform-toolbar-btn" data-cmd="removeFormat"       title="Effacer">✕</button>
+            </div>
+            <div
+              class="cform-message-editor"
+              id="cf-message"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              data-placeholder="Décrivez votre demande..."
+            ></div>
+          </div>
 
-      <!-- Statut d envoi -->
+          <!-- Étape 7 — Pièces jointes -->
+          <div class="cform-slide" data-step="7">
+            <div class="cform-slide-icon">📎</div>
+            <label class="cform-label">Pièces jointes</label>
+            <span class="cform-optional">Optionnel</span>
+            <div class="cform-files-drop" id="cformFilesDrop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Glissez vos fichiers ou</span>
+              <label class="cform-files-browse" for="cform-files-input">parcourir</label>
+              <input type="file" id="cform-files-input" multiple accept="image/*,.pdf,.doc,.docx,.zip" class="cform-files-hidden" />
+            </div>
+            <div class="cform-files-preview" id="cformFilesPreview"></div>
+          </div>
+
+        </div><!-- /cform-track -->
+      </div><!-- /cform-window -->
+
+      <!-- Statut -->
       <div class="contact-status" id="contact-status" aria-live="polite"></div>
 
-      <!-- Bouton Envoyer -->
-      <div class="contact-submit-wrap">
-        <button class="contact-submit-btn" id="contact-submit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="22" y1="2" x2="11" y2="13"/>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-          </svg>
-          Envoyer le message
-        </button>
+      <!-- Navigation -->
+      <div class="cform-nav">
+        <div class="cform-nav-back-wrap">
+          <button class="cform-btn-back" id="cformBack" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Précédent
+          </button>
+        </div>
+        <div class="cform-nav-next-wrap">
+          <button class="cform-btn-next" id="cformNext">
+            Suivant
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+          <button class="cform-btn-send" id="cformSend" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Envoyer
+          </button>
+        </div>
       </div>
 
-    </div>
+    </div><!-- /contact-form-wrap -->
 
-    <!-- ── Footer — scroll-triggered reveal ──────────────────────── -->
+    <!-- Footer -->
     <footer class="contact-footer" id="contact-footer">
       <span class="contact-footer-copy">© 2025 Opacorm. Tous droits réservés.</span>
       <div class="contact-footer-links">
