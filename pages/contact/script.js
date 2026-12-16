@@ -28,6 +28,137 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
   var currentStep  = 1;
   var selectedFiles = [];
 
+  /* ── Sélecteur de pays ───────────────────────────────────────────── */
+  var COUNTRIES = [
+    { flag:'🇨🇩', name:'RD Congo',          code:'+243' },
+    { flag:'🇨🇬', name:'Congo Brazzaville', code:'+242' },
+    { flag:'🇧🇯', name:'Bénin',             code:'+229' },
+    { flag:'🇹🇬', name:'Togo',              code:'+228' },
+    { flag:'🇸🇳', name:'Sénégal',           code:'+221' },
+    { flag:'🇨🇮', name:"Côte d'Ivoire",     code:'+225' },
+    { flag:'🇬🇭', name:'Ghana',             code:'+233' },
+    { flag:'🇨🇲', name:'Cameroun',          code:'+237' },
+    { flag:'🇬🇦', name:'Gabon',             code:'+241' },
+    { flag:'🇧🇫', name:'Burkina Faso',      code:'+226' },
+    { flag:'🇲🇱', name:'Mali',              code:'+223' },
+    { flag:'🇳🇪', name:'Niger',             code:'+227' },
+    { flag:'🇬🇳', name:'Guinée',            code:'+224' },
+    { flag:'🇷🇼', name:'Rwanda',            code:'+250' },
+    { flag:'🇧🇮', name:'Burundi',           code:'+257' },
+    { flag:'🇺🇬', name:'Ouganda',           code:'+256' },
+    { flag:'🇰🇪', name:'Kenya',             code:'+254' },
+    { flag:'🇹🇿', name:'Tanzanie',          code:'+255' },
+    { flag:'🇿🇦', name:'Afrique du Sud',    code:'+27'  },
+    { flag:'🇳🇬', name:'Nigeria',           code:'+234' },
+    { flag:'🇪🇹', name:'Éthiopie',          code:'+251' },
+    { flag:'🇲🇦', name:'Maroc',             code:'+212' },
+    { flag:'🇩🇿', name:'Algérie',           code:'+213' },
+    { flag:'🇹🇳', name:'Tunisie',           code:'+216' },
+    { flag:'🇫🇷', name:'France',            code:'+33'  },
+    { flag:'🇧🇪', name:'Belgique',          code:'+32'  },
+    { flag:'🇨🇭', name:'Suisse',            code:'+41'  },
+    { flag:'🇨🇦', name:'Canada',            code:'+1'   },
+    { flag:'🇺🇸', name:'États-Unis',        code:'+1'   },
+    { flag:'🇬🇧', name:'Royaume-Uni',       code:'+44'  },
+    { flag:'🇩🇪', name:'Allemagne',         code:'+49'  },
+    { flag:'🇪🇸', name:'Espagne',           code:'+34'  },
+    { flag:'🇵🇹', name:'Portugal',          code:'+351' },
+    { flag:'🇧🇷', name:'Brésil',            code:'+55'  },
+    { flag:'🇨🇳', name:'Chine',             code:'+86'  },
+    { flag:'🇯🇵', name:'Japon',             code:'+81'  },
+    { flag:'🇮🇳', name:'Inde',              code:'+91'  }
+  ];
+
+  var selectedCountry = COUNTRIES[0];
+
+  function initCountrySelector() {
+    var selectEl  = document.getElementById('cformCountrySelect');
+    var flagEl    = document.getElementById('cformFlag');
+    var codeEl    = document.getElementById('cformCode');
+    var dropdown  = document.getElementById('cformDropdown');
+    var searchEl  = document.getElementById('cformCountrySearch');
+    var listEl    = document.getElementById('cformCountryList');
+
+    if (!selectEl) return;
+
+    function renderList(filter) {
+      listEl.innerHTML = '';
+      var filtered = filter
+        ? COUNTRIES.filter(function(c) {
+            var q = filter.toLowerCase();
+            return c.name.toLowerCase().includes(q) || c.code.includes(q);
+          })
+        : COUNTRIES;
+
+      filtered.forEach(function(c) {
+        var item = document.createElement('div');
+        item.className = 'cform-country-item' + (c === selectedCountry ? ' selected' : '');
+        item.innerHTML =
+          '<span class="cform-country-item-flag">' + c.flag + '</span>' +
+          '<span class="cform-country-item-name">' + c.name + '</span>' +
+          '<span class="cform-country-item-code">' + c.code + '</span>';
+        item.addEventListener('click', function(e) {
+          e.stopPropagation();
+          selectedCountry = c;
+          flagEl.textContent = c.flag;
+          codeEl.textContent = c.code;
+          selectEl.classList.remove('open');
+          /* Formatter le numéro si déjà saisi */
+          formatTelInput();
+        });
+        listEl.appendChild(item);
+      });
+    }
+
+    /* Ouvrir/fermer */
+    selectEl.addEventListener('click', function(e) {
+      if (e.target.closest('.cform-country-dropdown')) return;
+      selectEl.classList.toggle('open');
+      if (selectEl.classList.contains('open')) {
+        renderList('');
+        setTimeout(function() { searchEl.focus(); }, 50);
+      }
+    });
+
+    /* Fermer si clic ailleurs */
+    document.addEventListener('click', function(e) {
+      if (!selectEl.contains(e.target)) {
+        selectEl.classList.remove('open');
+      }
+    });
+
+    /* Recherche */
+    if (searchEl) {
+      searchEl.addEventListener('input', function() {
+        renderList(searchEl.value);
+      });
+    }
+
+    renderList('');
+  }
+
+  /* Formater le numéro avec espaces selon l'indicatif */
+  function formatTelInput() {
+    var input = document.getElementById('cf-tel');
+    if (!input) return;
+    var raw = input.value.replace(/\D/g, '');
+    /* Regrouper en blocs de 2-3 selon la longueur */
+    var formatted = raw.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
+    input.value = formatted;
+  }
+
+  /* Init sélecteur + format auto à la frappe */
+  initCountrySelector();
+
+  var telInput = document.getElementById('cf-tel');
+  if (telInput) {
+    telInput.addEventListener('input', function() {
+      var raw = telInput.value.replace(/\D/g, '');
+      var formatted = raw.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
+      if (telInput.value !== formatted) telInput.value = formatted;
+    });
+  }
+
   /* ── Toolbar message riche ───────────────────────────────────────── */
   if (toolbar && msgEditor) {
     toolbar.addEventListener('mousedown', function(e) {
@@ -223,7 +354,7 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
       var nom    = val('cf-nom');
       var prenom = val('cf-prenom');
       var email  = val('cf-email');
-      var tel    = val('cf-tel');
+      var tel    = selectedCountry ? selectedCountry.code + ' ' + val('cf-tel') : val('cf-tel');
       var objet  = val('cf-objet');
       var msg    = msgEditor ? msgEditor.innerHTML : '';
 

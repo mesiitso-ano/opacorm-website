@@ -135,7 +135,125 @@
   margin-top: -4px;
 }
 
-/* ── Input ───────────────────────────────────────────────────────────────── */
+/* ── Sélecteur téléphone ─────────────────────────────────────────────────── */
+.cform-tel-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+
+.cform-country-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--grey-pale);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+  min-width: 110px;
+}
+
+.cform-country-select:hover,
+.cform-country-select.open {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.cform-country-flag { font-size: 18px; line-height: 1; }
+
+.cform-country-code {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  font-family: var(--font);
+}
+
+.cform-country-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--grey);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.cform-country-select.open .cform-country-arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.cform-country-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 260px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  z-index: 500;
+  overflow: hidden;
+  animation: dropdown-in 0.18s ease forwards;
+}
+
+.cform-country-select.open .cform-country-dropdown {
+  display: block;
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cform-country-search {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-family: var(--font);
+  color: var(--black);
+  background: var(--grey-pale);
+  outline: none;
+}
+
+.cform-country-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.cform-country-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--font);
+  transition: background 0.1s;
+}
+
+.cform-country-item:hover,
+.cform-country-item.selected {
+  background: var(--grey-pale);
+}
+
+.cform-country-item-flag { font-size: 16px; }
+.cform-country-item-name { flex: 1; color: var(--black); font-weight: 500; }
+.cform-country-item-code { color: var(--grey); font-size: 12px; }
+
+/* Input numéro — prend le reste de l'espace */
+.cform-tel-input {
+  flex: 1;
+  margin-top: 0 !important;
+  letter-spacing: 0.5px;
+}
 .cform-input {
   width: 100%;
   font-family: var(--font);

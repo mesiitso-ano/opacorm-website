@@ -60,6 +60,14 @@ button {
   cursor: pointer;
 }
 
+/* ── Réaction au clic — tous les boutons du site ──────────────────────── */
+button:active,
+a[class*="btn"]:active,
+a[class*="dl"]:active {
+  transform: scale(0.94) !important;
+  transition: transform 0.08s ease !important;
+}
+
 /* ── Keyframes blob globaux ────────────────────────────────────────────── */
 /* Utilisés par tous les boutons du site                                    */
 @keyframes blob-dark {
@@ -87,7 +95,7 @@ button {
   height: var(--nav-h);
   z-index: 200;
   background: var(--white);
-  border-bottom: 1px solid var(--border);
+  /* Ligne supprimée */
 }
 
 .nav-inner {

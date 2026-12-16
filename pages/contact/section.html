@@ -57,8 +57,31 @@
           <div class="cform-slide" data-step="4">
             <div class="cform-slide-icon">📱</div>
             <label class="cform-label" for="cf-tel">Votre numéro de téléphone</label>
-            <input class="cform-input" type="tel" id="cf-tel" placeholder="+243 00 000 0000" autocomplete="tel" />
             <span class="cform-optional">Optionnel</span>
+            <div class="cform-tel-wrap">
+              <!-- Sélecteur pays -->
+              <div class="cform-country-select" id="cformCountrySelect">
+                <span class="cform-country-flag" id="cformFlag">🇨🇩</span>
+                <span class="cform-country-code" id="cformCode">+243</span>
+                <svg class="cform-country-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+                <!-- Dropdown -->
+                <div class="cform-country-dropdown" id="cformDropdown">
+                  <input class="cform-country-search" id="cformCountrySearch" placeholder="Rechercher..." autocomplete="off" />
+                  <div class="cform-country-list" id="cformCountryList"></div>
+                </div>
+              </div>
+              <!-- Input numéro -->
+              <input
+                class="cform-input cform-tel-input"
+                type="tel"
+                id="cf-tel"
+                placeholder="00 000 0000"
+                autocomplete="tel-national"
+                maxlength="20"
+              />
+            </div>
           </div>
 
           <!-- Étape 5 — Objet -->

@@ -85,6 +85,53 @@
   height: 100%;
 }
 
+/* ── Icônes animées par pilier ───────────────────────────────────────────── */
+
+/* Performance — éclair pulse */
+.about-pillar:nth-child(1) .about-pillar-icon svg {
+  animation: icon-pulse 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1);    filter: drop-shadow(0 0 0px #0a0a0a); }
+  50%       { transform: scale(1.18); filter: drop-shadow(0 0 4px rgba(10,10,10,0.4)); }
+}
+
+/* Sécurité — bouclier oscillation */
+.about-pillar:nth-child(2) .about-pillar-icon svg {
+  animation: icon-shield 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes icon-shield {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%       { transform: rotate(-6deg) scale(1.05); }
+  75%       { transform: rotate(6deg) scale(1.05); }
+}
+
+/* Multi-plateforme — écran flottant */
+.about-pillar:nth-child(3) .about-pillar-icon svg {
+  animation: icon-float 2.2s ease-in-out infinite;
+}
+
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+/* Communauté — battement */
+.about-pillar:nth-child(4) .about-pillar-icon svg {
+  animation: icon-beat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes icon-beat {
+  0%, 100% { transform: scale(1); }
+  30%       { transform: scale(1.14); }
+  60%       { transform: scale(0.96); }
+}
+
 .about-pillar-title {
   font-size: 14px;
   font-weight: 700;
