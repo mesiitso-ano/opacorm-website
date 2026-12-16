@@ -32,6 +32,12 @@ function goTo(target) {
         /* Remonter le slot en haut */
         slot.scrollTop = 0;
 
+        /* Retirer les popups détachés dans <body> par la page précédente */
+        Array.prototype.forEach.call(
+          document.querySelectorAll('body > #cformDropdown'),
+          function(el) { el.remove(); }
+        );
+
         /* Injecter le nouveau contenu */
         slot.innerHTML = html;
 
@@ -197,6 +203,10 @@ document.addEventListener('DOMContentLoaded', function() {
   fetch('pages/hero/section.html')
     .then(function(res) { return res.text(); })
     .then(function(html) {
+      Array.prototype.forEach.call(
+        document.querySelectorAll('body > #cformDropdown'),
+        function(el) { el.remove(); }
+      );
       slot.innerHTML = html;
       var sec = slot.firstElementChild;
       if (sec) sec.classList.add('page-section');

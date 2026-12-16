@@ -87,7 +87,7 @@
 
 /* ── Fenêtre carousel ────────────────────────────────────────────────────── */
 .cform-window {
-  overflow: visible; /* laisse le dropdown pays sortir */
+  overflow: hidden;
   position: relative;
 }
 
@@ -133,6 +133,7 @@
 /* ── Input texte/email ───────────────────────────────────────────────────── */
 .cform-input {
   width: 100%;
+  max-width: 420px;
   font-family: var(--font);
   font-size: 16px;
   color: var(--black);
@@ -156,6 +157,8 @@
   display: flex;
   gap: 8px;
   align-items: stretch;
+  width: 100%;
+  max-width: 480px;
 }
 
 .cform-country-select {
@@ -201,26 +204,25 @@
   transform: rotate(180deg);
 }
 
+/* Popup flottant — détaché du sélecteur, placé en fixed par le script.
+   Pas de fond de page : seule la carte flotte au-dessus du contenu. */
 .cform-country-dropdown {
   display: none;
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  min-width: 260px;
+  position: fixed;
+  width: 280px;
   background: var(--white);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-  z-index: 500;
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.18);
+  z-index: 900;
   overflow: hidden;
-  animation: dropdown-in 0.18s ease forwards;
+  animation: dropdown-in 0.16s ease forwards;
 }
 
-.cform-country-select.open .cform-country-dropdown { display: block; }
+.cform-country-dropdown.open { display: block; }
 
 @keyframes dropdown-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .cform-country-search {
@@ -231,7 +233,7 @@
   font-size: 13px;
   font-family: var(--font);
   color: var(--black);
-  background: var(--grey-pale);
+  background: transparent;
   outline: none;
 }
 
@@ -304,6 +306,7 @@
 /* ── Zone message riche ──────────────────────────────────────────────────── */
 .cform-message-editor {
   width: 100%;
+  max-width: 560px;
   min-height: 120px;
   font-family: var(--font);
   font-size: 15px;
@@ -334,6 +337,8 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  width: 100%;
+  max-width: 480px;
   border: 1.5px dashed var(--border);
   border-radius: 10px;
   padding: 16px 20px;
@@ -444,12 +449,13 @@
 .cform-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 12px;
   margin-top: 20px;
 }
 
 .cform-nav-back-wrap { display: inline-flex; }
-.cform-nav-next-wrap { display: inline-flex; }
+.cform-nav-next-wrap { display: inline-flex; gap: 12px; }
 
 .cform-btn-back {
   display: inline-flex;

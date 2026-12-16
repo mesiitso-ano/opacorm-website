@@ -81,6 +81,34 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
 
     if (!selectEl) return;
 
+    /* Détacher le popup dans <body> : position fixed, insensible au
+       transform du carousel et au overflow:hidden de la fenêtre. */
+    Array.prototype.forEach.call(
+      document.querySelectorAll('#cformDropdown'),
+      function(oldEl) { if (oldEl !== dropdown) oldEl.remove(); }
+    );
+    document.body.appendChild(dropdown);
+
+    function closeDropdown() {
+      selectEl.classList.remove('open');
+      dropdown.classList.remove('open');
+    }
+
+    function positionDropdown() {
+      var r = selectEl.getBoundingClientRect();
+      var w = dropdown.offsetWidth  || 280;
+      dropdown.style.left = Math.max(8, Math.min(r.left, window.innerWidth  - w - 8)) + 'px';
+      dropdown.style.top  = (r.bottom + 8) + 'px';
+    }
+
+    function openDropdown() {
+      selectEl.classList.add('open');
+      dropdown.classList.add('open');
+      positionDropdown();
+      renderList('');
+      setTimeout(function() { searchEl.focus(); }, 50);
+    }
+
     function renderList(filter) {
       listEl.innerHTML = '';
       var filtered = filter
@@ -102,7 +130,7 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
           selectedCountry = c;
           flagEl.textContent = c.flag;
           codeEl.textContent = c.code;
-          selectEl.classList.remove('open');
+          closeDropdown();
           /* Formatter le numéro si déjà saisi */
           formatTelInput();
         });
@@ -113,17 +141,14 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
     /* Ouvrir/fermer */
     selectEl.addEventListener('click', function(e) {
       if (e.target.closest('.cform-country-dropdown')) return;
-      selectEl.classList.toggle('open');
-      if (selectEl.classList.contains('open')) {
-        renderList('');
-        setTimeout(function() { searchEl.focus(); }, 50);
-      }
+      if (selectEl.classList.contains('open')) closeDropdown();
+      else openDropdown();
     });
 
     /* Fermer si clic ailleurs */
     document.addEventListener('click', function(e) {
-      if (!selectEl.contains(e.target)) {
-        selectEl.classList.remove('open');
+      if (!selectEl.contains(e.target) && !dropdown.contains(e.target)) {
+        closeDropdown();
       }
     });
 
