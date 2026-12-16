@@ -280,7 +280,7 @@
   display: inline-flex;
 }
 
-/* Bouton Android — dimensions naturelles */
+/* Bouton Android — blob noir animé */
 .product-dl-android {
   display: inline-flex;
   align-items: center;
@@ -288,20 +288,36 @@
   background: var(--black);
   color: var(--white);
   border: none;
-  border-radius: var(--r);
+  border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px;
   font-size: 13px;
   font-weight: 600;
   font-family: var(--font);
   padding: 9px 18px;
   cursor: pointer;
-  transition: background 0.18s;
   text-decoration: none;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  animation: blob-dark 4s ease-in-out infinite;
+  transition: transform 0.18s;
 }
 
 .product-dl-android:hover {
-  background: var(--black-soft);
+  transform: scale(1.05);
 }
+
+.product-dl-android::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.45s ease;
+}
+
+.product-dl-android:hover::after { left: 160%; }
 
 .product-dl-android svg {
   width: 14px;
@@ -314,28 +330,45 @@
   display: inline-flex;
 }
 
-/* Bouton Windows — dimensions naturelles */
+/* Bouton Windows — blob outline animé */
 .product-dl-windows {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   background: transparent;
   color: var(--black);
-  border: 1px solid var(--black);
-  border-radius: var(--r);
+  border: 1.5px solid var(--black);
+  border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px;
   font-size: 13px;
   font-weight: 600;
   font-family: var(--font);
   padding: 9px 18px;
   cursor: pointer;
-  transition: background 0.18s;
   text-decoration: none;
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  animation: blob-outline 4.5s ease-in-out infinite;
+  transition: transform 0.18s, background 0.18s;
 }
 
 .product-dl-windows:hover {
   background: var(--grey-pale);
+  transform: scale(1.05);
 }
+
+.product-dl-windows::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(0,0,0,0.05) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.45s ease;
+}
+
+.product-dl-windows:hover::after { left: 160%; }
 
 .product-dl-windows svg {
   width: 14px;

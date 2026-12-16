@@ -60,6 +60,24 @@ button {
   cursor: pointer;
 }
 
+/* ── Keyframes blob globaux ────────────────────────────────────────────── */
+/* Utilisés par tous les boutons du site                                    */
+@keyframes blob-dark {
+  0%   { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+  25%  { border-radius: 20px 12px 18px 14px / 14px 20px 12px 18px; }
+  50%  { border-radius: 16px 24px 12px 20px / 20px 12px 24px 16px; }
+  75%  { border-radius: 24px 14px 20px 12px / 12px 24px 14px 20px; }
+  100% { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+}
+
+@keyframes blob-outline {
+  0%   { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+  25%  { border-radius: 14px 20px 12px 18px / 20px 12px 18px 14px; }
+  50%  { border-radius: 18px 14px 20px 12px / 12px 20px 14px 18px; }
+  75%  { border-radius: 12px 18px 14px 20px / 18px 14px 20px 12px; }
+  100% { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+}
+
 /* ── Nav ───────────────────────────────────────────────────────────────── */
 .nav {
   position: fixed;
@@ -113,13 +131,14 @@ button {
   color: var(--grey);
   padding: 7px 14px;
   border-radius: 7px;
-  transition: color 0.15s, background 0.15s;
+  transition: color 0.15s, background 0.15s, border-radius 0.3s;
 }
 
 .nav-btn:hover,
 .nav-btn.active {
   color: var(--black);
   background: var(--grey-pale);
+  animation: blob-outline 3.5s ease-in-out infinite;
 }
 
 .orb-canvas {

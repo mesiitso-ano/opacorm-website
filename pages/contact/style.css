@@ -49,12 +49,10 @@
   line-height: 1.65;
 }
 
-/* ── Formulaire carousel ─────────────────────────────────────────────────── */
+/* ── Formulaire carousel — sans box enfermante ───────────────────────────── */
 .contact-form-wrap {
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px;
-  background: var(--white);
+  padding: 0;
+  background: transparent;
 }
 
 /* ── Barre de progression ────────────────────────────────────────────────── */
@@ -113,11 +111,10 @@
   padding: 4px 2px;
 }
 
-/* Icône de l'étape */
+/* Icône de l'étape — masquée */
 .cform-slide-icon {
-  font-size: 32px;
-  line-height: 1;
-  margin-bottom: 4px;
+  display: none;
+}
 }
 
 /* Label */

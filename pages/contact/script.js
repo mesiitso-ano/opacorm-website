@@ -318,14 +318,14 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
   function fireConfetti() {
     var origin = { x: 0.5, y: 0.65 };
 
-    confetti({ particleCount: 80, spread: 70, origin: origin, colors: ['#0a0a0a','#3a3a3a','#c4c4c4','#ffffff'], startVelocity: 35, gravity: 0.9 });
+    confetti({ particleCount: 80, spread: 70, origin: origin, colors: ['#0a0a0a','#1a1a1a','#cc0000','#e60000','#ffffff'], startVelocity: 35, gravity: 0.9 });
 
     setTimeout(function() {
-      confetti({ particleCount: 40, angle: 60,  spread: 55, origin: { x: 0, y: 0.6 }, colors: ['#0a0a0a','#ffffff','#6b6b6b'] });
+      confetti({ particleCount: 40, angle: 60,  spread: 55, origin: { x: 0, y: 0.6 }, colors: ['#cc0000','#0a0a0a','#e60000'] });
     }, 180);
 
     setTimeout(function() {
-      confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 1, y: 0.6 }, colors: ['#0a0a0a','#ffffff','#6b6b6b'] });
+      confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 1, y: 0.6 }, colors: ['#cc0000','#0a0a0a','#e60000'] });
     }, 320);
   }
 
