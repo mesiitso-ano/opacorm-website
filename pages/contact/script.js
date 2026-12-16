@@ -474,17 +474,45 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
   }
 
   function fireConfetti() {
-    var origin = { x: 0.5, y: 0.65 };
+    /* Pluie depuis le haut — y:0 = bord supérieur de l'écran */
+    var colors = ['#0a0a0a', '#cc0000', '#e60000', '#ffffff', '#ff4444'];
 
-    confetti({ particleCount: 80, spread: 70, origin: origin, colors: ['#0a0a0a','#1a1a1a','#cc0000','#e60000','#ffffff'], startVelocity: 35, gravity: 0.9 });
+    /* Vague centrale */
+    confetti({
+      particleCount: 120,
+      spread: 160,
+      origin: { x: 0.5, y: 0 },
+      colors: colors,
+      startVelocity: 20,
+      gravity: 0.6,
+      ticks: 300
+    });
 
+    /* Vague gauche légèrement décalée */
     setTimeout(function() {
-      confetti({ particleCount: 40, angle: 60,  spread: 55, origin: { x: 0, y: 0.6 }, colors: ['#cc0000','#0a0a0a','#e60000'] });
-    }, 180);
+      confetti({
+        particleCount: 60,
+        spread: 100,
+        origin: { x: 0.2, y: 0 },
+        colors: colors,
+        startVelocity: 18,
+        gravity: 0.65,
+        ticks: 280
+      });
+    }, 150);
 
+    /* Vague droite */
     setTimeout(function() {
-      confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 1, y: 0.6 }, colors: ['#cc0000','#0a0a0a','#e60000'] });
-    }, 320);
+      confetti({
+        particleCount: 60,
+        spread: 100,
+        origin: { x: 0.8, y: 0 },
+        colors: colors,
+        startVelocity: 18,
+        gravity: 0.65,
+        ticks: 280
+      });
+    }, 300);
   }
 
   /* ── Footer scroll-triggered ─────────────────────────────────────── */
