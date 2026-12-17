@@ -1,11 +1,11 @@
-/* blackhole-fallback.js — WebGL pur, aucun import, tous navigateurs */
+﻿/* blackhole-fallback.js â€” WebGL pur, aucun import, tous navigateurs */
 (function() {
   function initFallbackWebGL(canvas) {
   canvas.width  = 420;
   canvas.height = 420;
 
-  const gl = canvas.getContext('webgl', { alpha: false })
-          || canvas.getContext('experimental-webgl', { alpha: false });
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false })
+          || canvas.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: false });
   if (!gl) { canvas.style.display = 'none'; return; }
 
   const vert = `
@@ -56,13 +56,8 @@
 
     vec3 blackbody(float t){
       t=clamp(t,1000.0,12000.0)/1000.0;
-      vec3 c;
-      if(t<2.0)      c=mix(vec3(1.0,0.034,0.0),  vec3(1.0,0.265,0.003),(t-1.0));
-      else if(t<4.0) c=mix(vec3(1.0,0.265,0.003),vec3(1.0,0.664,0.358),(t-2.0)*0.5);
-      else if(t<6.0) c=mix(vec3(1.0,0.664,0.358),vec3(1.0,0.902,0.847),(t-4.0)*0.5);
-      else if(t<8.0) c=mix(vec3(1.0,0.902,0.847),vec3(0.787,0.819,1.0),(t-6.0)*0.5);
-      else           c=mix(vec3(0.787,0.819,1.0), vec3(0.627,0.704,1.0),(t-8.0)*0.25);
-      return c;
+      float lum=clamp((t-1.0)/11.0,0.0,1.0);
+      return vec3(lum);
     }
 
     void main(){
@@ -126,13 +121,16 @@
         vec3 bg=vec3(0.0);
         bg+=starfield(rd);
         float neb=fbm(rd*2.5)*0.5-0.1;
-        bg+=vec3(0.05,0.03,0.1)*clamp(neb,0.0,1.0)*0.4;
+        bg+=vec3(0.08)*clamp(neb,0.0,1.0)*0.3;
         color=mix(color,bg,1.0-alpha);
       }
       if(captured>0.5) color=vec3(0.0);
 
       color=pow(clamp(color,0.0,1.0),vec3(0.9));
-      gl_FragColor=vec4(color,1.0);
+      float fa=alpha;
+      if(escaped>0.5){ vec3 st=starfield(rd); fa=alpha+(st.r+st.g+st.b)/3.0*(1.0-alpha); }
+      if(captured>0.5) fa=1.0;
+      gl_FragColor=vec4(color,clamp(fa,0.0,1.0));
     }
   `;
 
