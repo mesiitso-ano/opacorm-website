@@ -16,12 +16,39 @@
   padding: 60px 0;
 }
 
-/* ── Conteneur interne ───────────────────────────────────────────────────── */
-.products-container {
+/* ── Layout deux colonnes ────────────────────────────────────────────────── */
+.products-layout {
   width: 100%;
-  max-width: 900px;
+  max-width: 1100px;
   padding: 0 40px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* ── Colonne gauche ──────────────────────────────────────────────────────── */
+.products-container {
+  flex: 1;
+  min-width: 0;
   position: relative;
+}
+
+/* ── Colonne droite : canvas trou noir ───────────────────────────────────── */
+.products-blackhole-wrap {
+  flex-shrink: 0;
+  width: 420px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.products-bh-canvas {
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  display: block;
 }
 
 /* ── En-tête ─────────────────────────────────────────────────────────────── */
@@ -330,8 +357,13 @@
 }
 
 /* ── Mobile ───────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .products-layout { flex-direction: column; }
+  .products-blackhole-wrap { width: 100%; height: 300px; }
+  .products-bh-canvas { width: 300px; height: 300px; }
+}
+
 @media (max-width: 700px) {
-  .products-container {
-    padding: 0 20px;
-  }
+  .products-container { padding: 0 20px; }
+  .products-layout { padding: 0 20px; }
 }

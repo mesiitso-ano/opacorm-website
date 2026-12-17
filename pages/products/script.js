@@ -28,7 +28,7 @@
 
         /* Positionner le panneau à côté de l'icône */
         var rect   = wrap.getBoundingClientRect();
-        var panelW = 480;
+        var panelW = 320;
         var margin = 16;
         var left   = rect.right + margin;
         var top    = rect.top;
@@ -71,4 +71,233 @@
       o.classList.remove('open');
     });
   });
+})();
+
+/* ════════════════════════════════════════════════════════════════════════
+   TROU NOIR WebGL — fragment shader raymarching gravitationnel
+   Lentille de Schwarzschild + disque d'accrétion corps noir + étoiles
+══════════════════════════════════════════════════════════════════════════ */
+(function initBlackHole() {
+
+  var canvas = document.getElementById('bhCanvas');
+  if (!canvas) return;
+
+  var SIZE = 420;
+  canvas.width  = SIZE;
+  canvas.height = SIZE;
+
+  var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) { canvas.style.display = 'none'; return; }
+
+  /* ── Vertex shader (simple quad) ── */
+  var vsrc = [
+    'attribute vec2 a_pos;',
+    'void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }'
+  ].join('\n');
+
+  /* ── Fragment shader — trou noir complet ── */
+  var fsrc = [
+    'precision highp float;',
+    'uniform float u_time;',
+    'uniform vec2  u_res;',
+
+    /* ── Utilitaires ── */
+    'float hash(vec2 p){',
+    '  return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);',
+    '}',
+    'float hash1(float n){ return fract(sin(n)*43758.5453); }',
+
+    'float noise(vec3 p){',
+    '  vec3 i=floor(p); vec3 f=fract(p);',
+    '  vec3 u=f*f*(3.0-2.0*f);',
+    '  float a=hash(i.xy+i.z*17.0);',
+    '  float b=hash(i.xy+vec2(1.0,0.0)+i.z*17.0);',
+    '  float c=hash(i.xy+vec2(0.0,1.0)+i.z*17.0);',
+    '  float d=hash(i.xy+vec2(1.0,1.0)+i.z*17.0);',
+    '  float e=hash(i.xy+(i.z+1.0)*17.0);',
+    '  float f2=hash(i.xy+vec2(1.0,0.0)+(i.z+1.0)*17.0);',
+    '  float g=hash(i.xy+vec2(0.0,1.0)+(i.z+1.0)*17.0);',
+    '  float h=hash(i.xy+vec2(1.0,1.0)+(i.z+1.0)*17.0);',
+    '  return mix(mix(mix(a,b,u.x),mix(c,d,u.x),u.y),',
+    '             mix(mix(e,f2,u.x),mix(g,h,u.x),u.y),u.z);',
+    '}',
+
+    'float fbm(vec3 p){',
+    '  float v=0.0; float a=0.5;',
+    '  for(int i=0;i<4;i++){',
+    '    v+=noise(p)*a; p*=2.0; a*=0.5;',
+    '  }',
+    '  return v;',
+    '}',
+
+    /* ── Couleur corps noir (température K) ── */
+    'vec3 blackbody(float t){',
+    '  t=clamp(t,1000.0,12000.0)/1000.0;',
+    '  vec3 c;',
+    '  if(t<2.0) c=mix(vec3(1.0,0.034,0.0),vec3(1.0,0.265,0.003),(t-1.0));',
+    '  else if(t<4.0) c=mix(vec3(1.0,0.265,0.003),vec3(1.0,0.664,0.358),(t-2.0)*0.5);',
+    '  else if(t<6.0) c=mix(vec3(1.0,0.664,0.358),vec3(1.0,0.902,0.847),(t-4.0)*0.5);',
+    '  else if(t<8.0) c=mix(vec3(1.0,0.902,0.847),vec3(0.787,0.819,1.0),(t-6.0)*0.5);',
+    '  else           c=mix(vec3(0.787,0.819,1.0),vec3(0.627,0.704,1.0),(t-8.0)*0.25);',
+    '  return c;',
+    '}',
+
+    /* ── Champ d'étoiles ── */
+    'vec3 starfield(vec3 rd){',
+    '  float theta=atan(rd.z,rd.x);',
+    '  float phi=asin(clamp(rd.y,-1.0,1.0));',
+    '  vec2 sc=vec2(theta,phi)*25.0;',
+    '  vec2 cell=floor(sc);',
+    '  vec2 uv=fract(sc);',
+    '  float h=hash(cell);',
+    '  float prob=step(0.88,h);',
+    '  vec2 sp=vec2(hash(cell+7.3),hash(cell+13.1))*0.8+0.1;',
+    '  float d=length(uv-sp);',
+    '  float sz=hash(cell+42.0)*0.03+0.012;',
+    '  float core=smoothstep(sz,0.0,d);',
+    '  float glow=smoothstep(sz*3.0,0.0,d)*0.25;',
+    '  float ct=hash(cell+99.0);',
+    '  vec3 col=mix(vec3(0.8,0.9,1.0),vec3(1.0,0.95,0.8),ct);',
+    '  return col*(core+glow)*prob*1.2;',
+    '}',
+
+    'void main(){',
+    '  vec2 uv=(gl_FragCoord.xy/u_res)*2.0-1.0;',
+    /* Caméra légèrement inclinée vers le bas pour voir le disque */
+    '  vec3 camPos=vec3(0.0,4.5,18.0);',
+    '  vec3 camFwd=normalize(vec3(0.0,-0.22,-1.0));',
+    '  vec3 camUp=vec3(0.0,1.0,0.0);',
+    '  vec3 camRight=normalize(cross(camFwd,camUp));',
+    '  camUp=cross(camRight,camFwd);',
+    '  vec3 rd=normalize(camFwd*1.0+camRight*uv.x+camUp*uv.y);',
+
+    '  float rs=2.0;', /* rayon de Schwarzschild */
+    '  float innerR=3.0; float outerR=11.0;',
+
+    '  vec3 rp=camPos;',
+    '  vec3 prevP=camPos;',
+    '  float captured=0.0; float escaped=0.0;',
+    '  vec3 color=vec3(0.0);',
+    '  float alpha=0.0;',
+
+    '  for(int i=0;i<80;i++){',
+    '    float r=length(rp);',
+    '    if(r<rs*1.05){ captured=1.0; break; }',
+    '    if(r>80.0){ escaped=1.0; break; }',
+
+    /* Lentille gravitationnelle */
+    '    vec3 toC=-normalize(rp);',
+    '    float bend=rs/(r*r)*0.35*1.5;',
+    '    rd=normalize(rd+toC*bend);',
+
+    /* Intersection disque (plan Y=0) */
+    '    if(prevP.y*rp.y<0.0 && alpha<0.99){',
+    '      float t2=prevP.y/(prevP.y-rp.y);',
+    '      vec3 hp=mix(prevP,rp,t2);',
+    '      float hr=length(vec2(hp.x,hp.z));',
+    '      if(hr>innerR && hr<outerR){',
+    '        float ang=atan(hp.z,hp.x);',
+    '        float cycleT=mod(u_time,10.0);',
+    '        float blend=cycleT/10.0;',
+    '        float kep1=cycleT*0.4/pow(hr,1.5);',
+    '        float kep2=(cycleT+10.0)*0.4/pow(hr,1.5);',
+    '        vec3 nc1=vec3(hr*0.4,cos(ang+kep1)*0.5,sin(ang+kep1)*0.5);',
+    '        vec3 nc2=vec3(hr*0.4,cos(ang+kep2)*0.5,sin(ang+kep2)*0.5);',
+    '        float turb=mix(fbm(nc2),fbm(nc1),blend);',
+    '        float normR=clamp((hr-innerR)/(outerR-innerR),0.0,1.0);',
+    '        float edge=smoothstep(0.0,0.15,normR)*smoothstep(1.0,0.85,normR);',
+    '        float diskA=pow(clamp(turb,0.0,1.0),1.4)*edge;',
+
+    /* Température + corps noir */
+    '        float tempK=9000.0*pow(innerR/hr,0.75);',
+    '        vec3 diskCol=blackbody(tempK);',
+
+    /* Doppler beaming */
+    '        vec3 velDir=vec3(-sin(ang),0.0,cos(ang));',
+    '        float beta=0.3/sqrt(hr/innerR);',
+    '        float dop=1.0/(1.0-beta*dot(velDir,rd));',
+    '        diskCol*=clamp(pow(dop,3.0),0.1,5.0);',
+
+    /* Composition */
+    '        float rem=1.0-alpha;',
+    '        color+=diskCol*diskA*rem;',
+    '        alpha+=rem*diskA*0.85;',
+    '      }',
+    '    }',
+
+    '    prevP=rp;',
+    '    rp+=rd*0.35;',
+    '  }',
+
+    /* Fond étoiles déformées */
+    '  if(escaped>0.5){',
+    '    vec3 bg=vec3(0.0);',
+    '    bg+=starfield(rd)*0.9;',
+    /* Nébuleuse subtile */
+    '    float neb=fbm(rd*2.5)*0.5-0.1;',
+    '    bg+=vec3(0.08,0.04,0.12)*clamp(neb,0.0,1.0)*0.4;',
+    '    color=mix(color,bg,1.0-alpha);',
+    '  }',
+
+    /* Ombre totale si capturé */
+    '  if(captured>0.5) color=vec3(0.0);',
+
+    '  color=pow(clamp(color,0.0,1.0),vec3(0.85));', /* gamma */
+    '  gl_FragColor=vec4(color,1.0);',
+    '}'
+  ].join('\n');
+
+  /* ── Compiler shaders ── */
+  function compile(type, src) {
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    return sh;
+  }
+
+  var prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER,   vsrc));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsrc));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  /* ── Quad plein écran ── */
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(prog, 'a_pos');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  var uTime = gl.getUniformLocation(prog, 'u_time');
+  var uRes  = gl.getUniformLocation(prog, 'u_res');
+  gl.uniform2f(uRes, SIZE, SIZE);
+
+  /* ── Boucle de rendu ── */
+  var start = performance.now();
+  var rafId = null;
+
+  function render() {
+    gl.uniform1f(uTime, (performance.now() - start) * 0.001);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    rafId = requestAnimationFrame(render);
+  }
+  render();
+
+  /* ── Nettoyage au changement de page ── */
+  var slot = document.getElementById('page-slot');
+  if (slot) {
+    var obs = new MutationObserver(function(mutations) {
+      mutations.forEach(function(m) {
+        m.removedNodes.forEach(function(node) {
+          if (node.id === 'products' || (node.contains && node.contains(canvas))) {
+            cancelAnimationFrame(rafId);
+            obs.disconnect();
+          }
+        });
+      });
+    });
+    obs.observe(slot, { childList: true });
+  }
+
 })();

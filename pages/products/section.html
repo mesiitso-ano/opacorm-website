@@ -5,83 +5,80 @@
      Mis à jour : 2025-07-14
 ════════════════════════════════════════════════════════════════════════ -->
 <section id="products">
-  <div class="products-container">
+  <div class="products-layout">
 
-    <!-- En-tête -->
-    <div class="products-heading">
-      <div class="products-heading-label">Produits</div>
-      <h2 class="products-heading-title">Ce que nous construisons</h2>
-      <p class="products-heading-sub">Cliquez sur une application pour la télécharger.</p>
-    </div>
+    <!-- ── Colonne gauche : contenu ───────────────────────────── -->
+    <div class="products-container">
 
-    <!-- Grille des icônes -->
-    <div class="products-grid">
-
-      <!-- Icône Conep -->
-      <div class="product-icon-wrap" id="conep-icon" data-app="conep">
-        <div class="product-icon">
-          <img src="conep-icon.png" alt="Conep" class="product-icon-img" />
-        </div>
-        <span class="product-name">Conep</span>
+      <!-- En-tête -->
+      <div class="products-heading">
+        <div class="products-heading-label">Produits</div>
+        <h2 class="products-heading-title">Ce que nous construisons</h2>
+        <p class="products-heading-sub">Cliquez sur une application pour la télécharger.</p>
       </div>
 
-      <!-- Slot prochain produit -->
-      <div class="product-icon-wrap product-icon-wrap--muted">
-        <div class="product-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="48" height="48" rx="12" fill="#e0e0e0"/>
-            <line x1="24" y1="14" x2="24" y2="34" stroke="#6b6b6b" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="14" y1="24" x2="34" y2="24" stroke="#6b6b6b" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Grille des icônes -->
+      <div class="products-grid">
+
+        <!-- Icône Conep -->
+        <div class="product-icon-wrap" id="conep-icon" data-app="conep">
+          <div class="product-icon">
+            <img src="conep-icon.png" alt="Conep" class="product-icon-img" />
+          </div>
+          <span class="product-name">Conep</span>
+        </div>
+
+      </div>
+
+      <!-- Overlay sombre -->
+      <div class="product-overlay" id="overlay-conep"></div>
+
+      <!-- Panneau détail Conep -->
+      <div class="product-panel" id="panel-conep">
+
+        <!-- Fermeture -->
+        <button class="product-panel-close" data-close="conep">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
-        </div>
-        <span class="product-name">Bientôt</span>
-        <span class="product-tag product-tag--soon">En dev</span>
-      </div>
+        </button>
 
-    </div>
+        <!-- Boutons téléchargement -->
+        <div class="product-panel-downloads">
 
-    <!-- Overlay sombre -->
-    <div class="product-overlay" id="overlay-conep"></div>
+          <div class="product-dl-android-wrap">
+            <a href="https://files.opacorm.com/conep.apk" class="product-dl-android" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16l-4-4h3V4h2v8h3l-4 4z"/>
+                <path d="M20 20H4"/>
+              </svg>
+              Télécharger Android .apk
+            </a>
+          </div>
 
-    <!-- Panneau détail Conep -->
-    <div class="product-panel" id="panel-conep">
+          <div class="product-dl-windows-wrap">
+            <a href="https://files.opacorm.com/conep-windows.zip" class="product-dl-windows" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="3" width="8" height="8"/>
+                <rect x="13" y="3" width="8" height="8"/>
+                <rect x="3" y="13" width="8" height="8"/>
+                <rect x="13" y="13" width="8" height="8"/>
+              </svg>
+              Télécharger Windows .zip
+            </a>
+          </div>
 
-      <!-- Fermeture -->
-      <button class="product-panel-close" data-close="conep">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-
-      <!-- Boutons téléchargement -->
-      <div class="product-panel-downloads">
-
-        <div class="product-dl-android-wrap">
-          <a href="https://files.opacorm.com/conep.apk" class="product-dl-android" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 16l-4-4h3V4h2v8h3l-4 4z"/>
-              <path d="M20 20H4"/>
-            </svg>
-            Télécharger Android .apk
-          </a>
-        </div>
-
-        <div class="product-dl-windows-wrap">
-          <a href="https://files.opacorm.com/conep-windows.zip" class="product-dl-windows" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <rect x="3" y="3" width="8" height="8"/>
-              <rect x="13" y="3" width="8" height="8"/>
-              <rect x="3" y="13" width="8" height="8"/>
-              <rect x="13" y="13" width="8" height="8"/>
-            </svg>
-            Télécharger Windows .zip
-          </a>
         </div>
 
       </div>
 
+    </div><!-- /products-container -->
+
+    <!-- ── Colonne droite : trou noir WebGL ───────────────────── -->
+    <div class="products-blackhole-wrap">
+      <canvas id="bhCanvas" class="products-bh-canvas"></canvas>
     </div>
 
-  </div>
+  </div><!-- /products-layout -->
 </section>
