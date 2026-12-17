@@ -51,6 +51,18 @@
   width: 300px;
   height: 300px;
   object-fit: contain;
+  /* Masqué quand le canvas prend le relais */
+}
+
+/* Canvas de l'effet trou noir — superposé au logo rouge */
+.hero-logo-canvas {
+  position: absolute;
+  top: 125px;
+  left: 20px;
+  width: 300px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* Bouclier invisible — empêche clic droit + sélection sur les logos */
