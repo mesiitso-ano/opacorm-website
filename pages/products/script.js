@@ -54,16 +54,9 @@
     });
   });
 
-  /* Charger le moteur trou noir via tag module dynamique */
-  var bhScript = document.createElement('script');
-  bhScript.type = 'module';
-  bhScript.src  = 'pages/products/blackhole.js?v=' + Date.now();
-  bhScript.onerror = function() {
-    /* Si module echoue, lancer directement le fallback WebGL */
-    var fb = document.createElement('script');
-    fb.src = 'pages/products/blackhole-fallback.js?v=' + Date.now();
-    document.head.appendChild(fb);
-  };
-  document.head.appendChild(bhScript);
+  /* Charger le trou noir WebGL — compatible tous navigateurs */
+  var s = document.createElement('script');
+  s.src = 'pages/products/blackhole-fallback.js?v=' + Date.now();
+  document.head.appendChild(s);
 })();
 
