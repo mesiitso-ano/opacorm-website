@@ -86,8 +86,12 @@
   canvas.width  = SIZE;
   canvas.height = SIZE;
 
-  var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  var gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false })
+            || canvas.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: false });
   if (!gl) { canvas.style.display = 'none'; return; }
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(0, 0, 0, 0);
 
   /* ── Vertex shader (simple quad) ── */
   var vsrc = [
@@ -130,19 +134,15 @@
     '  return v;',
     '}',
 
-    /* ── Couleur corps noir (température K) ── */
+    /* ── Couleur corps noir → niveaux de gris (blanc chaud au centre, gris foncé bord) ── */
     'vec3 blackbody(float t){',
     '  t=clamp(t,1000.0,12000.0)/1000.0;',
-    '  vec3 c;',
-    '  if(t<2.0) c=mix(vec3(1.0,0.034,0.0),vec3(1.0,0.265,0.003),(t-1.0));',
-    '  else if(t<4.0) c=mix(vec3(1.0,0.265,0.003),vec3(1.0,0.664,0.358),(t-2.0)*0.5);',
-    '  else if(t<6.0) c=mix(vec3(1.0,0.664,0.358),vec3(1.0,0.902,0.847),(t-4.0)*0.5);',
-    '  else if(t<8.0) c=mix(vec3(1.0,0.902,0.847),vec3(0.787,0.819,1.0),(t-6.0)*0.5);',
-    '  else           c=mix(vec3(0.787,0.819,1.0),vec3(0.627,0.704,1.0),(t-8.0)*0.25);',
-    '  return c;',
+    '  float g=clamp((t-1.0)/11.0,0.0,1.0);', /* 0=bord extérieur foncé, 1=bord intérieur blanc */
+    '  float lum=0.12+g*0.88;',                /* de gris sombre à blanc pur */
+    '  return vec3(lum);',
     '}',
 
-    /* ── Champ d'étoiles ── */
+    /* ── Champ d'étoiles — blanc pur ── */
     'vec3 starfield(vec3 rd){',
     '  float theta=atan(rd.z,rd.x);',
     '  float phi=asin(clamp(rd.y,-1.0,1.0));',
@@ -155,10 +155,8 @@
     '  float d=length(uv-sp);',
     '  float sz=hash(cell+42.0)*0.03+0.012;',
     '  float core=smoothstep(sz,0.0,d);',
-    '  float glow=smoothstep(sz*3.0,0.0,d)*0.25;',
-    '  float ct=hash(cell+99.0);',
-    '  vec3 col=mix(vec3(0.8,0.9,1.0),vec3(1.0,0.95,0.8),ct);',
-    '  return col*(core+glow)*prob*1.2;',
+    '  float glow=smoothstep(sz*3.0,0.0,d)*0.2;',
+    '  return vec3(1.0)*(core+glow)*prob*0.9;',
     '}',
 
     'void main(){',
@@ -229,21 +227,20 @@
     '    rp+=rd*0.35;',
     '  }',
 
-    /* Fond étoiles déformées */
+    /* Fond transparent — étoiles blanches ponctuelles, fond = alpha 0 */
+    '  float finalAlpha=alpha;',
     '  if(escaped>0.5){',
-    '    vec3 bg=vec3(0.0);',
-    '    bg+=starfield(rd)*0.9;',
-    /* Nébuleuse subtile */
-    '    float neb=fbm(rd*2.5)*0.5-0.1;',
-    '    bg+=vec3(0.08,0.04,0.12)*clamp(neb,0.0,1.0)*0.4;',
-    '    color=mix(color,bg,1.0-alpha);',
+    '    vec3 stars=starfield(rd);',
+    '    float starBright=stars.r;',
+    '    color+=vec3(starBright)*(1.0-alpha);',   /* étoiles blanches composées par-dessus */
+    '    finalAlpha=alpha+starBright*(1.0-alpha);', /* pixels étoile = opaques */
     '  }',
 
-    /* Ombre totale si capturé */
-    '  if(captured>0.5) color=vec3(0.0);',
+    /* Trou noir = pur noir opaque */
+    '  if(captured>0.5){ color=vec3(0.0); finalAlpha=1.0; }',
 
-    '  color=pow(clamp(color,0.0,1.0),vec3(0.85));', /* gamma */
-    '  gl_FragColor=vec4(color,1.0);',
+    '  color=pow(clamp(color,0.0,1.0),vec3(0.88));',
+    '  gl_FragColor=vec4(color, clamp(finalAlpha,0.0,1.0));',
     '}'
   ].join('\n');
 
@@ -278,6 +275,7 @@
   var rafId = null;
 
   function render() {
+    gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uTime, (performance.now() - start) * 0.001);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     rafId = requestAnimationFrame(render);
