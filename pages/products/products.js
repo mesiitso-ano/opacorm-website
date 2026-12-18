@@ -54,9 +54,6 @@
     });
   });
 
-  /* Charger le trou noir WebGL — compatible tous navigateurs */
-  var s = document.createElement('script');
-  s.src = 'pages/products/blackhole-fallback.js?v=' + Date.now();
-  document.head.appendChild(s);
+  /* Blackhole WebGL non requis sur cette page — le canvas est absent du fragment SPA */
 })();
 

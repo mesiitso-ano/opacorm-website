@@ -29,6 +29,22 @@ function goTo(target) {
         return res.text();
       })
       .then(function(html) {
+        /* Extraire uniquement le fragment utile :
+           Les fichiers .html sont des pages MPA complètes.
+           On parse le document et on prend le contenu de #page-slot
+           (le <section> à l'intérieur), pas le document entier.      */
+        var fragment = html;
+        try {
+          var parser  = new DOMParser();
+          var doc     = parser.parseFromString(html, 'text/html');
+          var srcSlot = doc.getElementById('page-slot');
+          if (srcSlot && srcSlot.firstElementChild) {
+            fragment = srcSlot.innerHTML;
+          } else if (doc.body) {
+            fragment = doc.body.innerHTML;
+          }
+        } catch(e) { /* fallback : html brut */ }
+
         /* Remonter le slot en haut */
         slot.scrollTop = 0;
 
@@ -38,8 +54,8 @@ function goTo(target) {
           function(el) { el.remove(); }
         );
 
-        /* Injecter le nouveau contenu */
-        slot.innerHTML = html;
+        /* Injecter le FRAGMENT (pas le document entier) */
+        slot.innerHTML = fragment;
 
         /* Marquer comme fragment de page (pour l'animation CSS) */
         var newSection = slot.firstElementChild;
