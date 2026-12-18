@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Black Hole</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; background: #fff; overflow: hidden; }
+    canvas { display: block; }
+
+    /* ── Fallback CSS §4.5 ── visible uniquement si WebGL échoue */
+    #bh-fallback {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      align-items: center;
+      justify-content: center;
+    }
+    #bh-fallback.active { display: flex; }
+
+    /* Fond blanc avec distorsion de lumière simulée (§4.5 — fond courbé seul) */
+    .bh-space {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+    }
+
+    /* Vagues de distorsion : cercles concentriques simulant la lentille */
+    .bh-waves {
+      position: absolute;
+      width:  clamp(300px, 70vmin, 800px);
+      height: clamp(300px, 70vmin, 800px);
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(0,0,0,0)    0%,
+        rgba(0,0,0,0)    30%,
+        rgba(0,0,0,0.04) 36%,
+        rgba(0,0,0,0.09) 40%,
+        rgba(0,0,0,0.04) 44%,
+        rgba(0,0,0,0.07) 48%,
+        rgba(0,0,0,0.03) 52%,
+        rgba(0,0,0,0.05) 56%,
+        rgba(0,0,0,0.02) 62%,
+        rgba(0,0,0,0.03) 68%,
+        rgba(0,0,0,0.01) 76%,
+        rgba(0,0,0,0)    88%
+      );
+    }
+
+    /* Anneau de photons — cercle sombre autour de l'horizon */
+    .bh-photon-ring {
+      position: absolute;
+      width:  clamp(180px, 38vmin, 440px);
+      height: clamp(180px, 38vmin, 440px);
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        #000000  0%,
+        #000000  44%,
+        #111111  48%,
+        #1a1a1a  52%,
+        #0d0d0d  55%,
+        #050505  60%,
+        rgba(0,0,0,0.3) 70%,
+        rgba(0,0,0,0)   82%
+      );
+      box-shadow:
+        0 0 40px  20px rgba(0,0,0,0.12),
+        0 0 90px  50px rgba(0,0,0,0.07),
+        0 0 160px 90px rgba(0,0,0,0.04);
+      animation: bh-pulse 6s ease-in-out infinite;
+    }
+
+    /* Trou noir pur */
+    .bh-core {
+      position: absolute;
+      width:  clamp(90px, 18vmin, 210px);
+      height: clamp(90px, 18vmin, 210px);
+      border-radius: 50%;
+      background: #000;
+    }
+
+    @keyframes bh-pulse {
+      0%, 100% { opacity: 1;    transform: scale(1.000); }
+      50%       { opacity: 0.92; transform: scale(0.994); }
+    }
+
+    #label {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      color: rgba(0,0,0,0.30);
+      font-family: monospace;
+      font-size: 11px;
+      pointer-events: none;
+      line-height: 1.7;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Rendu WebGL (actif si GPU disponible) -->
+  <canvas id="c"></canvas>
+
+  <!-- Fallback CSS §4.5 — affiché si WebGL échoue -->
+  <div id="bh-fallback">
+    <div class="bh-space"></div>
+    <div class="bh-waves"></div>
+    <div class="bh-photon-ring"></div>
+    <div class="bh-core"></div>
+  </div>
+
+  <div id="label">S4.2-4.5 Raymarching Schwarzschild Lensing</div>
+
+  <script src="blackhole.js"></script>
+</body>
+</html>
