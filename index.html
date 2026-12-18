@@ -25,10 +25,16 @@
   <link rel="apple-touch-icon" href="CONEP logo not.ico" />
 </head>
 <body>
+  <!-- ── Trou noir WebGL — fond plein ecran derriere tout le contenu ── -->
+  <canvas data-blackhole="fullscreen" id="bh-bg-canvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;"></canvas>
+  <script>
+    (function(){var s=document.createElement("script");s.src="pages/blackhole/blackhole.js";document.body.appendChild(s);}());
+  </script>
 
   <!-- ═══════════════════════════════════════════════════════════════
        NAV — fixe en haut, commune à toutes les pages
   ════════════════════════════════════════════════════════════════════ -->
+  <div id="site-content" style="position:relative;z-index:1;">
   <nav class="nav">
     <div class="nav-inner">
 
@@ -71,5 +77,6 @@
   <!-- Three.js CDN — pour l'orb WebGL net -->
   <script src="app.js"></script>
 
+  </div><!-- /site-content -->
 </body>
 </html>
