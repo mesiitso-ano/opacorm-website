@@ -510,16 +510,7 @@ a[class*="dl"]:active {
    3. CARROUSEL VERTICAL 3D — colonne de droite, petit
 ══════════════════════════════════════════════════════════════════════════ */
 
-/* Colonne extrême droite — dimensions réduites */
-.hero-carousel-wrap {
-  flex-shrink: 0;
-  width: 160px;
-  height: 420px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+/* Colonne extrême droite — maintenant gérée par .hero-right-stack */
 
 /* Scène perspective */
 .hero-carousel-scene {
@@ -637,11 +628,7 @@ a[class*="dl"]:active {
   line-height: 1.4;
 }
 
-/* ── Mobile ───────────────────────────────────────────────────────────── */
-@media (max-width: 1100px) {
-  .hero-carousel-wrap { display: none; }
-}
-
+/* ── Mobile carousel — géré par .hero-right-stack dans la section animations ── */
 @media (max-width: 700px) {
   #hero {
   position: relative;
@@ -681,13 +668,155 @@ a[class*="dl"]:active {
   z-index: 1;
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   ANIMATIONS INTRO SYNCHRONISÉES
+   Déclenchées par JS via ajout de classes
+══════════════════════════════════════════════════════════════════════════ */
 
+/* ── 1. Logo : rétraction + glissement gauche ──────────────────────────── */
+.hero-logo-block {
+  transition:
+    transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+    width     0.9s cubic-bezier(0.4, 0, 0.2, 1),
+    height    0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
 
+.hero-logo-block.hero-logo--retracted {
+  transform: translateX(-40px) scale(0.72);
+  transform-origin: left center;
+}
+
+/* ── 2. Zone droite (carte + carousel) ─────────────────────────────────── */
+.hero-right-stack {
+  position: relative;
+  flex-shrink: 0;
+  width: 320px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── 3. Carte glassmorphism ─────────────────────────────────────────────── */
+.hero-glass-card {
+  position: absolute;
+  inset: 0;
+  /* Inclinaison oblique */
+  transform: rotate(-6deg) translateX(120%);
+  transform-origin: right center;
+  border-radius: 24px;
+  /* Glassmorphism */
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  z-index: 2;
+  opacity: 0;
+  /* Transition d'entrée */
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity   0.5s ease;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.hero-glass-card.hero-glass-card--visible {
+  transform: rotate(-6deg) translateX(0);
+  opacity: 1;
+}
+
+.hero-glass-inner {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.hero-glass-pill {
+  align-self: flex-start;
+  background: rgba(10, 10, 10, 0.08);
+  border: 1px solid rgba(10, 10, 10, 0.12);
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--black);
+  padding: 4px 10px;
+}
+
+.hero-glass-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  color: var(--black);
+  margin-top: 4px;
+}
+
+.hero-glass-sub {
+  font-size: 12px;
+  color: var(--grey);
+  line-height: 1.6;
+}
+
+.hero-glass-dots {
+  display: flex;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.hero-glass-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--grey-light);
+  transition: background 0.2s;
+}
+
+.hero-glass-dot--active {
+  background: var(--black);
+  width: 18px;
+  border-radius: 3px;
+}
+
+/* ── 4. Carousel — apparaît avec délai après la carte ──────────────────── */
+.hero-carousel-wrap {
+  position: absolute;
+  inset: 0;
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  opacity: 0;
+  transform: translateX(60px);
+  transition:
+    opacity   0.6s ease 0.35s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  will-change: transform, opacity;
+}
+
+.hero-carousel-wrap.hero-carousel--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 1100px) {
+  .hero-right-stack  { display: none; }
+}
 
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-inner"><a class="nav-logo" href="/">Opacorm</a><div class="nav-right"><ul class="nav-links"><li><a class="nav-btn active" href="/">Accueil</a></li><li><a class="nav-btn" href="/pages/about/">Mission</a></li><li><a class="nav-btn" href="/pages/products/">Produits</a></li><li><a class="nav-btn" href="/pages/contact/">Contact</a></li></ul><a href="pages/blackhole/blackhole.html" id="orbLink" title="Black Hole Lab" style="display:inline-flex;align-items:center;text-decoration:none;"><canvas id="orbCanvas" width="36" height="36" class="orb-canvas"></canvas></a></div><button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<nav class="nav"><div class="nav-inner"><a class="nav-logo" data-goto="hero" href="/">Opacorm</a><div class="nav-right"><ul class="nav-links"><li><button class="nav-btn active" data-goto="hero">Accueil</button></li><li><button class="nav-btn" data-goto="about">Mission</button></li><li><button class="nav-btn" data-goto="products">Produits</button></li><li><button class="nav-btn" data-goto="contact">Contact</button></li></ul><a href="pages/blackhole/blackhole.html" id="orbLink" title="Black Hole Lab" style="display:inline-flex;align-items:center;text-decoration:none;"><canvas id="orbCanvas" width="36" height="36" class="orb-canvas"></canvas></a></div><button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
 <main id="page-slot">
 
 <!-- ════════════════════════════════════════════════════════════════════
@@ -731,59 +860,78 @@ a[class*="dl"]:active {
       </div>
     </div>
 
-    <!-- ── 3. Carrousel vertical 3D (extrême droite, petit) ─────── -->
-    <div class="hero-carousel-wrap">
-      <div class="hero-carousel-scene" id="heroScene">
-        <div class="hero-orbit" id="heroOrbit">
+    <!-- ── 3. Zone droite : carte glass + carrousel superposés ────── -->
+    <div class="hero-right-stack">
 
-          <div class="hero-card" data-index="0">
-            <div class="hero-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-              </svg>
-            </div>
-            <h3 class="hero-card-title">Performance</h3>
-            <p class="hero-card-text">Rapides même avec une connexion limitée.</p>
+      <!-- Carte oblique glassmorphism — entre de la droite -->
+      <div class="hero-glass-card" aria-hidden="true">
+        <div class="hero-glass-inner">
+          <div class="hero-glass-pill">Nouveauté</div>
+          <p class="hero-glass-title">Solutions<br/>digitales<br/>africaines</p>
+          <p class="hero-glass-sub">Pensées pour le terrain.</p>
+          <div class="hero-glass-dots">
+            <span class="hero-glass-dot hero-glass-dot--active"></span>
+            <span class="hero-glass-dot"></span>
+            <span class="hero-glass-dot"></span>
           </div>
-
-          <div class="hero-card" data-index="1">
-            <div class="hero-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <h3 class="hero-card-title">Sécurité</h3>
-            <p class="hero-card-text">Paiements sécurisés, contrats électroniques.</p>
-          </div>
-
-          <div class="hero-card" data-index="2">
-            <div class="hero-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2"/>
-                <line x1="8" y1="21" x2="16" y2="21"/>
-                <line x1="12" y1="17" x2="12" y2="21"/>
-              </svg>
-            </div>
-            <h3 class="hero-card-title">Multi-plateforme</h3>
-            <p class="hero-card-text">Android, Windows, navigateur.</p>
-          </div>
-
-          <div class="hero-card" data-index="3">
-            <div class="hero-card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </div>
-            <h3 class="hero-card-title">Communauté</h3>
-            <p class="hero-card-text">Avec les entrepreneurs du continent.</p>
-          </div>
-
         </div>
       </div>
-    </div>
+
+      <!-- Carrousel vertical 3D — par-dessus la carte -->
+      <div class="hero-carousel-wrap">
+        <div class="hero-carousel-scene" id="heroScene">
+          <div class="hero-orbit" id="heroOrbit">
+
+            <div class="hero-card" data-index="0">
+              <div class="hero-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <h3 class="hero-card-title">Performance</h3>
+              <p class="hero-card-text">Rapides même avec une connexion limitée.</p>
+            </div>
+
+            <div class="hero-card" data-index="1">
+              <div class="hero-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <h3 class="hero-card-title">Sécurité</h3>
+              <p class="hero-card-text">Paiements sécurisés, contrats électroniques.</p>
+            </div>
+
+            <div class="hero-card" data-index="2">
+              <div class="hero-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+              </div>
+              <h3 class="hero-card-title">Multi-plateforme</h3>
+              <p class="hero-card-text">Android, Windows, navigateur.</p>
+            </div>
+
+            <div class="hero-card" data-index="3">
+              <div class="hero-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <h3 class="hero-card-title">Communauté</h3>
+              <p class="hero-card-text">Avec les entrepreneurs du continent.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.hero-right-stack -->
 
   </div>
 

@@ -213,16 +213,9 @@
    3. CARROUSEL VERTICAL 3D — colonne de droite, petit
 ══════════════════════════════════════════════════════════════════════════ */
 
-/* Colonne extrême droite — dimensions réduites */
-.hero-carousel-wrap {
-  flex-shrink: 0;
-  width: 160px;
-  height: 420px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+/* Colonne extrême droite — maintenant gérée par .hero-right-stack dans index.html */
+
+/* ── Mobile carousel — géré par .hero-right-stack ── */
 
 /* Scène perspective */
 .hero-carousel-scene {
@@ -340,10 +333,7 @@
   line-height: 1.4;
 }
 
-/* ── Mobile ───────────────────────────────────────────────────────────── */
-@media (max-width: 1100px) {
-  .hero-carousel-wrap { display: none; }
-}
+/* ── Mobile — géré par .hero-right-stack dans index.html ── */
 
 @media (max-width: 700px) {
   #hero {

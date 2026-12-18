@@ -23,7 +23,7 @@ function goTo(target) {
 
   /* Animer la sortie du contenu actuel */
   function inject() {
-    fetch('pages/' + target + '/section.html')
+    fetch('pages/' + target + '/' + target + '.html')
       .then(function(res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.text();
@@ -91,7 +91,7 @@ function loadPageScript(page, cb) {
 
   var tag = document.createElement('script');
   tag.id  = 'page-script-' + page;
-  tag.src = 'pages/' + page + '/script.js?v=' + Date.now();
+  tag.src = 'pages/' + page + '/' + page + '.js?v=' + Date.now();
   tag.onload  = function() { if (cb) cb(); };
   tag.onerror = function() { if (cb) cb(); };
   document.body.appendChild(tag);
@@ -198,23 +198,13 @@ document.addEventListener('DOMContentLoaded', function() {
   /* Lancer l'orb */
   startOrb();
 
-  /* Charger la page Hero au démarrage */
+  /* Page Hero déjà présente dans le HTML statique — on la marque et charge son script */
   var slot = document.getElementById('page-slot');
-  fetch('pages/hero/section.html')
-    .then(function(res) { return res.text(); })
-    .then(function(html) {
-      Array.prototype.forEach.call(
-        document.querySelectorAll('body > #cformDropdown'),
-        function(el) { el.remove(); }
-      );
-      slot.innerHTML = html;
-      var sec = slot.firstElementChild;
-      if (sec) sec.classList.add('page-section');
-      current = 'hero';
-      syncNav();
-      loadPageScript('hero', null);
-    })
-    .catch(function(err) {
-      console.error('[app.js] Erreur chargement Hero', err);
-    });
+  var existingSec = slot.firstElementChild;
+  if (existingSec) {
+    existingSec.classList.add('page-section');
+  }
+  current = 'hero';
+  syncNav();
+  loadPageScript('hero', null);
 });

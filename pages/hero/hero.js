@@ -246,31 +246,84 @@
 
   resize();
 
-  /* ── Zoom scroll uniquement — camera fixe a 3 degres d'inclinaison ── */
-  var camR       = 55.0;
-  var camRTarget = 55.0;
-  var CAM_R_MIN  = 8.0;
-  var CAM_R_MAX  = 120.0;
+  /* ── Paramètres caméra ─────────────────────────────────────── */
+  var CAM_R_START = 200.0;  /* position initiale : trou noir invisible          */
+  var CAM_R_END   = 35.0;   /* cible du zoom intro (ajustable lors des tests)   */
+  var CAM_R_MIN   = 8.0;
+  var CAM_R_MAX   = 200.0;
 
-  /* Angle fixe : 3 degres autour de l axe Y (0.0524 rad) */
-  var CAM_AZ = 0.0524;
-  /* Hauteur fixe : legere elevation pour voir le disque incline */
+  var CAM_AZ = 0.0524;      /* 3 degrés axe Y                                  */
   var CAM_CY = 3.0;
 
+  var camR       = CAM_R_START;
+  var camRTarget = CAM_R_START;
+
+  /* ── Zoom intro automatique ─────────────────────────────────── */
+  /* Phase 1 : 0 → 1500ms  → trou noir hors champ, contenu apparaît            */
+  /* Phase 2 : 1500ms → 2800ms → zoom rapide vers CAM_R_END                    */
+  /* Phase 3 : > 2800ms → scroll manuel reprend le contrôle                    */
+  var INTRO_DELAY   = 1500;   /* ms avant le début du zoom                     */
+  var INTRO_DUR     = 1300;   /* ms de durée du zoom                            */
+  var introStarted  = false;
+  var introLocked   = true;   /* bloque le scroll pendant l'intro               */
+
+  var t0 = performance.now();
+
+  /* Ease out cubic */
+  function easeOutCubic(x) {
+    return 1 - Math.pow(1 - x, 3);
+  }
+
+  /* Déclenche les animations HTML à la fin du zoom */
+  function triggerHeroReveal() {
+    var logoBlock  = document.querySelector('.hero-logo-block');
+    var glassCard  = document.querySelector('.hero-glass-card');
+    var carouselW  = document.querySelector('.hero-carousel-wrap');
+
+    if (logoBlock)  logoBlock.classList.add('hero-logo--retracted');
+    if (glassCard)  glassCard.classList.add('hero-glass-card--visible');
+    if (carouselW)  carouselW.classList.add('hero-carousel--visible');
+  }
+
+  /* ── Scroll manuel (actif après intro) ─────────────────────── */
   window.addEventListener('wheel', function(e) {
+    if (introLocked) { e.preventDefault(); return; }
     e.preventDefault();
     var delta = e.deltaY * 0.05;
     camRTarget = Math.min(CAM_R_MAX, Math.max(CAM_R_MIN, camRTarget + delta));
   }, { passive: false });
 
-  var t0 = performance.now();
+  var revealFired = false;
+
   function loop() {
-    var t = (performance.now() - t0) * 0.001;
+    var now     = performance.now();
+    var elapsed = now - t0;
+    var t       = elapsed * 0.001;
 
-    /* Inertie zoom */
-    camR += (camRTarget - camR) * 0.08;
+    if (introLocked) {
+      if (elapsed >= INTRO_DELAY && !introStarted) {
+        introStarted = true;
+      }
 
-    /* Position fixe — pas d orbite, pas de souris */
+      if (introStarted) {
+        var progress = Math.min((elapsed - INTRO_DELAY) / INTRO_DUR, 1.0);
+        var eased    = easeOutCubic(progress);
+        camR         = CAM_R_START + (CAM_R_END - CAM_R_START) * eased;
+
+        if (progress >= 1.0) {
+          introLocked   = false;
+          camRTarget    = CAM_R_END;
+          if (!revealFired) {
+            revealFired = true;
+            triggerHeroReveal();
+          }
+        }
+      }
+    } else {
+      /* Inertie scroll manuel */
+      camR += (camRTarget - camR) * 0.08;
+    }
+
     var cx = Math.sin(CAM_AZ) * camR;
     var cz = Math.cos(CAM_AZ) * camR;
     var cy = CAM_CY;
