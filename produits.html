@@ -1,0 +1,760 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Produits — Opacorm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/x-icon" href="CONEP logo not.ico" />
+<style>
+/* ════════════════════════════════════════════════════════════════════════
+   styles.css — Styles GLOBAUX Opacorm
+   Contient uniquement : reset, variables, nav, page-slot, dots
+   Chaque page définit ses propres classes dans pages/<page>/style.css
+   Aucun .btn, .page-inner, .page-heading ni autre classe partagée ici.
+   Mis à jour : 2025-07-14
+══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --black:      #0a0a0a;
+  --black-soft: #1a1a1a;
+  --grey-dark:  #3a3a3a;
+  --grey:       #6b6b6b;
+  --grey-light: #c4c4c4;
+  --grey-pale:  #f0f0f0;
+  --white:      #ffffff;
+  --border:     #e0e0e0;
+  --font:       'Plus Jakarta Sans', -apple-system, sans-serif;
+  --nav-h:      64px;
+  --r:          10px;
+  --transition: 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  color: inherit;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+/* ── Réaction au clic — tous les boutons du site ──────────────────────── */
+button:active,
+a[class*="btn"]:active,
+a[class*="dl"]:active {
+  transform: scale(0.94) !important;
+  transition: transform 0.08s ease !important;
+}
+
+/* ── Keyframes blob globaux ────────────────────────────────────────────── */
+/* Utilisés par tous les boutons du site                                    */
+@keyframes blob-dark {
+  0%   { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+  25%  { border-radius: 20px 12px 18px 14px / 14px 20px 12px 18px; }
+  50%  { border-radius: 16px 24px 12px 20px / 20px 12px 24px 16px; }
+  75%  { border-radius: 24px 14px 20px 12px / 12px 24px 14px 20px; }
+  100% { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+}
+
+@keyframes blob-outline {
+  0%   { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+  25%  { border-radius: 14px 20px 12px 18px / 20px 12px 18px 14px; }
+  50%  { border-radius: 18px 14px 20px 12px / 12px 20px 14px 18px; }
+  75%  { border-radius: 12px 18px 14px 20px / 18px 14px 20px 12px; }
+  100% { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+}
+
+/* ── Nav ───────────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 200;
+  background: var(--white);
+  /* Ligne supprimée */
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  background: none;
+  border: none;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--black);
+  cursor: pointer;
+  font-family: var(--font);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--grey);
+  padding: 7px 14px;
+  border-radius: 7px;
+  transition: color 0.15s, background 0.15s, border-radius 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  color: var(--black);
+  background: var(--grey-pale);
+  animation: blob-outline 3.5s ease-in-out infinite;
+}
+
+.orb-canvas {
+  display: block;
+  cursor: default;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--black);
+  border-radius: 2px;
+}
+
+/* ── Zone de pages (slot scrollable) ──────────────────────────────────── */
+/* Hero : overflow: hidden dans son propre style.css pour bloquer le scroll */
+/* Pages 2-4 : hauteur naturelle du contenu, scroll activé                 */
+#page-slot {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Défilement fluide sur iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Animation d'entrée/sortie sur le contenu injecté */
+#page-slot > .page-section {
+  animation: slot-in 0.36s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sortie (classe ajoutée par app.js avant le swap) */
+#page-slot > .page-section.exit-up {
+  animation: slot-out-up 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+#page-slot > .page-section.exit-down {
+  animation: slot-out-down 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slot-out-up {
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes slot-out-down {
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+/* ── Dots de navigation ────────────────────────────────────────────────── */
+.dots {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--grey-light);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s;
+}
+
+.dot:hover {
+  background: var(--grey);
+  transform: scale(1.3);
+}
+
+.dot.active {
+  background: var(--black);
+  transform: scale(1.4);
+}
+
+/* ── Mobile global ─────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .nav-inner {
+    padding: 0 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    gap: 4px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .dots {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   PRODUCTS — pages/products/style.css
+   Toutes les classes sont propres à cette page.
+   Page scrollable si le contenu dépasse la fenêtre.
+   Mis à jour : 2025-07-14
+══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Section — hauteur naturelle ────────────────────────────────────────── */
+#products {
+  width: 100%;
+  min-height: calc(100vh - var(--nav-h));
+  background: var(--white);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+/* ── Layout deux colonnes ────────────────────────────────────────────────── */
+.products-layout {
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 40px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* ── Colonne gauche ──────────────────────────────────────────────────────── */
+.products-container {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+/* ── Colonne droite : canvas trou noir ───────────────────────────────────── */
+.products-blackhole-wrap {
+  flex-shrink: 0;
+  width: 420px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.products-bh-canvas {
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  display: block;
+}
+
+/* ── En-tête ─────────────────────────────────────────────────────────────── */
+.products-heading {
+  margin-bottom: 40px;
+}
+
+.products-heading-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 10px;
+}
+
+.products-heading-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--black);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.products-heading-sub {
+  font-size: 15px;
+  color: var(--grey);
+  line-height: 1.65;
+}
+
+/* ── Grille icônes ───────────────────────────────────────────────────────── */
+.products-grid {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+/* ── Icône d'application ─────────────────────────────────────────────────── */
+.product-icon-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.product-icon-wrap:not(.product-icon-wrap--muted):hover {
+  transform: translateY(-4px);
+}
+
+/* Conep — wiggle au hover */
+.product-icon-wrap:not(.product-icon-wrap--muted):hover .product-icon-img {
+  animation: icon-wiggle 0.5s ease-in-out;
+}
+
+@keyframes icon-wiggle {
+  0%   { transform: rotate(0deg) scale(1); }
+  20%  { transform: rotate(-8deg) scale(1.08); }
+  40%  { transform: rotate(8deg) scale(1.1); }
+  60%  { transform: rotate(-5deg) scale(1.06); }
+  80%  { transform: rotate(4deg) scale(1.03); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+/* Slot bientôt — "+" tourne doucement en permanence */
+.product-icon-wrap--muted .product-icon svg {
+  animation: icon-spin-slow 6s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes icon-spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.product-icon-wrap--muted {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.product-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.product-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+.product-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.product-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.product-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+
+.product-tag--available {
+  background: var(--black);
+  color: var(--white);
+}
+
+.product-tag--soon {
+  background: var(--grey-pale);
+  color: var(--grey);
+  border: 1px solid var(--border);
+}
+
+/* ── Overlay ─────────────────────────────────────────────────────────────── */
+.product-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0,0,0,0.18);
+}
+
+.product-overlay.open {
+  display: block;
+}
+
+/* ── Panneau détail produit ──────────────────────────────────────────────── */
+.product-panel {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 400;
+  width: 320px;
+  max-width: calc(100vw - 48px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 24px 20px;
+  background: var(--white);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  animation: product-panel-in 0.25s ease forwards;
+}
+
+.product-panel.open {
+  display: block;
+}
+
+@keyframes product-panel-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Bouton fermeture */
+.product-panel-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--grey);
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.product-panel-close:hover {
+  background: var(--grey-pale);
+  color: var(--black);
+}
+
+.product-panel-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* ── Boutons téléchargement — empilés pleine largeur ─────────────────────── */
+.product-panel-downloads {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Div conteneur Android */
+.product-dl-android-wrap {
+  display: flex;
+}
+
+/* Bouton Android — blob noir pleine largeur */
+.product-dl-android {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 13px 20px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  animation: blob-dark 4s ease-in-out infinite;
+  transition: transform 0.18s;
+}
+
+.product-dl-android:hover { transform: scale(1.02); }
+
+.product-dl-android::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.45s ease;
+}
+
+.product-dl-android:hover::after { left: 160%; }
+
+.product-dl-android svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Div conteneur Windows */
+.product-dl-windows-wrap {
+  display: flex;
+}
+
+/* Bouton Windows — blob outline pleine largeur */
+.product-dl-windows {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  background: transparent;
+  color: var(--black);
+  border: 1.5px solid var(--black);
+  border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 13px 20px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  animation: blob-outline 4.5s ease-in-out infinite;
+  transition: transform 0.18s, background 0.18s;
+}
+
+.product-dl-windows:hover {
+  background: var(--grey-pale);
+  transform: scale(1.02);
+}
+
+.product-dl-windows::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(0,0,0,0.05) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.45s ease;
+}
+
+.product-dl-windows:hover::after { left: 160%; }
+
+.product-dl-windows svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .products-layout { flex-direction: column; }
+  .products-blackhole-wrap { width: 100%; height: 300px; }
+  .products-bh-canvas { width: 300px; height: 300px; }
+}
+
+@media (max-width: 700px) {
+  .products-container { padding: 0 20px; }
+  .products-layout { padding: 0 20px; }
+}
+
+</style>
+</head>
+<body>
+<canvas data-blackhole="fullscreen" id="bh-bg-canvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;"></canvas>
+<script src="pages/blackhole/blackhole.js" defer></script>
+<div id="site-content" style="position:relative;z-index:1;">
+<nav class="nav"><div class="nav-inner"><a class="nav-logo" href="index.html">Opacorm</a><div class="nav-right"><ul class="nav-links"><li><a class="nav-btn" href="index.html">Accueil</a></li><li><a class="nav-btn" href="mission.html">Mission</a></li><li><a class="nav-btn" href="produits.html">Produits</a></li><li><a class="nav-btn" href="contact.html">Contact</a></li></ul><a href="pages/blackhole/blackhole.html" id="orbLink" title="Black Hole Lab" style="display:inline-flex;align-items:center;text-decoration:none;"><canvas id="orbCanvas" width="36" height="36" class="orb-canvas"></canvas></a></div><button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<main id="page-slot">
+<!-- ════════════════════════════════════════════════════════════════════
+     PRODUCTS — pages/products/section.html
+     Fragment injecté dans #page-slot par app.js
+     Style : pages/products/style.css  |  Script : pages/products/script.js
+     Mis à jour : 2025-07-14
+════════════════════════════════════════════════════════════════════════ -->
+<section id="products">
+  <div class="products-layout">
+
+    <!-- ── Colonne gauche : contenu ───────────────────────────── -->
+    <div class="products-container">
+
+      <!-- En-tête -->
+      <div class="products-heading">
+        <div class="products-heading-label">Produits</div>
+        <h2 class="products-heading-title">Ce que nous construisons</h2>
+        <p class="products-heading-sub">Cliquez sur une application pour la télécharger.</p>
+      </div>
+
+      <!-- Grille des icônes -->
+      <div class="products-grid">
+
+        <!-- Icône Conep -->
+        <div class="product-icon-wrap" id="conep-icon" data-app="conep">
+          <div class="product-icon">
+            <img src="conep-icon.png" alt="Conep" class="product-icon-img" />
+          </div>
+          <span class="product-name">Conep</span>
+        </div>
+
+      </div>
+
+      <!-- Overlay sombre -->
+      <div class="product-overlay" id="overlay-conep"></div>
+
+      <!-- Panneau détail Conep -->
+      <div class="product-panel" id="panel-conep">
+
+        <!-- Fermeture -->
+        <button class="product-panel-close" data-close="conep">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+
+        <!-- Boutons téléchargement -->
+        <div class="product-panel-downloads">
+
+          <div class="product-dl-android-wrap">
+            <a href="https://files.opacorm.com/conep.apk" class="product-dl-android" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16l-4-4h3V4h2v8h3l-4 4z"/>
+                <path d="M20 20H4"/>
+              </svg>
+              Télécharger Android .apk
+            </a>
+          </div>
+
+          <div class="product-dl-windows-wrap">
+            <a href="https://files.opacorm.com/conep-windows.zip" class="product-dl-windows" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="3" width="8" height="8"/>
+                <rect x="13" y="3" width="8" height="8"/>
+                <rect x="3" y="13" width="8" height="8"/>
+                <rect x="13" y="13" width="8" height="8"/>
+              </svg>
+              Télécharger Windows .zip
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div><!-- /products-container -->
+</div><!-- /products-layout -->
+</section>
+
+</main>
+</div>
+<script src="pages/products/script.js" defer></script>
+<script src="pages/app-nav.js" defer></script>
+</body>
+</html>

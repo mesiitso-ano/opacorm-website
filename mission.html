@@ -1,0 +1,564 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mission — Opacorm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/x-icon" href="CONEP logo not.ico" />
+<style>
+/* ════════════════════════════════════════════════════════════════════════
+   styles.css — Styles GLOBAUX Opacorm
+   Contient uniquement : reset, variables, nav, page-slot, dots
+   Chaque page définit ses propres classes dans pages/<page>/style.css
+   Aucun .btn, .page-inner, .page-heading ni autre classe partagée ici.
+   Mis à jour : 2025-07-14
+══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --black:      #0a0a0a;
+  --black-soft: #1a1a1a;
+  --grey-dark:  #3a3a3a;
+  --grey:       #6b6b6b;
+  --grey-light: #c4c4c4;
+  --grey-pale:  #f0f0f0;
+  --white:      #ffffff;
+  --border:     #e0e0e0;
+  --font:       'Plus Jakarta Sans', -apple-system, sans-serif;
+  --nav-h:      64px;
+  --r:          10px;
+  --transition: 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  color: inherit;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+/* ── Réaction au clic — tous les boutons du site ──────────────────────── */
+button:active,
+a[class*="btn"]:active,
+a[class*="dl"]:active {
+  transform: scale(0.94) !important;
+  transition: transform 0.08s ease !important;
+}
+
+/* ── Keyframes blob globaux ────────────────────────────────────────────── */
+/* Utilisés par tous les boutons du site                                    */
+@keyframes blob-dark {
+  0%   { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+  25%  { border-radius: 20px 12px 18px 14px / 14px 20px 12px 18px; }
+  50%  { border-radius: 16px 24px 12px 20px / 20px 12px 24px 16px; }
+  75%  { border-radius: 24px 14px 20px 12px / 12px 24px 14px 20px; }
+  100% { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+}
+
+@keyframes blob-outline {
+  0%   { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+  25%  { border-radius: 14px 20px 12px 18px / 20px 12px 18px 14px; }
+  50%  { border-radius: 18px 14px 20px 12px / 12px 20px 14px 18px; }
+  75%  { border-radius: 12px 18px 14px 20px / 18px 14px 20px 12px; }
+  100% { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+}
+
+/* ── Nav ───────────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 200;
+  background: var(--white);
+  /* Ligne supprimée */
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  background: none;
+  border: none;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--black);
+  cursor: pointer;
+  font-family: var(--font);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--grey);
+  padding: 7px 14px;
+  border-radius: 7px;
+  transition: color 0.15s, background 0.15s, border-radius 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  color: var(--black);
+  background: var(--grey-pale);
+  animation: blob-outline 3.5s ease-in-out infinite;
+}
+
+.orb-canvas {
+  display: block;
+  cursor: default;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--black);
+  border-radius: 2px;
+}
+
+/* ── Zone de pages (slot scrollable) ──────────────────────────────────── */
+/* Hero : overflow: hidden dans son propre style.css pour bloquer le scroll */
+/* Pages 2-4 : hauteur naturelle du contenu, scroll activé                 */
+#page-slot {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Défilement fluide sur iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Animation d'entrée/sortie sur le contenu injecté */
+#page-slot > .page-section {
+  animation: slot-in 0.36s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sortie (classe ajoutée par app.js avant le swap) */
+#page-slot > .page-section.exit-up {
+  animation: slot-out-up 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+#page-slot > .page-section.exit-down {
+  animation: slot-out-down 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slot-out-up {
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes slot-out-down {
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+/* ── Dots de navigation ────────────────────────────────────────────────── */
+.dots {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--grey-light);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s;
+}
+
+.dot:hover {
+  background: var(--grey);
+  transform: scale(1.3);
+}
+
+.dot.active {
+  background: var(--black);
+  transform: scale(1.4);
+}
+
+/* ── Mobile global ─────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .nav-inner {
+    padding: 0 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    gap: 4px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .dots {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ABOUT / MISSION — pages/about/style.css
+   Toutes les classes sont propres à cette page.
+   Page scrollable si le contenu dépasse la fenêtre.
+   Mis à jour : 2025-07-14
+══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Section — hauteur naturelle selon contenu ──────────────────────────── */
+#about {
+  width: 100%;
+  min-height: calc(100vh - var(--nav-h));
+  background: var(--white);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 0 60px;
+}
+
+/* ── Conteneur interne ───────────────────────────────────────────────────── */
+.about-container {
+  width: 100%;
+  max-width: 900px;
+  padding: 0 40px;
+}
+
+/* ── En-tête ─────────────────────────────────────────────────────────────── */
+.about-heading {
+  margin-bottom: 40px;
+}
+
+.about-heading-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 10px;
+}
+
+.about-heading-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--black);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.about-heading-sub {
+  font-size: 15px;
+  color: var(--grey);
+  line-height: 1.65;
+}
+
+/* ── Grille 4 piliers ────────────────────────────────────────────────────── */
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ── Pilier — chacun libre dans sa propre div ────────────────────────────── */
+.about-pillar {
+  padding: 24px;
+  border: none;
+  border-radius: var(--r);
+  background: var(--white);
+  transition: background 0.2s;
+}
+
+.about-pillar:hover {
+  background: var(--grey-pale);
+}
+
+.about-pillar-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+  color: var(--black);
+}
+
+.about-pillar-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Icônes animées par pilier ───────────────────────────────────────────── */
+
+/* Performance — éclair pulse */
+.about-pillar:nth-child(1) .about-pillar-icon svg {
+  animation: icon-pulse 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.18); }
+}
+
+/* Sécurité — bouclier oscillation */
+.about-pillar:nth-child(2) .about-pillar-icon svg {
+  animation: icon-shield 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes icon-shield {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%       { transform: rotate(-6deg) scale(1.05); }
+  75%       { transform: rotate(6deg) scale(1.05); }
+}
+
+/* Multi-plateforme — écran flottant */
+.about-pillar:nth-child(3) .about-pillar-icon svg {
+  animation: icon-float 2.2s ease-in-out infinite;
+}
+
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+/* Communauté — battement */
+.about-pillar:nth-child(4) .about-pillar-icon svg {
+  animation: icon-beat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes icon-beat {
+  0%, 100% { transform: scale(1); }
+  30%       { transform: scale(1.14); }
+  60%       { transform: scale(0.96); }
+}
+
+.about-pillar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 7px;
+}
+
+.about-pillar-text {
+  font-size: 13px;
+  color: var(--grey);
+  line-height: 1.55;
+}
+
+/* ── Logo Opacorm ─────────────────────────────────────────────────────────── */
+.about-logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.about-logo {
+  height: 90px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .about-pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .about-container {
+    padding: 0 20px;
+  }
+
+  .about-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<canvas data-blackhole="fullscreen" id="bh-bg-canvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;"></canvas>
+<script src="pages/blackhole/blackhole.js" defer></script>
+<div id="site-content" style="position:relative;z-index:1;">
+<nav class="nav"><div class="nav-inner"><a class="nav-logo" href="index.html">Opacorm</a><div class="nav-right"><ul class="nav-links"><li><a class="nav-btn" href="index.html">Accueil</a></li><li><a class="nav-btn" href="mission.html">Mission</a></li><li><a class="nav-btn" href="produits.html">Produits</a></li><li><a class="nav-btn" href="contact.html">Contact</a></li></ul><a href="pages/blackhole/blackhole.html" id="orbLink" title="Black Hole Lab" style="display:inline-flex;align-items:center;text-decoration:none;"><canvas id="orbCanvas" width="36" height="36" class="orb-canvas"></canvas></a></div><button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<main id="page-slot">
+<!-- ════════════════════════════════════════════════════════════════════
+     ABOUT / MISSION — pages/about/section.html
+     Fragment injecté dans #page-slot par app.js
+     Style : pages/about/style.css  |  Script : pages/about/script.js
+     Mis à jour : 2025-07-14
+════════════════════════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="about-container">
+
+    <!-- En-tête -->
+    <div class="about-heading">
+      <div class="about-heading-label">Mission</div>
+      <h2 class="about-heading-title">Pourquoi Opacorm ?</h2>
+      <p class="about-heading-sub">L'Afrique mérite des outils numériques construits pour elle, pas adaptés depuis ailleurs.</p>
+    </div>
+
+    <!-- Grille des 4 piliers -->
+    <div class="about-pillars">
+
+      <div class="about-pillar">
+        <div class="about-pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <h3 class="about-pillar-title">Performance</h3>
+        <p class="about-pillar-text">Conçus pour les réseaux mobiles africains. Rapides même avec une connexion limitée.</p>
+      </div>
+
+      <div class="about-pillar">
+        <div class="about-pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="about-pillar-title">Sécurité</h3>
+        <p class="about-pillar-text">Paiements sécurisés, contrats électroniques, données hébergées en conformité.</p>
+      </div>
+
+      <div class="about-pillar">
+        <div class="about-pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h3 class="about-pillar-title">Multi-plateforme</h3>
+        <p class="about-pillar-text">Android, Windows, navigateur. Une seule expérience, tous les appareils.</p>
+      </div>
+
+      <div class="about-pillar">
+        <div class="about-pillar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3 class="about-pillar-title">Communauté</h3>
+        <p class="about-pillar-text">Construits avec les entrepreneurs, PME et créateurs du continent.</p>
+      </div>
+
+    </div>
+
+    <!-- Logo Opacorm -->
+    <div class="about-logo-wrap">
+      <img src="opacorm.svg" alt="Logo Opacorm" class="about-logo" />
+    </div>
+
+  </div>
+</section>
+
+</main>
+</div>
+<script src="pages/about/script.js" defer></script>
+<script src="pages/app-nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1086 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — Opacorm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/x-icon" href="CONEP logo not.ico" />
+<style>
+/* ════════════════════════════════════════════════════════════════════════
+   styles.css — Styles GLOBAUX Opacorm
+   Contient uniquement : reset, variables, nav, page-slot, dots
+   Chaque page définit ses propres classes dans pages/<page>/style.css
+   Aucun .btn, .page-inner, .page-heading ni autre classe partagée ici.
+   Mis à jour : 2025-07-14
+══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --black:      #0a0a0a;
+  --black-soft: #1a1a1a;
+  --grey-dark:  #3a3a3a;
+  --grey:       #6b6b6b;
+  --grey-light: #c4c4c4;
+  --grey-pale:  #f0f0f0;
+  --white:      #ffffff;
+  --border:     #e0e0e0;
+  --font:       'Plus Jakarta Sans', -apple-system, sans-serif;
+  --nav-h:      64px;
+  --r:          10px;
+  --transition: 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  color: inherit;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+/* ── Réaction au clic — tous les boutons du site ──────────────────────── */
+button:active,
+a[class*="btn"]:active,
+a[class*="dl"]:active {
+  transform: scale(0.94) !important;
+  transition: transform 0.08s ease !important;
+}
+
+/* ── Keyframes blob globaux ────────────────────────────────────────────── */
+/* Utilisés par tous les boutons du site                                    */
+@keyframes blob-dark {
+  0%   { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+  25%  { border-radius: 20px 12px 18px 14px / 14px 20px 12px 18px; }
+  50%  { border-radius: 16px 24px 12px 20px / 20px 12px 24px 16px; }
+  75%  { border-radius: 24px 14px 20px 12px / 12px 24px 14px 20px; }
+  100% { border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px; }
+}
+
+@keyframes blob-outline {
+  0%   { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+  25%  { border-radius: 14px 20px 12px 18px / 20px 12px 18px 14px; }
+  50%  { border-radius: 18px 14px 20px 12px / 12px 20px 14px 18px; }
+  75%  { border-radius: 12px 18px 14px 20px / 18px 14px 20px 12px; }
+  100% { border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px; }
+}
+
+/* ── Nav ───────────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 200;
+  background: var(--white);
+  /* Ligne supprimée */
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  background: none;
+  border: none;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--black);
+  cursor: pointer;
+  font-family: var(--font);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--grey);
+  padding: 7px 14px;
+  border-radius: 7px;
+  transition: color 0.15s, background 0.15s, border-radius 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  color: var(--black);
+  background: var(--grey-pale);
+  animation: blob-outline 3.5s ease-in-out infinite;
+}
+
+.orb-canvas {
+  display: block;
+  cursor: default;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--black);
+  border-radius: 2px;
+}
+
+/* ── Zone de pages (slot scrollable) ──────────────────────────────────── */
+/* Hero : overflow: hidden dans son propre style.css pour bloquer le scroll */
+/* Pages 2-4 : hauteur naturelle du contenu, scroll activé                 */
+#page-slot {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Défilement fluide sur iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Animation d'entrée/sortie sur le contenu injecté */
+#page-slot > .page-section {
+  animation: slot-in 0.36s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sortie (classe ajoutée par app.js avant le swap) */
+#page-slot > .page-section.exit-up {
+  animation: slot-out-up 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+#page-slot > .page-section.exit-down {
+  animation: slot-out-down 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slot-out-up {
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes slot-out-down {
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+/* ── Dots de navigation ────────────────────────────────────────────────── */
+.dots {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--grey-light);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s;
+}
+
+.dot:hover {
+  background: var(--grey);
+  transform: scale(1.3);
+}
+
+.dot.active {
+  background: var(--black);
+  transform: scale(1.4);
+}
+
+/* ── Mobile global ─────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .nav-inner {
+    padding: 0 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    gap: 4px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .dots {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   CONTACT — pages/contact/style.css
+   Footer hors du container. Chaque élément dimensionné librement.
+   Mis à jour : 2025-07-14
+══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Section — colonne, le footer va en bas naturellement ───────────────── */
+#contact {
+  width: 100%;
+  min-height: calc(100vh - var(--nav-h));
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: 48px 0 0;
+}
+
+/* ── Container principal — prend tout l'espace dispo ────────────────────── */
+.contact-container {
+  flex: 1;
+  width: 100%;
+  max-width: 860px;
+  padding: 0 40px 40px;
+}
+
+/* ── En-tête ─────────────────────────────────────────────────────────────── */
+.contact-heading {
+  margin-bottom: 32px;
+}
+
+.contact-heading-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 10px;
+}
+
+.contact-heading-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--black);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.contact-heading-sub {
+  font-size: 15px;
+  color: var(--grey);
+  line-height: 1.65;
+}
+
+/* ── Barre de progression ────────────────────────────────────────────────── */
+.cform-progress {
+  height: 3px;
+  background: var(--grey-pale);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  max-width: 320px;
+}
+
+.cform-progress-bar {
+  height: 100%;
+  background: var(--black);
+  border-radius: 99px;
+  width: 14%;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Indicateur étape ────────────────────────────────────────────────────── */
+.cform-step-info {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grey);
+  margin-bottom: 24px;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.cform-step-current {
+  color: var(--black);
+  font-size: 14px;
+}
+
+/* ── Fenêtre carousel ────────────────────────────────────────────────────── */
+.cform-window {
+  overflow: hidden;
+  position: relative;
+}
+
+.cform-clip {
+  overflow: hidden;  /* bloque les slides qui débordent horizontalement */
+  position: relative;
+}
+
+/* Track horizontal */
+.cform-track {
+  display: flex;
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* Slide — chacune prend 100% de la largeur visible */
+.cform-slide {
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+/* ── Label de l'étape ────────────────────────────────────────────────────── */
+.cform-label {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+/* ── Mention optionnel ───────────────────────────────────────────────────── */
+.cform-optional {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── Input texte/email ───────────────────────────────────────────────────── */
+.cform-input {
+  width: 100%;
+  max-width: 420px;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--black);
+  background: var(--grey-pale);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.cform-input:focus {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.cform-input.error { border-color: #cc0000; }
+
+/* ── Sélecteur téléphone ─────────────────────────────────────────────────── */
+.cform-tel-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 480px;
+}
+
+.cform-country-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--grey-pale);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+  min-width: 110px;
+}
+
+.cform-country-select:hover,
+.cform-country-select.open {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.cform-country-flag { font-size: 18px; line-height: 1; }
+
+.cform-country-code {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  font-family: var(--font);
+}
+
+.cform-country-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--grey);
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.cform-country-select.open .cform-country-arrow {
+  transform: rotate(180deg);
+}
+
+/* Popup flottant — détaché du sélecteur, placé en fixed par le script.
+   Pas de fond de page : seule la carte flotte au-dessus du contenu. */
+.cform-country-dropdown {
+  display: none;
+  position: fixed;
+  width: 280px;
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.18);
+  z-index: 900;
+  overflow: hidden;
+  animation: dropdown-in 0.16s ease forwards;
+}
+
+.cform-country-dropdown.open { display: block; }
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cform-country-search {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-family: var(--font);
+  color: var(--black);
+  background: transparent;
+  outline: none;
+}
+
+.cform-country-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.cform-country-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--font);
+  transition: background 0.1s;
+}
+
+.cform-country-item:hover,
+.cform-country-item.selected { background: var(--grey-pale); }
+
+.cform-country-item-flag { font-size: 16px; }
+.cform-country-item-name { flex: 1; color: var(--black); font-weight: 500; }
+.cform-country-item-code { color: var(--grey); font-size: 12px; }
+
+.cform-tel-input {
+  flex: 1;
+  letter-spacing: 0.5px;
+}
+
+/* ── Toolbar message ─────────────────────────────────────────────────────── */
+.cform-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 8px;
+  background: var(--grey-pale);
+  max-width: 560px;
+}
+
+.cform-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-family: var(--font);
+  color: var(--grey-dark);
+  cursor: pointer;
+  height: 28px;
+  transition: background 0.12s;
+}
+
+.cform-toolbar-btn:hover  { background: var(--border); color: var(--black); }
+.cform-toolbar-btn.active { background: var(--black);  color: var(--white); }
+
+.cform-toolbar-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+/* ── Zone message riche ──────────────────────────────────────────────────── */
+.cform-message-editor {
+  width: 100%;
+  max-width: 560px;
+  min-height: 120px;
+  font-family: var(--font);
+  font-size: 15px;
+  color: var(--black);
+  background: var(--grey-pale);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  outline: none;
+  line-height: 1.65;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.cform-message-editor:focus {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+/* Quand l'éditeur est actif, la toolbar prend la même bordure */
+.cform-toolbar.focused {
+  border-color: var(--black);
+  background: var(--white);
+}
+
+.cform-message-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--grey-light);
+  pointer-events: none;
+}
+
+/* ── Zone fichiers ───────────────────────────────────────────────────────── */
+.cform-files-drop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 480px;
+  border: 1.5px dashed var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  background: var(--grey-pale);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.cform-files-drop.dragover { border-color: var(--black); background: var(--white); }
+
+.cform-files-drop svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--grey);
+  animation: icon-float-upload 2s ease-in-out infinite;
+}
+
+@keyframes icon-float-upload {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+.cform-files-browse {
+  font-weight: 600;
+  color: var(--black);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cform-files-hidden { display: none; }
+
+.cform-files-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cform-file-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cform-file-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.cform-file-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--grey-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cform-file-icon svg { width: 24px; height: 24px; color: var(--grey); }
+
+.cform-file-name {
+  font-size: 10px;
+  color: var(--grey);
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cform-file-remove {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cform-file-remove:hover { background: #cc0000; }
+
+/* ── Statut ──────────────────────────────────────────────────────────────── */
+.contact-status {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 18px;
+  margin-top: 6px;
+}
+
+.contact-status.ok  { color: #1a7a1a; }
+.contact-status.err { color: #cc0000; }
+
+/* ── Navigation ──────────────────────────────────────────────────────────── */
+.cform-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cform-nav-back-wrap { display: inline-flex; }
+.cform-nav-next-wrap { display: inline-flex; gap: 12px; }
+
+.cform-btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  color: var(--grey);
+  padding: 10px 20px;
+  cursor: pointer;
+  animation: blob-outline 5s ease-in-out infinite;
+  transition: color 0.15s, border-color 0.15s, transform 0.18s;
+}
+
+.cform-btn-back:hover { color: var(--black); border-color: var(--black); transform: scale(1.03); }
+
+/* Flèche retour — glisse vers la gauche au hover */
+.cform-btn-back:hover svg {
+  animation: arrow-left 0.4s ease forwards;
+}
+
+@keyframes arrow-left {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+.cform-btn-back svg   { width: 14px; height: 14px; }
+
+.cform-btn-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 10px 24px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: blob-dark 4s ease-in-out infinite;
+  transition: transform 0.18s;
+}
+
+.cform-btn-next:hover { transform: scale(1.04); }
+
+/* Flèche suivant — glisse vers la droite au hover */
+.cform-btn-next:hover svg {
+  animation: arrow-right 0.4s ease forwards;
+}
+
+@keyframes arrow-right {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+.cform-btn-next::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.cform-btn-next:hover::after { left: 160%; }
+.cform-btn-next svg { width: 14px; height: 14px; }
+
+.cform-btn-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: 12px 20px 14px 18px / 18px 14px 20px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 10px 24px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: blob-dark 4s ease-in-out infinite;
+  transition: transform 0.18s, opacity 0.18s;
+}
+
+.cform-btn-send:hover    { transform: scale(1.04); }
+.cform-btn-send:disabled { opacity: 0.55; cursor: not-allowed; animation: none; }
+
+.cform-btn-send::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+
+.cform-btn-send:hover::after { left: 160%; }
+.cform-btn-send svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ── Footer — pleine largeur, bas de section ─────────────────────────────── */
+.contact-footer {
+  width: 100%;
+  padding: 20px 40px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--grey);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.contact-footer.visible { opacity: 1; transform: translateY(0); }
+
+.contact-footer-copy  { font-size: 12px; color: var(--grey); }
+.contact-footer-links { display: flex; gap: 10px; align-items: center; }
+.contact-footer-sep   { color: var(--grey-light); }
+.contact-footer-link  { color: var(--grey); text-decoration: none; transition: color 0.15s; }
+.contact-footer-link:hover { color: var(--black); }
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .contact-container { padding: 0 20px 32px; }
+  .contact-footer    { padding: 20px; flex-direction: column; align-items: flex-start; }
+}
+
+
+</style>
+</head>
+<body>
+<canvas data-blackhole="fullscreen" id="bh-bg-canvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;"></canvas>
+<script src="pages/blackhole/blackhole.js" defer></script>
+<div id="site-content" style="position:relative;z-index:1;">
+<nav class="nav"><div class="nav-inner"><a class="nav-logo" href="index.html">Opacorm</a><div class="nav-right"><ul class="nav-links"><li><a class="nav-btn" href="index.html">Accueil</a></li><li><a class="nav-btn" href="mission.html">Mission</a></li><li><a class="nav-btn" href="produits.html">Produits</a></li><li><a class="nav-btn" href="contact.html">Contact</a></li></ul><a href="pages/blackhole/blackhole.html" id="orbLink" title="Black Hole Lab" style="display:inline-flex;align-items:center;text-decoration:none;"><canvas id="orbCanvas" width="36" height="36" class="orb-canvas"></canvas></a></div><button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<main id="page-slot">
+<!-- ════════════════════════════════════════════════════════════════════
+     CONTACT — pages/contact/section.html
+     Formulaire carousel étape par étape
+     Footer hors du container principal
+     Mis à jour : 2025-07-14
+════════════════════════════════════════════════════════════════════════ -->
+<section id="contact">
+
+  <!-- ── Layout deux colonnes : formulaire | trou noir ────────────────── -->
+  <div class="contact-layout">
+
+  <!-- ── Colonne gauche : formulaire ────────────────────────────────── -->
+  <div class="contact-container">
+
+    <!-- En-tête -->
+    <div class="contact-heading">
+      <div class="contact-heading-label">Contact</div>
+      <h2 class="contact-heading-title">Travaillons ensemble</h2>
+      <p class="contact-heading-sub">Questions, partenariats, support — nous sommes disponibles.</p>
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="cform-progress">
+      <div class="cform-progress-bar" id="cformProgressBar"></div>
+    </div>
+
+    <!-- Indicateur étape -->
+    <div class="cform-step-info">
+      <span class="cform-step-current" id="cformStepCurrent">1</span>
+      <span class="cform-step-sep">/</span>
+      <span class="cform-step-total">7</span>
+    </div>
+
+    <!-- Fenêtre carousel
+         .cform-clip  : overflow:hidden — bloque les slides qui débordent
+         .cform-window: overflow:visible — laisse le dropdown pays sortir -->
+    <div class="cform-window">
+      <div class="cform-clip">
+        <div class="cform-track" id="cformTrack">
+
+          <!-- Étape 1 — Nom -->
+          <div class="cform-slide" data-step="1">
+            <label class="cform-label" for="cf-nom">Quel est votre nom ?</label>
+            <input class="cform-input" type="text" id="cf-nom" placeholder="Ex : Dupont" autocomplete="family-name" />
+          </div>
+
+          <!-- Étape 2 — Prénom -->
+          <div class="cform-slide" data-step="2">
+            <label class="cform-label" for="cf-prenom">Et votre prénom ?</label>
+            <input class="cform-input" type="text" id="cf-prenom" placeholder="Ex : Marie" autocomplete="given-name" />
+          </div>
+
+          <!-- Étape 3 — Email -->
+          <div class="cform-slide" data-step="3">
+            <label class="cform-label" for="cf-email">Votre adresse email</label>
+            <input class="cform-input" type="email" id="cf-email" placeholder="vous@exemple.com" autocomplete="email" />
+          </div>
+
+          <!-- Étape 4 — Téléphone -->
+          <div class="cform-slide" data-step="4">
+            <label class="cform-label" for="cf-tel">Votre numéro de téléphone</label>
+            <span class="cform-optional">Optionnel</span>
+            <div class="cform-tel-wrap">
+              <div class="cform-country-select" id="cformCountrySelect">
+                <span class="cform-country-flag" id="cformFlag">🇨🇩</span>
+                <span class="cform-country-code" id="cformCode">+243</span>
+                <svg class="cform-country-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+                <div class="cform-country-dropdown" id="cformDropdown">
+                  <input class="cform-country-search" id="cformCountrySearch" placeholder="Rechercher..." autocomplete="off" />
+                  <div class="cform-country-list" id="cformCountryList"></div>
+                </div>
+              </div>
+              <input class="cform-input cform-tel-input" type="tel" id="cf-tel" placeholder="00 000 0000" autocomplete="tel-national" maxlength="20" />
+            </div>
+          </div>
+
+          <!-- Étape 5 — Objet -->
+          <div class="cform-slide" data-step="5">
+            <label class="cform-label" for="cf-objet">Quel est l'objet de votre message ?</label>
+            <input class="cform-input" type="text" id="cf-objet" placeholder="Ex : Partenariat, Support..." />
+          </div>
+
+          <!-- Étape 6 — Message -->
+          <div class="cform-slide" data-step="6">
+            <label class="cform-label">Votre message</label>
+            <div class="cform-toolbar" id="cformToolbar">
+              <button class="cform-toolbar-btn" data-cmd="bold"               title="Gras"><b>G</b></button>
+              <button class="cform-toolbar-btn" data-cmd="italic"             title="Italique"><i>I</i></button>
+              <button class="cform-toolbar-btn" data-cmd="underline"          title="Souligné"><u>S</u></button>
+              <div class="cform-toolbar-sep"></div>
+              <button class="cform-toolbar-btn" data-cmd="insertUnorderedList" title="Liste">• Liste</button>
+              <button class="cform-toolbar-btn" data-cmd="removeFormat"       title="Effacer">✕</button>
+            </div>
+            <div class="cform-message-editor" id="cf-message" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Décrivez votre demande..."></div>
+          </div>
+
+          <!-- Étape 7 — Pièces jointes -->
+          <div class="cform-slide" data-step="7">
+            <label class="cform-label">Pièces jointes</label>
+            <span class="cform-optional">Optionnel</span>
+            <div class="cform-files-drop" id="cformFilesDrop">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Glissez vos fichiers ou</span>
+              <label class="cform-files-browse" for="cform-files-input">parcourir</label>
+              <input type="file" id="cform-files-input" multiple accept="image/*,.pdf,.doc,.docx,.zip" class="cform-files-hidden" />
+            </div>
+            <div class="cform-files-preview" id="cformFilesPreview"></div>
+          </div>
+
+        </div><!-- /cform-track -->
+      </div><!-- /cform-clip -->
+    </div><!-- /cform-window -->
+
+    <!-- Statut -->
+    <div class="contact-status" id="contact-status" aria-live="polite"></div>
+
+    <!-- Navigation -->
+    <div class="cform-nav">
+      <div class="cform-nav-back-wrap">
+        <button class="cform-btn-back" id="cformBack" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Précédent
+        </button>
+      </div>
+      <div class="cform-nav-next-wrap">
+        <button class="cform-btn-next" id="cformNext">
+          Suivant
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="cform-btn-send" id="cformSend" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Envoyer
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /contact-container -->
+  </div><!-- /contact-container -->
+
+  <!-- ── Footer — hors du container, bas de section ─────────────────── -->
+  <footer class="contact-footer" id="contact-footer">
+    <span class="contact-footer-copy">© 2026 Opacorm. Tous droits réservés.</span>
+    <div class="contact-footer-links">
+      <a href="#" class="contact-footer-link">Mentions légales</a>
+      <span class="contact-footer-sep">·</span>
+      <a href="#" class="contact-footer-link">Confidentialité</a>
+    </div>
+  </footer>
+
+</section>
+
+</main>
+</div>
+<script src="pages/contact/script.js" defer></script>
+<script src="pages/app-nav.js" defer></script>
+</body>
+</html>
