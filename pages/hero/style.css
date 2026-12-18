@@ -5,7 +5,8 @@
 ══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Section ────────────────────────────────────────────────────────────── */
-#hero {
+#hero {`n  position: relative;
+  position: relative;
   width: 100%;
   height: calc(100vh - var(--nav-h));
   overflow: hidden;
@@ -345,7 +346,8 @@
 }
 
 @media (max-width: 700px) {
-  #hero {
+  #hero {`n  position: relative;
+  position: relative;
     height: auto;
     min-height: calc(100vh - var(--nav-h));
     overflow-y: auto;
@@ -364,3 +366,25 @@
   .hero-logo-rouge { width: 174px; height: 174px; top: 73px; left: 12px; }
   .hero-cta { justify-content: center; }
 }
+
+/* ── Canvas trou noir en fond ───────────────────────────────────────────── */
+.hero-bh-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;   /* le contenu reste cliquable */
+}
+
+/* Contenu hero au-dessus du canvas */
+.hero-layout {
+  position: relative;
+  z-index: 1;
+}
+/* BH canvas fond */
+.hero-bh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;}
+.hero-layout{position:relative;z-index:1;}
+.hero-bh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;}
+#hero{position:relative;} .hero-layout{position:relative;z-index:1;}

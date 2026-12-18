@@ -12,7 +12,7 @@
  */
 (function () {
 
-  var canvas = document.getElementById('c');
+  var canvas = document.querySelector('[data-blackhole]') || document.getElementById('c');
   var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
   if (!gl) {
     canvas.style.display = 'none';
@@ -33,8 +33,9 @@
   }
 
   function resize() {
-    canvas.width  = window.innerWidth;
-    canvas.height = window.innerHeight;
+    var full = !canvas.dataset.blackhole || canvas.dataset.blackhole === 'fullscreen';
+    canvas.width  = full ? window.innerWidth  : canvas.offsetWidth;
+    canvas.height = full ? window.innerHeight : canvas.offsetHeight;
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
   window.addEventListener('resize', resize);
@@ -60,13 +61,24 @@
     '  v+=n3(p)*a;p*=2.1;a*=0.5;',
     '  v+=n3(p)*a;p*=2.1;a*=0.5;',
     '  v+=n3(p)*a;return v;}',
+    /* fbm8 : 8 octaves pour grain ultra-fin type particules */
+    'float fbm8(vec3 p){',
+    '  float v=0.0,a=0.5;',
+    '  v+=n3(p)*a;p*=2.3;a*=0.48;',
+    '  v+=n3(p)*a;p*=2.3;a*=0.48;',
+    '  v+=n3(p)*a;p*=2.3;a*=0.48;',
+    '  v+=n3(p)*a;p*=2.3;a*=0.48;',
+    '  v+=n3(p)*a;p*=2.3;a*=0.48;',
+    '  v+=n3(p)*a;p*=2.3;a*=0.48;',
+    '  v+=n3(p)*a;p*=2.3;a*=0.48;',
+    '  v+=n3(p)*a;return v;}',
     'float stars(vec3 rd){',
     '  float th=atan(rd.z,rd.x),ph=asin(clamp(rd.y,-1.,1.));',
     '  vec2 sc=vec2(th,ph)*70.,cell=floor(sc),uv=fract(sc);',
     '  float prob=step(0.80,h21(cell));',
     '  vec2 sp=h22(cell+42.)*0.8+0.1;',
     '  float d=length(uv-sp),sz=h21(cell+100.)*.025+.008;',
-    '  return (smoothstep(sz,0.,d)+smoothstep(sz*4.,0.,d)*.25)*prob;}',
+    '  return (smoothstep(sz,0.,d)+smoothstep(sz*1.5,0.,d)*.15)*prob;}',
     'float nebula(vec3 rd){',
     '  float n1=fbm4(rd*1.8),n2=fbm4(rd*3.2+vec3(5,0,0));',
     '  return clamp(n1*.14+n2*.07,0.,.25);}',
@@ -111,27 +123,40 @@
     'vec4 diskSample(float hitR,vec3 hitPos,float t,vec3 rayDir){',
     '  float innerR=2.6,outerR=18.0;',
     '  float rn=clamp((hitR-innerR)/(outerR-innerR),0.,1.);',
-    /* bords adoucis : fade-in rapide, fade-out progressif */
     '  float edge=smoothstep(0.,.08,rn)*smoothstep(1.,.75,rn);',
     '  float angle=atan(hitPos.z,hitPos.x);',
     '  float turb=diskTurb(hitR,angle,t);',
-    /* arcs fluides : sharpness modere pour des filaments larges */
     '  float ring=pow(clamp(turb,0.,1.),1.1);',
-    /* chaleur normalisee : interieur chaud=1, exterieur froid=0 */
     '  float tempK=10000.*pow(innerR/hitR,0.75);',
     '  float heat=clamp((tempK-1000.)/9000.,0.,1.);',
-    /* densite encre : zones denses+chaudes = noir, zones rares+froides = gris pale */
-    '  float ink=heat*pow(ring,0.8)*(0.85+0.5*ring);',
-    /* doppler : cote approchant = plus sombre */
+    '  float ct=mod(t,14.0);',
+    /* grain ultra-fin fbm8 : milliards de pixels granuleux */
+    '  vec3 npos=vec3(hitR*2.4,cos(angle+ct*0.3)*0.5,sin(angle+ct*0.3)*0.5);',
+    '  float fine=fbm8(npos*6.0);',              /* grain ultra fin */
+    '  vec3 npos2=vec3(hitR*1.1+ct*0.04,cos(angle*2.0)*0.3,sin(angle*2.0)*0.3);',
+    '  float coarse=fbm4(npos2);',               /* structure large */
+    /* grain micro : bruit haute freq supplementaire */
+    '  vec3 nposMicro=vec3(hitR*5.0+fine*2.0,angle*4.0,ct*0.1);',
+    '  float micro=fbm8(nposMicro*12.0);',       /* grain pixel */
+    /* density : structure macro + modulation fine + pixels micro */
+    '  float density=ring*(0.5+0.25*coarse)+fine*0.3*ring+micro*0.15;',
+    '  float ink=heat*pow(clamp(density,0.,1.),0.75)*(0.9+0.6*density);',
+    /* doppler */
     '  float beta=0.3/sqrt(hitR/innerR);',
     '  float cosT=dot(vec3(-sin(angle),0.,cos(angle)),rayDir);',
     '  float D=1./(1.-beta*cosT);',
     '  float boost=pow(clamp(D,0.2,4.),2.0);',
     '  ink*=boost;',
-    /* couleur = encre noire, alpha = opacite de l encre */
     '  float alpha=edge*clamp(ink*6.0,0.,1.);',
-    /* rgb = noir pur — la composition mixera avec le fond blanc */
-    '  return vec4(0.,0.,0.,alpha);}',
+    /* lignes fantomes : halo tres transparent au dela du bord exterieur */
+    /* rn > 1 = zone halo ; on reutilise fine pour l irregularite */
+    '  float rnExt=clamp((hitR-(outerR*1.0))/(outerR*0.18),0.,1.);',
+    '  float ghostEdge=smoothstep(0.,0.4,rnExt)*smoothstep(1.,0.5,rnExt);',
+    '  float ghostInk=fine*coarse*0.35*(1.-rnExt);',
+    '  float ghostAlpha=ghostEdge*clamp(ghostInk*2.0,0.,0.18);',
+    /* fusionner alpha principal + halo fantome */
+    '  float finalAlpha=clamp(alpha+ghostAlpha*(1.-alpha),0.,1.);',
+    '  return vec4(0.,0.,0.,finalAlpha);}',
     'void main(){',
     '  vec2 uv=(gl_FragCoord.xy/uR)*2.-1.;',
     '  float asp=uR.x/uR.y;',
@@ -176,14 +201,12 @@
     '  vec3 col=vec3(1.0);',
     '  if(esc>0.5){',
     '    col-=vec3(stars(rd));',
-    '    float n=nebula(rd);',
-    '    col-=vec3(n*.6,n*.5,n*.3);',
     '    col=clamp(col,0.,1.);',
     '  }else{',
     '    col=vec3(1.0);',
     '  }',
     '  col=mix(col,clamp(dCol,0.,1.),dAlpha);',
-    '  col=pow(clamp(col,0.,1.),vec3(0.88));',
+    '  col=clamp(col,0.,1.);',
     '  gl_FragColor=vec4(col,1.0);',
     '}'
   ];
@@ -222,27 +245,19 @@
 
   resize();
 
-  /* ── Contrôle souris + scroll ── */
-  var mouseX = 0.0, mouseY = 0.0;
-  var camAzOffset = 0.0;
-  var camElOffset = 0.0;
-  var camR        = 55.0;   /* rayon orbital courant */
-  var camRTarget  = 55.0;   /* rayon cible (zoomé par scroll) */
+  /* ── Zoom scroll uniquement — camera fixe a 3 degres d'inclinaison ── */
+  var camR       = 55.0;
+  var camRTarget = 55.0;
+  var CAM_R_MIN  = 8.0;
+  var CAM_R_MAX  = 120.0;
 
-  /* Limite minimale = bord intérieur du disque (innerR=2.6) × sécurité
-     On arrête la caméra juste à l'extérieur de la zone la plus lumineuse */
-  var CAM_R_MIN = 8.0;
-  var CAM_R_MAX = 120.0;
+  /* Angle fixe : 3 degres autour de l axe Y (0.0524 rad) */
+  var CAM_AZ = 0.0524;
+  /* Hauteur fixe : legere elevation pour voir le disque incline */
+  var CAM_CY = 3.0;
 
-  window.addEventListener('mousemove', function(e) {
-    mouseX = (e.clientX / window.innerWidth  - 0.5) * 2.0;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2.0;
-  });
-
-  /* Scroll : molette ou trackpad */
   window.addEventListener('wheel', function(e) {
     e.preventDefault();
-    /* deltaY > 0 = scroll bas = zoom arrière, < 0 = zoom avant */
     var delta = e.deltaY * 0.05;
     camRTarget = Math.min(CAM_R_MAX, Math.max(CAM_R_MIN, camRTarget + delta));
   }, { passive: false });
@@ -251,17 +266,13 @@
   function loop() {
     var t = (performance.now() - t0) * 0.001;
 
-    var smooth = 0.04;
-    camAzOffset += (mouseX * 0.6 - camAzOffset) * smooth;
-    camElOffset += (mouseY * 0.5 - camElOffset) * smooth;
-
-    /* Inertie du zoom */
+    /* Inertie zoom */
     camR += (camRTarget - camR) * 0.08;
 
-    var a  = (t / 40.0) * Math.PI * 2.0 + camAzOffset;
-    var cx = Math.sin(a) * camR;
-    var cz = Math.cos(a) * camR;
-    var cy = Math.sin(t * 0.18) * 4.0 + 1.0 - camElOffset * 12.0;
+    /* Position fixe — pas d orbite, pas de souris */
+    var cx = Math.sin(CAM_AZ) * camR;
+    var cz = Math.cos(CAM_AZ) * camR;
+    var cy = CAM_CY;
 
     draw(t, cx, cy, cz);
     requestAnimationFrame(loop);

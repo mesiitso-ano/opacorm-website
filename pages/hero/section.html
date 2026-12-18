@@ -1,9 +1,11 @@
-<!-- ════════════════════════════════════════════════════════════════════
+﻿<!-- ════════════════════════════════════════════════════════════════════
      HERO — pages/hero/section.html
      Layout : Logo géant | Texte + CTA | Carrousel vertical 3D
      Mis à jour : 2025-07-14
 ════════════════════════════════════════════════════════════════════════ -->
 <section id="hero">
+  <!-- Canvas trou noir en fond — data-blackhole="embed" = utilise offsetWidth/Height -->
+  <canvas data-blackhole="embed" class="hero-bh-canvas"></canvas>
   <div class="hero-layout">
 
     <!-- ── 1. Logo géant original (inchangé) ───────────────────── -->
@@ -92,4 +94,12 @@
     </div>
 
   </div>
+<script>
+(function(){
+  var s=document.createElement("script");
+  s.src="pages/blackhole/blackhole.js";
+  document.body.appendChild(s);
+}());
+</script>
+<script>(function(){var s=document.createElement("script");s.src="pages/blackhole/blackhole.js";document.body.appendChild(s);}());</script>
 </section>

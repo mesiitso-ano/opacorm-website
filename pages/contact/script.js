@@ -534,7 +534,7 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
 /* ── Chargement du trou noir WebGL dans la colonne droite ───────────────── */
 (function loadBlackhole() {
   var s = document.createElement('script');
-  s.src = 'pages/contact/blackhole-contact.js';
+  s.src = 'pages/blackhole/blackhole.js';
   s.async = true;
   document.body.appendChild(s);
 }());
