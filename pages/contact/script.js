@@ -529,3 +529,12 @@ var BACKEND_URL = 'https://opacorm-website.onrender.com/send';
   goToStep(1);
 
 })();
+
+
+/* ── Chargement du trou noir WebGL dans la colonne droite ───────────────── */
+(function loadBlackhole() {
+  var s = document.createElement('script');
+  s.src = 'pages/contact/blackhole-contact.js';
+  s.async = true;
+  document.body.appendChild(s);
+}());
