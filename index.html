@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Accueil — Opacorm</title>
+<title>Opacorm — Outils digitaux pour l’Afrique</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -302,7 +302,7 @@ a[class*="dl"]:active {
 ══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Section ────────────────────────────────────────────────────────────── */
-#hero {`n  position: relative;
+#hero {
   position: relative;
   width: 100%;
   height: calc(100vh - var(--nav-h));
@@ -643,7 +643,7 @@ a[class*="dl"]:active {
 }
 
 @media (max-width: 700px) {
-  #hero {`n  position: relative;
+  #hero {
   position: relative;
     height: auto;
     min-height: calc(100vh - var(--nav-h));
@@ -680,20 +680,16 @@ a[class*="dl"]:active {
   position: relative;
   z-index: 1;
 }
-/* BH canvas fond */
-.hero-bh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;}
-.hero-layout{position:relative;z-index:1;}
-.hero-bh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;}
-#hero{position:relative;} .hero-layout{position:relative;z-index:1;}
+
+
+
 
 </style>
 </head>
 <body>
-<canvas data-blackhole="fullscreen" id="bh-bg-canvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;"></canvas>
-<script src="pages/blackhole/blackhole.js" defer></script>
-<div id="site-content" style="position:relative;z-index:1;">
-<nav class="nav"><div class="nav-inner"><a class="nav-logo" href="/">Opacorm</a><div class="nav-right"><ul class="nav-links"><li><a class="nav-btn" href="/">Accueil</a></li><li><a class="nav-btn" href="pages/about/">Mission</a></li><li><a class="nav-btn" href="pages/products/">Produits</a></li><li><a class="nav-btn" href="pages/contact/">Contact</a></li></ul><a href="pages/blackhole/blackhole.html" id="orbLink" title="Black Hole Lab" style="display:inline-flex;align-items:center;text-decoration:none;"><canvas id="orbCanvas" width="36" height="36" class="orb-canvas"></canvas></a></div><button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<nav class="nav"><div class="nav-inner"><a class="nav-logo" href="/">Opacorm</a><div class="nav-right"><ul class="nav-links"><li><a class="nav-btn active" href="/">Accueil</a></li><li><a class="nav-btn" href="/pages/about/">Mission</a></li><li><a class="nav-btn" href="/pages/products/">Produits</a></li><li><a class="nav-btn" href="/pages/contact/">Contact</a></li></ul><a href="pages/blackhole/blackhole.html" id="orbLink" title="Black Hole Lab" style="display:inline-flex;align-items:center;text-decoration:none;"><canvas id="orbCanvas" width="36" height="36" class="orb-canvas"></canvas></a></div><button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
 <main id="page-slot">
+
 <!-- ════════════════════════════════════════════════════════════════════
      HERO — pages/hero/section.html
      Layout : Logo géant | Texte + CTA | Carrousel vertical 3D
@@ -707,12 +703,12 @@ a[class*="dl"]:active {
     <!-- ── 1. Logo géant original (inchangé) ───────────────────── -->
     <div class="hero-logo-block">
       <img
-        src="logo_dans_word.files/logo_dans_word1.png"
+        src="../../logo_dans_word.files/logo_dans_word1.png"
         alt="Opacorm noir"
         class="hero-logo-noir"
       />
       <img
-        src="logo_dans_word.files/logo_dans_word0.png"
+        src="../../logo_dans_word.files/logo_dans_word0.png"
         alt="Opacorm rouge"
         class="hero-logo-rouge"
       />
@@ -793,9 +789,9 @@ a[class*="dl"]:active {
 
 
 </section>
+
 </main>
-</div>
-<script src="pages/hero/script.js" defer></script>
+<script src="pages/hero/hero.js" defer></script>
 <script src="pages/app-nav.js" defer></script>
 </body>
 </html>

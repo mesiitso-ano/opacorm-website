@@ -1,11 +1,11 @@
-﻿/* ════════════════════════════════════════════════════════════════════════
+/* ════════════════════════════════════════════════════════════════════════
    HERO — pages/hero/style.css
    Layout : Logo géant | Texte + CTA | Carrousel vertical 3D (droite)
    Mis à jour : 2025-07-14
 ══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Section ────────────────────────────────────────────────────────────── */
-#hero {`n  position: relative;
+#hero {
   position: relative;
   width: 100%;
   height: calc(100vh - var(--nav-h));
@@ -346,7 +346,7 @@
 }
 
 @media (max-width: 700px) {
-  #hero {`n  position: relative;
+  #hero {
   position: relative;
     height: auto;
     min-height: calc(100vh - var(--nav-h));
@@ -383,8 +383,6 @@
   position: relative;
   z-index: 1;
 }
-/* BH canvas fond */
-.hero-bh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;}
-.hero-layout{position:relative;z-index:1;}
-.hero-bh-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;}
-#hero{position:relative;} .hero-layout{position:relative;z-index:1;}
+
+
+
