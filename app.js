@@ -23,27 +23,13 @@ function goTo(target) {
 
   /* Animer la sortie du contenu actuel */
   function inject() {
-    fetch('pages/' + target + '/' + target + '.html')
+    fetch('pages/' + target + '/section.html')
       .then(function(res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.text();
       })
       .then(function(html) {
-        /* Extraire uniquement le fragment utile :
-           Les fichiers .html sont des pages MPA complètes.
-           On parse le document et on prend le contenu de #page-slot
-           (le <section> à l'intérieur), pas le document entier.      */
-        var fragment = html;
-        try {
-          var parser  = new DOMParser();
-          var doc     = parser.parseFromString(html, 'text/html');
-          var srcSlot = doc.getElementById('page-slot');
-          if (srcSlot && srcSlot.firstElementChild) {
-            fragment = srcSlot.innerHTML;
-          } else if (doc.body) {
-            fragment = doc.body.innerHTML;
-          }
-        } catch(e) { /* fallback : html brut */ }
+        /* section.html = fragment pur, injection directe */
 
         /* Remonter le slot en haut */
         slot.scrollTop = 0;
@@ -54,8 +40,8 @@ function goTo(target) {
           function(el) { el.remove(); }
         );
 
-        /* Injecter le FRAGMENT (pas le document entier) */
-        slot.innerHTML = fragment;
+        /* Injecter le fragment */
+        slot.innerHTML = html;
 
         /* Marquer comme fragment de page (pour l'animation CSS) */
         var newSection = slot.firstElementChild;
