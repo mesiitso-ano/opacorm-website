@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Black Hole - Opacorm Lab</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { width:100%; height:100%; background:#000; overflow:hidden; }
+    canvas { display:block; width:100%; height:100%; }
+    #back {
+      position:fixed; top:16px; left:16px; z-index:10;
+      background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15);
+      color:#fff; font-family:sans-serif; font-size:13px; font-weight:600;
+      padding:8px 16px; border-radius:20px; cursor:pointer;
+      text-decoration:none; backdrop-filter:blur(8px);
+      transition:background 0.15s;
+    }
+    #back:hover { background:rgba(255,255,255,0.16); }
+    #info {
+      position:fixed; bottom:16px; right:16px; z-index:10;
+      color:rgba(255,255,255,0.35); font-family:sans-serif; font-size:11px;
+      text-align:right; pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+  <a href="/" id="back">← Opacorm</a>
+  <canvas id="bhCanvas"></canvas>
+  <div id="info">Black hole · Schwarzschild · WebGL</div>
+<script>
+(function() {
+  var canvas = document.getElementById('bhCanvas');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', function() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+  });
+  var gl = canvas.getContext('webgl',{antialias:true}) || canvas.getContext('experimental-webgl',{antialias:true});
+  if (!gl) { document.body.innerHTML='<p style="color:#fff;padding:40px">WebGL non disponible.</p>'; return; }
+  gl.viewport(0,0,canvas.width,canvas.height);
+  var vert = 'attribute vec2 a_pos; void main(){ gl_Position=vec4(a_pos,0.0,1.0); }';
+  var fragParts = [
+    'precision highp float;',
+    'uniform float u_time; uniform vec2 u_res; uniform vec3 u_cam;',
+    'float hash21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }',
+    'vec2 hash22(vec2 p){ return vec2(fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453),fract(sin(dot(p,vec2(269.5,183.3)))*43758.5453)); }',
+    'float hash31(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }',
+    'float n3D(vec3 p){',
+    '  vec3 i=floor(p);vec3 f=fract(p);vec3 u=f*f*(3.0-2.0*f);',
+    '  return mix(mix(mix(hash31(i),hash31(i+vec3(1,0,0)),u.x),mix(hash31(i+vec3(0,1,0)),hash31(i+vec3(1,1,0)),u.x),u.y),',
+    '             mix(mix(hash31(i+vec3(0,0,1)),hash31(i+vec3(1,0,1)),u.x),mix(hash31(i+vec3(0,1,1)),hash31(i+vec3(1,1,1)),u.x),u.y),u.z);}',
+    'float fbm(vec3 p,float lac,float per){float v=0.0,a=0.5;for(int i=0;i<4;i++){v+=n3D(p)*a;p*=lac;a*=per;}return v;}',
+    'vec3 stars(vec3 rd){',
+    '  float th=atan(rd.z,rd.x);float ph=asin(clamp(rd.y,-1.0,1.0));',
+    '  vec2 sc=vec2(th,ph)*40.0;vec2 cell=floor(sc);vec2 uv=fract(sc);',
+    '  float prob=step(0.88,hash21(cell));vec2 sp=hash22(cell+42.0)*0.8+0.1;',
+    '  float d=length(uv-sp);float sz=hash21(cell+100.0)*0.03+0.01;',
+    '  float core=smoothstep(sz,0.0,d);float glow=smoothstep(sz*3.5,0.0,d)*0.3;',
+    '  float ct=hash21(cell+200.0);vec3 col=mix(vec3(0.8,0.9,1.0),vec3(1.0,0.95,0.8),ct);',
+    '  return col*(core+glow)*prob;}',
+    'vec3 nebula(vec3 rd){',
+    '  float n1=fbm(rd*2.0,2.0,0.5)*2.0-1.0;vec3 c1=vec3(0.03,0.06,0.18)*clamp(n1+0.1,0.0,1.0)*0.6;',
+    '  float n2=fbm(rd*4.0,2.0,0.5)*2.0-1.0;vec3 c2=vec3(0.06,0.03,0.12)*clamp(n2+0.05,0.0,1.0)*0.4;',
+    '  return c1+c2;}',
+    'vec3 bbody(float T){',
+    '  T=clamp(T,1000.0,12000.0)/1000.0;vec3 c;',
+    '  if(T<2.0)      c=mix(vec3(1.000,0.034,0.000),vec3(1.000,0.265,0.003),T-1.0);',
+    '  else if(T<3.0) c=mix(vec3(1.000,0.265,0.003),vec3(1.000,0.487,0.141),T-2.0);',
+    '  else if(T<4.0) c=mix(vec3(1.000,0.487,0.141),vec3(1.000,0.664,0.358),T-3.0);',
+    '  else if(T<5.0) c=mix(vec3(1.000,0.664,0.358),vec3(1.000,0.799,0.605),T-4.0);',
+    '  else if(T<6.0) c=mix(vec3(1.000,0.799,0.605),vec3(1.000,0.902,0.847),T-5.0);',
+    '  else if(T<6.5) c=mix(vec3(1.000,0.902,0.847),vec3(1.000,0.944,0.962),(T-6.0)*2.0);',
+    '  else if(T<7.0) c=mix(vec3(1.000,0.944,0.962),vec3(0.934,0.915,1.000),(T-6.5)*2.0);',
+    '  else if(T<8.0) c=mix(vec3(0.934,0.915,1.000),vec3(0.787,0.819,1.000),T-7.0);',
+    '  else if(T<10.0)c=mix(vec3(0.787,0.819,1.000),vec3(0.627,0.704,1.000),(T-8.0)*0.5);',
+    '  else           c=vec3(0.627,0.704,1.000);',
+    '  return c;}',
+    'void main(){',
+    '  vec2 uv=(gl_FragCoord.xy/u_res)*2.0-1.0;',
+    '  float aspect=u_res.x/u_res.y;',
+    '  vec2 sp=vec2(uv.x*aspect,uv.y);',
+    '  vec3 cp=u_cam;vec3 cf=normalize(-cp);',
+    '  vec3 cr=normalize(cross(vec3(0,1,0),cf));vec3 cu=cross(cf,cr);',
+    '  vec3 rd=normalize(cf+cr*sp.x+cu*sp.y);',
+    '  float rs=2.0,iR=3.0,oR=14.0,ss=0.28;',
+    '  vec3 rp=cp,pp=cp;float cap=0.0,esc=0.0;',
+    '  vec3 col=vec3(0.0);float alp=0.0;',
+    '  for(int i=0;i<80;i++){',
+    '    float r=length(rp);',
+    '    if(r<rs*1.01){cap=1.0;break;}',
+    '    if(r>120.0){esc=1.0;break;}',
+    '    vec3 tc=normalize(-rp);float bs=rs/(r*r)*ss*1.5;',
+    '    rd=normalize(rd+tc*bs);',
+    '    if(pp.y*rp.y<0.0&&alp<0.99){',
+    '      float t2=pp.y/(pp.y-rp.y);vec3 hp=mix(pp,rp,t2);float hr=length(hp.xz);',
+    '      if(hr>iR&&hr<oR){',
+    '        float ang=atan(hp.z,hp.x);',
+    '        float cl=10.0;float ct=mod(u_time,cl);float bl=ct/cl;',
+    '        float rs2=0.45;',
+    '        float k1=ct*rs2/pow(hr,1.5);float k2=(ct+cl)*rs2/pow(hr,1.5);',
+    '        float st=2.5;',
+    '        vec3 nc1=vec3(hr*0.3,cos(ang+k1)/st,sin(ang+k1)/st);',
+    '        vec3 nc2=vec3(hr*0.3,cos(ang+k2)/st,sin(ang+k2)/st);',
+    '        float tb=mix(fbm(nc2,2.0,0.5),fbm(nc1,2.0,0.5),bl);',
+    '        float nr=clamp((hr-iR)/(oR-iR),0.0,1.0);',
+    '        float eg=smoothstep(0.0,0.12,nr)*smoothstep(1.0,0.85,nr);',
+    '        float da=pow(clamp(tb,0.0,1.0),1.3)*eg;',
+    '        float Tk=10000.0*pow(iR/hr,0.75);',
+    '        vec3 dc=bbody(Tk);',
+    '        vec3 vd=vec3(-sin(ang),0.0,cos(ang));',
+    '        float vm=1.0/sqrt(hr/iR);float bt=vm*0.3;',
+    '        float dp=1.0/(1.0-bt*dot(vd,rd));',
+    '        dc*=clamp(pow(dp,3.0),0.08,6.0);',
+    '        float rm=1.0-alp;col+=dc*da*rm;alp+=rm*da*0.92;',
+    '      }',
+    '    }',
+    '    pp=rp;rp+=rd*ss;',
+    '  }',
+    '  if(esc>0.5){vec3 bg=stars(rd)+nebula(rd);col=mix(col,bg,1.0-alp);}',
+    '  if(cap>0.5) col=vec3(0.0);',
+    '  col=pow(clamp(col,0.0,1.0),vec3(0.88));',
+    '  gl_FragColor=vec4(col,1.0);}',
+  ];
+  var frag = fragParts.join('\n');
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s;}
+  var prog=gl.createProgram();
+  gl.attachShader(prog,sh(gl.VERTEX_SHADER,vert));
+  gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,frag));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));return;}
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'a_pos');
+  gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uTime=gl.getUniformLocation(prog,'u_time');
+  var uRes=gl.getUniformLocation(prog,'u_res');
+  var uCam=gl.getUniformLocation(prog,'u_cam');
+  gl.uniform2f(uRes,canvas.width,canvas.height);
+  var start=performance.now();
+  function render(){
+    var t=(performance.now()-start)*0.001;
+    var a=(t/25.0)*Math.PI*2;
+    gl.uniform1f(uTime,t);gl.uniform3f(uCam,Math.sin(a)*20,5,Math.cos(a)*20);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(render);}
+  render();
+})();
+</script>
+</body>
+</html>
